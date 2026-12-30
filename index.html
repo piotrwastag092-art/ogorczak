@@ -212,6 +212,30 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Wydarzenia / słownik / ciekawostki ---------- */
+.events{background:var(--paper);border-block:1px solid var(--line)}
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.event-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 26px rgba(16,40,26,.06)}
+.event-card .e-date{font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.event-card h3{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;color:var(--green-950);margin-bottom:8px;line-height:1.25}
+.event-card p{color:var(--ink-soft);font-size:.97rem}
+.event-card .e-emoji{font-size:1.7rem;display:block;margin-bottom:10px}
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dict-card{background:var(--green-950);color:#f3efdd;border-radius:20px;padding:24px}
+.dict-card.light{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.dict-card h3{font-family:'Fraunces',Georgia,serif;font-size:1.2rem;margin-bottom:12px}
+.dict-card p{opacity:.92;font-size:.97rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{background:rgba(122,199,79,.18);border:1px solid rgba(122,199,79,.4);padding:5px 12px;border-radius:999px;font-weight:600;font-size:.9rem}
+.dict-card.light .chips li{background:var(--green-100);border-color:rgba(46,125,67,.3);color:var(--green-900)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.fact .f-big{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2rem;color:var(--rose);display:block;line-height:1.1}
+.fact p{color:var(--ink-soft);font-size:.95rem;margin-top:6px}
+.story-2{max-width:44rem}
+.story-2 p{margin-bottom:16px;color:var(--ink-soft);font-size:1.03rem}
+.story-2 strong{color:var(--green-900)}
 </style>
 </head>
 <body>
@@ -272,6 +296,8 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <li><a href="#licznik">Licznik</a></li>
         <li><a href="#historia">Historia</a></li>
         <li><a href="#kamienie">Kamienie milowe</a></li>
+        <li><a href="#wydarzenia">Wydarzenia</a></li>
+        <li><a href="#slownik">Nasz słownik</a></li>
         <li><a href="#wspomnienia">Wspomnienia</a></li>
       </ul>
     </nav>
@@ -413,6 +439,73 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
     </div>
   </section>
 
+
+  <!-- ROZDZIAL DRUGI + WYDARZENIA -->
+  <section class="events" id="wydarzenia" aria-labelledby="wydarzenia-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Rozdział drugi</p>
+        <h2 id="wydarzenia-title">A potem… nasze mieszkanko, kaczka i Sztokholm 🦆</h2>
+      </div>
+      <div class="story-2 reveal">
+        <p>Bo prawda jest taka, że po Prawilonach nie było żadnego „i żyli długo i szczęśliwie” w wersji grzecznej. Było lepiej: było <strong>nasze mieszkanko</strong>, w którym Marcin pełnił funkcję pracownika ochrony, a ja byłem dowódcą zmiany — <strong>Twój Pipi</strong> 🫡. Był czarny kot, który wracał w kadrze częściej niż niektórzy ludzie w naszym życiu. Było gotowanie o drugiej w nocy i pytanie, czy gościu, który włamał się do mieszkania i smaży mięso, to zagrożenie, czy już po prostu <strong>Duduś</strong> w swoim naturalnym środowisku.</p>
+        <p>Marcin to mój <strong>tygrysku, miśku, słońce i ziemniaczku</strong> w jednym. Ja dla niego to Pipi i chrupeczek, a czasem po prostu kaczka — bo <strong>„ty jesteś moją kaczką”</strong> i nie ma z tym dyskusji 🦆. Mówimy do siebie krótko, z emoji, z celowymi literówkami i taką ilością czułości, że normalny człowiek by się udusił. „Całego cię wytule”, „śpij tam sobie słodko”, „ja lubię że cię mam” — i nagle zwykły wtorek robi się ważny.</p>
+        <p>A Ogórczak? Ogórczak żyje. Ma własne gry, własne strony i własne plany — od symulatora po drogę do Watykanu. Bo póki jest w nas miłość, to jest z nami Ogórczak, co nie? 🐔🥒</p>
+      </div>
+      <div class="event-grid" style="margin-top:36px">
+        <article class="event-card reveal"><span class="e-emoji">🍳</span><p class="e-date">4 lipca 2026</p><h3>Naleśniki i „M ❤️”</h3><p>Kuchnia, naleśniki, laptop z grą i jeden napis, który mówił wszystko. Tak wyglądał nasz początek lata — domowo, ciepło i bez udawania.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🥩</span><p class="e-date">7 lipca 2026 · 02:11</p><h3>Włamanie kuchenne</h3><p>„Ej Gościu mi się włamał do mieszkania i gotuje mięso”. Alarm odwołany — to tylko Duduś, gastrolog i kucharz w jednym, na nocnej zmianie.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🍗</span><p class="e-date">Lato 2026</p><h3>Popeyes, bubble tea i basen</h3><p>Kurczak, bubble tea na Chmielnej 10 i basen przy 33°C. Warszawa latem, my w środku tego wszystkiego i zero planów na bycie normalnymi.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🌈</span><p class="e-date">Sierpień 2026</p><h3>Selfie, tęcza i ciachooo</h3><p>Bliskie selfie, zdjęcie z tęczą i ciasteczko w kształcie serca. Ciachooo od @chipsikk_0 dalej rządzi w galerii poniżej 🍪</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🍕</span><p class="e-date">Wrzesień 2026</p><h3>Pizze, chips-serce i Jožin</h3><p>Domowe pizze, chips w kształcie serca i czeskie Brambůrky przy „Jožin z Bažin”. Wpierdalałem kolejne chipsy, czyli standardowy proces degeneracji po intensywnym osiąganiu niczego.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🐈‍⬛</span><p class="e-date">Cały rok</p><h3>Czarny kot</h3><p>Powracający bohater: na parapecie, w rozmowach i całowany w głowę. Ktoś tu ma status ważniejszy niż niejedna data w kalendarzu.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🏠</span><p class="e-date">Nasze mieszkanko</p><h3>Raport ochrony</h3><p>„Pracownik ochrony: Marcin 🏠 / Obiekt: Nasze mieszkanko 🫡 / Dowódca zmiany: Twój Pipi”. Bezpieczeństwo zapewnione, czułość też.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🇸🇪</span><p class="e-date">29 listopada 2026</p><h3>Sztokholm po raz pierwszy</h3><p>Sankt Göran och Draken i my dwoje. „Sverige var fint, men det bästa var att du var med mig” 🐥 — Szwecja była fajna, ale najlepsze było to, że byłeś ze mną.</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🚇</span><p class="e-date">16–17 grudnia 2026</p><h3>Szwecja jest cool</h3><p>Gamla stan nocą, Köpmantorget, stacja Stadion z tęczą na suficie i czapla, która chyba też chciała na zdjęcie. Szwecja jest cool 🇸🇪🐥</p></article>
+      </div>
+      <div class="facts">
+        <div class="fact reveal"><span class="f-big">217×</span><p>tyle razy „kocham cię” padło w naszej rozmowie. I to tylko do dziś.</p></div>
+        <div class="fact reveal"><span class="f-big">🦆</span><p>„ty jesteś moją kaczką” — przypięte na zawsze, jak my.</p></div>
+        <div class="fact reveal"><span class="f-big">🥒</span><p>Ogórczak ma gry, strony i plany podboju Watykanu. Ogórczak żyje.</p></div>
+        <div class="fact reveal"><span class="f-big">🩷</span><p>„obiecaj że cię nie stracę” — obiecane, Duduś.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASZ SLOWNIK -->
+  <section id="slownik" aria-labelledby="slownik-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Język urzędowy związku</p>
+        <h2 id="slownik-title">Nasz słownik 🐔🐥🦆</h2>
+        <p>Bo normalne słowa to za mało. Oto jak mówimy do siebie naprawdę — z czułością, absurdem i kurwa, bez cenzury.</p>
+      </div>
+      <div class="dict-grid">
+        <div class="dict-card reveal">
+          <h3>Przezwiska</h3>
+          <p>Marcin to: <strong>Duduś</strong>, tygrysku, miśku, piękny mój, słońce, ziemniaczku, kaczkuuu 🦆 i bratku.</p>
+          <p>Piotr to: <strong>Pipi</strong> i chrupeczek. A czasem po prostu kaczka.</p>
+          <ul class="chips"><li>🩷Duduś🩷</li><li>Twój Pipi</li><li>hai :3</li><li>c:</li><li>🥺</li><li>🫡</li></ul>
+        </div>
+        <div class="dict-card light reveal">
+          <h3>Przekręcenia i skróty</h3>
+          <p>Słowa po przejściach, ale nasze. Kto zrozumie, ten swój.</p>
+          <ul class="chips"><li>gut</li><li>Okiii</li><li>Nom</li><li>yus</li><li>dis u</li><li>temsz</li><li>ösmasz</li><li>syr</li><li>makron</li><li>lodówie</li><li>dziedober</li><li>jak tam u cyby</li><li>ciamsko</li><li>sea chickle 🐔🥒</li></ul>
+        </div>
+        <div class="dict-card reveal">
+          <h3>Wulgaryzmy, czyli przecinki</h3>
+          <p>U nas kurwa to znak interpunkcyjny, a „pojebało” to diagnoza sytuacji. Bez tego nie byłoby nas.</p>
+          <ul class="chips"><li>kurwa</li><li>kurde</li><li>chuj</li><li>spierdoliłem</li><li>pojebało</li><li>popierdoliło</li><li>zjebane</li><li>wypierdalać</li><li>wpierdalałem</li><li>blyyyaaaat</li></ul>
+        </div>
+        <div class="dict-card light reveal">
+          <h3>Zdania, które znaczą więcej</h3>
+          <p>„Całego cię wytule.” „Śpij tam sobie słodko.” „Ja lubię że cię mam.” „Jestę w domu cały zdrowy i trzeźwy.”</p>
+          <p>A jak coś pójdzie nie tak: kurde, popierdoliło się — ale i tak wracamy do siebie. Zawsze.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- WSPOMNIENIA -->
   <section id="wspomnienia" aria-labelledby="wspomnienia-title">
     <div class="wrap">
@@ -426,15 +519,14 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
           <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho od @chipsikk_0" loading="lazy">
           <span class="g-caption">Ciachooo od @chipsikk_0<small>kliknij, aby powiększyć</small></span>
         </button>
+        <button class="g-card reveal" type="button" data-lightbox="nasze-zdjecie.jpg" data-caption="My 💚 Piotr &amp; Marcin" aria-label="Powiększ zdjęcie: Piotr i Marcin">
+          <img src="nasze-zdjecie.jpg" alt="Piotr i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy">
+          <span class="g-caption">My 💚<small>kliknij, aby powiększyć</small></span>
+        </button>
         <div class="g-card g-soon reveal">
           <svg aria-hidden="true"><use href="#ogorczak-v2"/></svg>
-          <strong>Wkrótce</strong>
-          <span>Kolejne wspomnienie już się pisze…</span>
-        </div>
-        <div class="g-card g-soon reveal">
-          <svg aria-hidden="true"><use href="#ogorczak-v2"/></svg>
-          <strong>Wkrótce</strong>
-          <span>Ogórczak pilnuje miejsca na następne zdjęcie.</span>
+          <strong>Sztokholm 🇸🇪🐥</strong>
+          <span>Zdjęcia ze Szwecji już jadą — Ogórczak pilnuje miejsca.</span>
         </div>
         <div class="g-card g-soon reveal">
           <svg aria-hidden="true"><use href="#ogorczak-v2"/></svg>
