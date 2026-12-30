@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-label="Ogórczak w zaktualizowanej wersji">
+<title>Ogórczak v2</title>
+<defs><linearGradient id="ogBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f9e57"/><stop offset=".45" stop-color="#2e7d43"/><stop offset="1" stop-color="#1e5631"/>
+    </linearGradient>
+    <linearGradient id="ogMuzzle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c078"/><stop offset="1" stop-color="#d99a45"/>
+    </linearGradient></defs>
+<style>
+.og-sway{transform-origin:120px 300px;animation:ogSway 3.6s ease-in-out infinite}
+@keyframes ogSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-3px)}}
+.og-eye{transform-origin:center;transform-box:fill-box;animation:ogBlink 4.6s infinite}
+@keyframes ogBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.og-arm-wave{transform-origin:196px 168px;animation:ogWave 2.8s ease-in-out infinite}
+@keyframes ogWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+.og-tongue{transform-origin:120px 158px;animation:ogTongue 2.4s ease-in-out infinite}
+@keyframes ogTongue{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.og-leaf{transform-origin:120px 34px;animation:ogLeaf 3.6s ease-in-out infinite}
+@keyframes ogLeaf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+      <ellipse cx="120" cy="302" rx="62" ry="12" fill="rgba(16,40,26,.18)"/>
+      <g class="og-sway">
+        <path d="M52 176c-22 4-34 18-34 34 0 10 8 16 17 14 13-3 22-16 24-32z" fill="#256b38"/>
+        <g class="og-arm-wave">
+          <path d="M188 160c20-8 30-24 28-40-1-10-11-14-19-9-12 7-17 22-15 38z" fill="#256b38"/>
+          <circle cx="207" cy="116" r="13" fill="#2e7d43"/>
+        </g>
+        <ellipse cx="92" cy="292" rx="24" ry="11" fill="#173d24"/>
+        <ellipse cx="150" cy="292" rx="24" ry="11" fill="#173d24"/>
+        <path d="M120 30c34 0 58 26 58 66v150c0 30-24 48-58 48s-58-18-58-48V96c0-40 24-66 58-66z" fill="url(#ogBody)"/>
+        <path d="M88 44c-8 60-8 170 0 232M152 44c8 60 8 170 0 232" stroke="rgba(227,239,210,.35)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g fill="rgba(227,239,210,.5)">
+          <circle cx="82" cy="120" r="4"/><circle cx="160" cy="104" r="4"/><circle cx="76" cy="212" r="4"/>
+          <circle cx="164" cy="226" r="4"/><circle cx="96" cy="256" r="3.4"/><circle cx="148" cy="262" r="3.4"/>
+        </g>
+        <g class="og-leaf">
+          <path d="M120 34c-2-14 4-24 16-30 3 13-3 25-16 30z" fill="#7ac74f"/>
+          <path d="M119 34c-8-10-20-13-31-9 5 11 17 16 31 9z" fill="#5cb85c"/>
+          <path d="M120 36c0-8 2-14 6-20" stroke="#2e7d43" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="og-eye"><circle cx="92" cy="102" r="11" fill="#142b1a"/><circle cx="96" cy="98" r="3.6" fill="#fff"/></g>
+        <g class="og-eye"><circle cx="148" cy="102" r="11" fill="#142b1a"/><circle cx="152" cy="98" r="3.6" fill="#fff"/></g>
+        <ellipse cx="74" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
+        <ellipse cx="166" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
+        <path d="M64 122h112a10 10 0 0 1 10 10v14a16 16 0 0 1-16 16H70a16 16 0 0 1-16-16v-14a10 10 0 0 1 10-10z" fill="url(#ogMuzzle)"/>
+        <circle cx="104" cy="138" r="3.4" fill="#a96f27"/><circle cx="136" cy="138" r="3.4" fill="#a96f27"/>
+        <path d="M92 152c10 7 46 7 56 0" stroke="#a96f27" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="og-tongue"><path d="M104 160h32v22a16 14 0 0 1-32 0z" fill="#e23b3b"/><path d="M120 164v26" stroke="#b92a2a" stroke-width="4" stroke-linecap="round"/></g>
+        <path d="M120 238c-14-12-30-4-30 8 0 12 16 20 30 30 14-10 30-18 30-30 0-12-16-20-30-8z" fill="#d64560"/>
+      </g>
+    
+</svg>
