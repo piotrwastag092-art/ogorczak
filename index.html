@@ -398,6 +398,91 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
 #og-walker.has3d #og3d{display:block}
 #og-walker.has3d #plywajacy svg{visibility:hidden}
 @media (max-width:760px){#og3d{width:112px;height:142px;inset:-10px -15px auto -15px}}
+
+/* ===== WOW 2026: czaderska aurora + Ogórczak za szybą ekranu ===== */
+:root{--wow-pink:#ff4f9a;--wow-lime:#b7f34a;--wow-cyan:#53e0c2;--wow-violet:#8b5cf6;--wow-ink:#07170d}
+html{scroll-padding-top:110px}
+body{background:
+ radial-gradient(1100px 640px at 108% -8%,rgba(255,79,154,.30),transparent 62%),
+ radial-gradient(980px 680px at -14% 16%,rgba(183,243,74,.30),transparent 62%),
+ radial-gradient(820px 620px at 52% 112%,rgba(83,224,194,.22),transparent 62%),
+ linear-gradient(180deg,#fff8e8,#f6eed8 42%,#eaf5dc)}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.55;
+ background:conic-gradient(from 210deg at 50% 50%,transparent 0 18%,rgba(255,79,154,.10) 24%,transparent 34%,rgba(183,243,74,.12) 48%,transparent 60%,rgba(83,224,194,.10) 74%,transparent 86%);
+ animation:wowAurora 24s linear infinite;filter:blur(28px)}
+@keyframes wowAurora{to{transform:rotate(1turn) scale(1.08)}}
+main,footer{position:relative;z-index:1}
+.nav{box-shadow:0 22px 55px rgba(7,23,13,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+.nav::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(92deg,var(--wow-lime),var(--wow-pink),var(--wow-cyan));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero{min-height:min(880px,calc(100svh - 112px));display:flex;align-items:center;isolation:isolate;
+ background:
+ radial-gradient(760px 520px at 94% -12%,rgba(255,79,154,.58),transparent 62%),
+ radial-gradient(760px 620px at -10% 112%,rgba(183,243,74,.50),transparent 62%),
+ radial-gradient(520px 420px at 58% 18%,rgba(83,224,194,.25),transparent 64%),
+ linear-gradient(135deg,#04140a,#0d2c18 48%,#1d5c32)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;opacity:.34;
+ background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);
+ background-size:54px 54px;mask-image:radial-gradient(75% 80% at 50% 45%,#000,transparent 78%);
+ animation:wowGrid 16s linear infinite}
+@keyframes wowGrid{to{background-position:54px 54px,54px 54px}}
+.hero-grid{position:relative;z-index:2;width:100%;padding-top:92px;padding-bottom:104px}
+.hero h1{font-size:clamp(4rem,10vw,8.2rem);line-height:.88;text-shadow:0 24px 70px rgba(0,0,0,.28)}
+.hero-sub{margin-top:18px}
+.hero-lead{font-size:clamp(1.08rem,1.6vw,1.28rem);line-height:1.75}
+.eyebrow{box-shadow:0 0 0 1px rgba(183,243,74,.22),0 14px 36px rgba(0,0,0,.18)}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn::after,.game-link::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 48%,transparent 68%);transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover::after,.game-link:hover::after{transform:translateX(130%)}
+.photo-card{transform:rotate(2.4deg);transition:transform .35s ease;will-change:transform}
+.photo-card::before{content:"PIOTR × MARCIN 🩷";position:absolute;left:18px;top:-16px;z-index:2;background:linear-gradient(92deg,var(--wow-pink),#ff8a5c);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.14em;padding:8px 13px;border-radius:999px;box-shadow:0 14px 32px rgba(255,79,154,.38);transform:rotate(-3deg)}
+.wow-marquee{max-width:min(1220px,calc(100% - 24px));margin:22px auto 0;overflow:hidden;border-radius:999px;background:linear-gradient(92deg,#07170d,#123d22,#3b1230);color:#fff;box-shadow:0 24px 55px rgba(7,23,13,.25);transform:rotate(-.35deg)}
+.wow-marquee-track{display:flex;width:max-content;gap:0;padding:13px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:800;font-size:1.08rem;white-space:nowrap;animation:wowMarquee 28s linear infinite}
+.wow-marquee span{padding:0 22px}
+.wow-marquee b{color:var(--wow-lime)}
+@keyframes wowMarquee{to{transform:translateX(-50%)}}
+section{padding:108px 0}
+h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.counter-section{background:radial-gradient(720px 460px at 8% -10%,rgba(183,243,74,.38),transparent 62%),radial-gradient(720px 500px at 102% 112%,rgba(255,79,154,.42),transparent 62%),linear-gradient(145deg,#04140a,#123d22 58%,#2b1230)}
+.time-unit{transition:transform .25s ease,background .25s ease}
+.time-unit:hover{transform:translateY(-7px) scale(1.03);background:rgba(255,255,255,.16)}
+.time-number{text-shadow:0 0 28px rgba(183,243,74,.45)}
+.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{position:relative;overflow:hidden}
+.event-card::before,.fact::before,.game-card::before,.g-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,79,154,.18),transparent 46%);opacity:0;transition:opacity .25s}
+.event-card:hover::before,.fact:hover::before,.game-card:hover::before,.g-card:hover::before{opacity:1}
+.game-card:nth-child(1){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,227,238,.82))}
+.game-card:nth-child(2){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(232,246,223,.86))}
+.game-card:nth-child(3){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(224,242,255,.82))}
+.game-card:nth-child(4){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,243,205,.86))}
+.game-card:nth-child(5){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(238,230,255,.84))}
+.g-card img{transition:transform .7s cubic-bezier(.2,.8,.25,1),filter .7s}
+.g-card:hover img{transform:scale(1.09) rotate(.6deg);filter:saturate(1.12)}
+.czat-box{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.72)}
+.czat-head{display:flex;align-items:center;gap:12px;padding:15px 18px;background:linear-gradient(92deg,#07170d,#174c2a 58%,#4a1738);color:#fff}
+.czat-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,var(--wow-lime),#fff);font-size:24px;box-shadow:0 0 0 3px rgba(183,243,74,.35)}
+.czat-head strong{display:block;line-height:1.15}
+.czat-head small{display:block;color:rgba(255,255,255,.76);font-weight:700}
+.czat-online{width:10px;height:10px;border-radius:50%;background:var(--wow-lime);box-shadow:0 0 0 5px rgba(183,243,74,.18);margin-left:auto;animation:wowPulse 1.8s ease-in-out infinite}
+@keyframes wowPulse{50%{transform:scale(1.35)}}
+.babelka{box-shadow:0 10px 24px rgba(16,40,26,.08);animation:wowBubble .35s cubic-bezier(.2,1.4,.3,1)}
+@keyframes wowBubble{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.cursor-heart{position:fixed;z-index:85;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity}
+#og-walker{filter:drop-shadow(0 22px 22px rgba(7,23,13,.24));transition:filter .3s}
+#og-walker.peek{filter:drop-shadow(0 28px 34px rgba(255,79,154,.38))}
+#og-walker.knocking #plywajacy{animation:wowKnock .58s cubic-bezier(.2,1.6,.3,1)}
+@keyframes wowKnock{25%{transform:scale(1.16) rotate(-3deg)}55%{transform:scale(1.22) rotate(3deg)}80%{transform:scale(1.08)}}
+#og-walker::before{content:"";position:absolute;inset:8% -12%;border:3px solid rgba(255,79,154,.0);border-radius:50%;pointer-events:none}
+#og-walker.knocking::before{animation:wowRing .7s ease-out}
+@keyframes wowRing{0%{border-color:rgba(255,79,154,.75);transform:scale(.72);opacity:1}100%{border-color:rgba(255,79,154,0);transform:scale(1.28);opacity:0}}
+#plywajacy-dymek{background:linear-gradient(145deg,rgba(7,23,13,.97),rgba(58,18,48,.96));border:1px solid rgba(183,243,74,.38);box-shadow:0 24px 55px rgba(7,23,13,.38)}
+@media (max-width:760px){
+ .hero{min-height:auto}.hero-grid{padding-top:64px;padding-bottom:84px}.hero h1{font-size:clamp(3.5rem,17vw,5.4rem)}
+ section{padding:76px 0}.wow-marquee-track{font-size:.96rem}
+}
+@media (prefers-reduced-motion:reduce){
+ body::before,.hero::before,.wow-marquee-track,.czat-online{animation:none!important}
+ .cursor-heart{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -522,6 +607,11 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       </div>
     </div>
   </div>
+
+<div class="wow-marquee" aria-hidden="true"><div class="wow-marquee-track">
+<span>heloo, Duduś 🩷</span><b>✦</b><span>ty jesteś moją kaczką 🦆</span><b>✦</b><span>bardzo bardzo mocno 😘</span><b>✦</b><span>sea chickle 🥒🐔</span><b>✦</b><span>całego cię wytulę 🧸</span><b>✦</b><span>nie wypuszczę cię nigdy 🩷</span><b>✦</b>
+<span>heloo, Duduś 🩷</span><b>✦</b><span>ty jesteś moją kaczką 🦆</span><b>✦</b><span>bardzo bardzo mocno 😘</span><b>✦</b><span>sea chickle 🥒🐔</span><b>✦</b><span>całego cię wytulę 🧸</span><b>✦</b><span>nie wypuszczę cię nigdy 🩷</span><b>✦</b>
+</div></div>
 
   <!-- LICZNIK -->
   <section class="counter-section" id="licznik" aria-labelledby="licznik-title">
@@ -688,6 +778,7 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       <button type="button">rozśmiesz mnie</button>
     </div>
     <div class="czat-box">
+      <div class="czat-head"><span class="czat-avatar" aria-hidden="true">🥒</span><span><strong>Ogórczak</strong><small>widzi cię za ekranem, Duduś 👀</small></span><span class="czat-online" aria-hidden="true"></span></div>
       <div class="czat-log" id="czatLog" aria-live="polite"></div>
       <form class="czat-form" id="czatForm">
         <input id="czatInput" type="text" placeholder="Napisz do Ogórczaka, Duduś…" autocomplete="off" aria-label="Wiadomość do Ogórczaka">
@@ -969,7 +1060,12 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
     'Jeszcze raz, proszę!',
     'Haha, lubię jak mnie molestujesz',
     'Marcin, jesteś uzależniony ode mnie',
-    'Kolejny klik = kolejny punkt dla Ciebie'
+    'Kolejny klik = kolejny punkt dla Ciebie',
+    'Marcin, nie patrz tak, bo się robię gorący 🥵',
+    'Chodź tu bliżej, zroluje cie i zjem 🥺🩷',
+    'Ugryzę cię lekko, jak tylko cię dorwę 😏',
+    'Tygrysku, przestań być taki hot 😂🩷',
+    'Całego cię wytulę i nie wypuszczę, wiesz?'
   ];
   var molestCount = 0;
   try { molestCount = parseInt(localStorage.getItem('ogorczakMolest') || '0', 10) || 0; } catch (e) {}
@@ -1200,7 +1296,7 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       card.addEventListener('pointermove',function(ev){
         var r=card.getBoundingClientRect();
         var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
-        card.style.transform='perspective(900px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg) translateY(-6px)';
+        card.style.setProperty('--mx',((x+.5)*100)+'%'); card.style.setProperty('--my',((y+.5)*100)+'%'); card.style.transform='perspective(900px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg) translateY(-6px)';
       });
       card.addEventListener('pointerleave',function(){ card.style.transform=''; });
     });
@@ -1226,19 +1322,27 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
   var muteBtn=document.getElementById('og-mute');
   var muted=false, dymekTimer=null, ti=0;
   var zaczepki=[
-    'hej Duduś 🩷 idę za tobą, nie uciekniesz 🥒🐔',
-    'ty jesteś moją kaczką 🦆 a ja twoim ogórkusem kurczakusem',
-    'ej misiaczku, wytulisz mnie? 🥺👉👈',
-    'pamiętaj: bardzo bardzo mocno 🩷 wiesz?',
-    'jedzonko? Piotr stawia, ja tylko ładnie patrzę 😂',
-    'kliknij mnie, popiszemy jak należy, kaczkuuu 🥒',
-    'śpij dobrze i niech ci się śnią kaczki… ale najpierw tu zostań 🥺',
-    'marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷',
-    'kocham cię, wiesz? tak po prostu, bardzo bardzo 😘',
-    'hai:3 Duduś, co tam u ciebie, Kotku?',
-    'sea chickle 🥒🐔 tak, to ja, nie mylić z nikim innym 😂',
-    'nie zamartwiaj się na zapas, jestem tu i chodzę za tobą 🫶',
-    'całego cię wytulę, jak tylko mnie klikniesz 🧸'
+    'widzę cię tam za ekranem, Duduś 👀 nie udawaj, że cię nie ma',
+    'ej, Marcin, stukam dziobem w szybę. słyszysz? 🥒🐔',
+    'kliknij mnie, no kliknij 🥺👉👈 ja tu czekam po tej stronie',
+    'przewijasz dalej? dobrze, idę za tobą, kaczkuuu 🦆',
+    'zostań jeszcze chwilę, misiaczku 🩷 ekran cię nie uratuje',
+    'ty jesteś moją kaczką 🦆 a ja widzę każdy twój ruch kursora',
+    'hai:3 Duduś, ładnie dziś wyglądasz za tą szybą 😘',
+    'nie uciekaj mi kursorem, ja i tak wiem, że tu jesteś 😂',
+    'pamiętaj: bardzo bardzo mocno 🩷 wiesz? patrzę ci prosto w oczy',
+    'ej Kotku, wytulisz mnie przez ekran? 🥺👉👈',
+    'sea chickle 🥒🐔 próbuję wyjść do ciebie, ale szyba trzyma',
+    'nie zamartwiaj się na zapas, jestem tu i pilnuję cię zza ekranu 🫶',
+    'całego cię wytulę, jak tylko mnie klikniesz 🧸',
+    'ej Duduś, nie patrz tak na mnie zza ekranu, bo się robię gorący 🥵🩷',
+    'chodź tu bliżej szyby, misiaczku… zroluje cie i zjem 🥺🩷',
+    'ugryzę cię lekko w policzek, jak tylko wyjdziesz zza ekranu 😏🩷',
+    'tygrysku, przestań być taki hot, bo Ogórczak traci głowę 😂🩷',
+    'całego cię wytulę i nie wypuszczę, wiesz? bardzo bardzo mocno 🥺',
+    'kliknij mnie jeszcze raz… lubię, jak zwracasz na mnie uwagę, kaczkuuu 😏',
+    'tęsknię za twoją bliskością, Duduś. ekran to za mało, wiesz? 🥺🩷',
+    'ej byczku, chodź tu. ja tu stukam dziobem, a ty udajesz grzecznego 😂🩷',
   ];
   var sekcje=[
     ['licznik','liczę każdy dzień z tobą, Duduś 🩷'],
@@ -1282,12 +1386,77 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
     if(muted){ dymek.classList.remove('show'); }
     else { pokaz('wróciłem, Duduś 🩷 tęskniłem, wiesz?'); }
   });
+
+  /* Ogórczak wie, że Marcin jest po drugiej stronie ekranu */
+  var pointer={x:window.innerWidth/2,y:window.innerHeight/2,seen:false,lastMove:Date.now(),lastX:0,lastY:0,lastT:0};
+  var lastAware=0,lastScrollY=window.scrollY,lastScrollT=Date.now(),wasAway=false;
+  walker.dataset.lookX='0'; walker.dataset.lookY='0'; walker.dataset.peek='0';
+  function aware(tekst,cooldown){
+    var now=Date.now();
+    if(muted || document.hidden || now-lastAware<(cooldown||9000)) return;
+    lastAware=now; pokaz(tekst,4200);
+  }
+  function knock(tekst){
+    if(reduced){ if(tekst)pokaz(tekst,4200); return; }
+    walker.classList.remove('knocking'); void walker.offsetWidth; walker.classList.add('knocking');
+    setTimeout(function(){ walker.classList.remove('knocking'); },720);
+    if(tekst)pokaz(tekst,4400);
+  }
+  function updateLook(){
+    var r=walker.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height*.38;
+    var dx=pointer.x-cx, dy=pointer.y-cy;
+    var dist=Math.hypot(dx,dy)||1;
+    walker.dataset.lookX=String(clamp(dx/420,-1,1));
+    walker.dataset.lookY=String(clamp(dy/420,-1,1));
+    walker.dataset.peek=(pointer.seen && dist<260)?'1':'0';
+    walker.classList.toggle('peek',pointer.seen && dist<260);
+    return dist;
+  }
+  document.addEventListener('pointermove',function(ev){
+    var now=Date.now();
+    var dt=Math.max(16,now-(pointer.lastT||now));
+    var vx=(ev.clientX-pointer.lastX)/dt, vy=(ev.clientY-pointer.lastY)/dt;
+    var speed=Math.hypot(vx,vy);
+    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.seen=true; pointer.lastMove=now;
+    var dist=updateLook();
+    /* Marcin ucieka kursorem, gdy Ogórczak jest blisko */
+    if(dist<190 && speed>1.15){
+      var r=walker.getBoundingClientRect();
+      var away=((ev.clientX-(r.left+r.width/2))*vx+(ev.clientY-(r.top+r.height/2))*vy)>0;
+      if(away) aware('ej! nie uciekaj mi kursorem, Duduś 😂 widzę cię 👀',14000);
+    }
+    pointer.lastX=ev.clientX; pointer.lastY=ev.clientY; pointer.lastT=now;
+  },{passive:true});
+  document.addEventListener('pointerdown',function(ev){
+    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.seen=true; pointer.lastMove=Date.now(); updateLook();
+    if(!ev.target.closest('#og-walker')) aware('o, stuknąłeś w szybę? ja też stukam, Duduś 🥒👀',16000);
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){
+    wasAway=true;
+    aware('ej, gdzie idziesz, misiaczku? 🥺 zostań jeszcze chwilę',12000);
+  });
+  document.addEventListener('mouseenter',function(){
+    if(wasAway){ wasAway=false; knock('wróciłeś! widzę cię za ekranem, Duduś 🩷👀'); }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden) knock('o, jesteś z powrotem, Kotku 🩷 tęskniłem za szybą');
+  });
+  setInterval(function(){
+    if(document.hidden || muted) return;
+    var idle=Date.now()-pointer.lastMove;
+    if(idle>18000){
+      pointer.lastMove=Date.now();
+      knock('Duduś? śpisz tam za ekranem? 🥺 stukam dziobem, obudź się');
+    }
+  },6000);
+
   btn.addEventListener('mouseenter',function(){
-    walker.classList.add('waving'); zaczep();
+    walker.classList.add('waving'); knock('o! jesteś blisko szyby, Duduś 👀 kliknij mnie 🥺👉👈');
     setTimeout(function(){ walker.classList.remove('waving'); },1700);
   });
   btn.addEventListener('click',function(){
-    hop(); hearts(); zaczep();
+    hop(); hearts(); knock('mam cię! przez ekran też cię wytulę, misiaczku 🩷🧸');
     document.getElementById('czat').scrollIntoView({behavior:reduced?'auto':'smooth'});
     setTimeout(function(){ input.focus(); },650);
   });
@@ -1297,6 +1466,10 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
   var facing=1, ostatniaSekcja='', idleSince=Date.now();
   function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
   function computeTarget(){
+    var nowScroll=Date.now(), scrollDt=Math.max(16,nowScroll-lastScrollT);
+    var scrollSpeed=Math.abs(window.scrollY-lastScrollY)/scrollDt;
+    if(scrollSpeed>2.4) aware('ej, zwolnij, Duduś 😂 ledwo nadążam za tobą po stronie!',15000);
+    lastScrollY=window.scrollY; lastScrollT=nowScroll;
     var max=document.documentElement.scrollHeight-window.innerHeight;
     var p=max>0?clamp(window.scrollY/max,0,1):0;
     var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
@@ -1337,7 +1510,10 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       walker.classList.remove('walking');
       if(Date.now()-idleSince>9000){ idleSince=Date.now(); hop(); zaczep(); }
     }
-    walker.style.transform='translate('+pos.x+'px,'+pos.y+'px)'; walker.dataset.facing=facing; walker.dataset.walking=walker.classList.contains('walking')?'1':'0';
+    updateLook();
+    var peekScale=walker.dataset.peek==='1'?1.13:1;
+    var leanX=parseFloat(walker.dataset.lookX||'0')*7, leanY=parseFloat(walker.dataset.lookY||'0')*5;
+    walker.style.transform='translate('+(pos.x+leanX)+'px,'+(pos.y+leanY)+'px) scale('+peekScale+')'; walker.dataset.facing=facing; walker.dataset.walking=walker.classList.contains('walking')?'1':'0';
     /* Dymek i przycisk wyciszenia nie mogą być lustrzane */
     dymek.style.left=(pos.x<150?'82%':(pos.x>window.innerWidth-280?'18%':'50%'));
     dymek.style.transform='translate(-50%,'+(dymek.classList.contains('show')?'0':'8px')+')';
@@ -1351,8 +1527,42 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
   window.addEventListener('resize',computeTarget);
   computeTarget(); pos.x=target.x; pos.y=target.y;
   requestAnimationFrame(frame);
-  setTimeout(function(){ pokaz('heloo Duduś 🩷 chodzę tu za tobą po stronie, kliknij mnie 🥒🐔',4200); hop(); },2600);
+  setTimeout(function(){ knock('heloo Duduś 🩷 widzę cię za ekranem 👀 chodzę tu za tobą, kliknij mnie 🥒🐔'); hop(); },2600);
   setInterval(function(){ if(!document.hidden && !walker.classList.contains('walking')) zaczep(); },38000);
+
+
+  /* WOW: parallax hero, magnetyczne przyciski i delikatny ślad serc */
+  if(!reduced && window.matchMedia('(hover:hover)').matches){
+    var hero=document.querySelector('.hero'), photo=document.querySelector('.photo-card');
+    if(hero&&photo){
+      hero.addEventListener('pointermove',function(ev){
+        var r=hero.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+        photo.style.transform='rotate(2.4deg) perspective(1000px) rotateX('+(-y*6)+'deg) rotateY('+(x*8)+'deg) translate('+(x*10)+'px,'+(y*8)+'px)';
+      });
+      hero.addEventListener('pointerleave',function(){ photo.style.transform=''; });
+    }
+    document.querySelectorAll('.btn,.game-link,.music-btn').forEach(function(el){
+      el.addEventListener('pointermove',function(ev){
+        var r=el.getBoundingClientRect();
+        var x=ev.clientX-r.left-r.width/2, y=ev.clientY-r.top-r.height/2;
+        el.style.transform='translate('+(x*.14)+'px,'+(y*.20-2)+'px)';
+      });
+      el.addEventListener('pointerleave',function(){ el.style.transform=''; });
+    });
+    var lastHeart=0;
+    document.addEventListener('pointermove',function(ev){
+      var now=Date.now(); if(now-lastHeart<130) return; lastHeart=now;
+      var h=document.createElement('span'); h.className='cursor-heart';
+      h.textContent=['🩷','💚','✨'][Math.floor(Math.random()*3)];
+      h.style.left=ev.clientX+'px'; h.style.top=ev.clientY+'px';
+      h.style.fontSize=(11+Math.random()*8)+'px'; document.body.appendChild(h);
+      h.animate([
+        {transform:'translate(-50%,-50%) scale(.7)',opacity:.85},
+        {transform:'translate(calc(-50% + '+(Math.random()*36-18)+'px),-58px) scale(1.15) rotate('+(Math.random()*36-18)+'deg)',opacity:0}
+      ],{duration:850,easing:'ease-out'}).onfinish=function(){h.remove();};
+    },{passive:true});
+  }
 
   /* ===== Ogórczak 3D: bryła sea chickle (Three.js, fallback 2D) ===== */
   (function init3D(){
@@ -1436,9 +1646,15 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       var t=(now-t0)/1000;
       var walking=walker.dataset.walking==='1' && !reduced;
       var facing=parseFloat(walker.dataset.facing||'1');
-      var targetRot=reduced? .35 : facing*.62 + Math.sin(t*1.4)*.08;
+      var lookX=parseFloat(walker.dataset.lookX||'0'), lookY=parseFloat(walker.dataset.lookY||'0');
+      var peek=walker.dataset.peek==='1';
+      var targetRot=reduced? .35 : lookX*.72 + facing*.18 + Math.sin(t*1.4)*.05;
       if(spinT>0){ spinT=Math.max(0,spinT-.016); targetRot+=spinT*Math.PI*2; }
-      og.rotation.y+=(targetRot-og.rotation.y)*.09;
+      og.rotation.y+=(targetRot-og.rotation.y)*.10;
+      og.rotation.x+=(((reduced?0:lookY*.20))-og.rotation.x)*.08;
+      var targetScale=peek?1.14:1;
+      og.scale.setScalar(og.scale.x+(targetScale-og.scale.x)*.08);
+      og.position.z+=(((peek?.38:0))-og.position.z)*.08;
       if(walking){
         var sw=Math.sin(t*11);
         legL.rotation.x=sw*.75; legR.rotation.x=-sw*.75;
