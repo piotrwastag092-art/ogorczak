@@ -380,6 +380,18 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
  #og-walker .og-body,#og-walker .og-comb,#og-walker .og-tail,#og-walker.walking .leg-a,#og-walker.walking .leg-b,#og-walker.walking .wing-l,#og-walker.walking .wing-r{animation:none}
 }
 
+
+/* Ogórczak sea chickle — pikselowa sylwetka wg obrazu Piotra */
+#og-walker{width:118px}
+#plywajacy{width:118px;height:168px}
+#plywajacy svg{shape-rendering:crispEdges;image-rendering:pixelated}
+.sea-chickle-label{margin-top:-8px;text-align:center;font-family:"Courier New",monospace;font-weight:700;font-size:13px;letter-spacing:.04em;color:#142b1a;text-shadow:1px 1px 0 #fff, -1px 0 0 rgba(255,255,255,.7);pointer-events:none}
+#og-walker .og-flame{transform-origin:146px 70px;animation:ogFlame 1.8s steps(3) infinite}
+@keyframes ogFlame{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.06)}}
+#og-walker.walking .og-body{animation:ogWalkBob .42s steps(4) infinite}
+#og-walker .leg-a,#og-walker .leg-b{transform-origin:120px 292px}
+@media (max-width:760px){#og-walker{width:82px}#plywajacy{width:82px;height:118px}.sea-chickle-label{font-size:10px}}
+@media (prefers-reduced-motion:reduce){#og-walker .og-flame{animation:none}}
 </style>
 </head>
 <body>
@@ -1110,49 +1122,36 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
   <div id="plywajacy-dymek" role="status" aria-live="polite"></div>
   <button id="og-mute" type="button" aria-label="Wycisz zaczepki Ogórczaka" title="Wycisz zaczepki">🔕</button>
   <button id="plywajacy" type="button" aria-label="Ogórczak — kliknij, żeby pogadać" title="Popisz ze mną, Marcin!">
-    <svg viewBox="0 0 240 320" role="img" aria-label="Chodzący Ogórczak, gatunek ogórkus kurczakus">
-      <ellipse cx="120" cy="304" rx="64" ry="11" fill="rgba(16,40,26,.20)"/>
+    <svg viewBox="0 0 240 340" role="img" aria-label="Chodzący Ogórczak sea chickle, gatunek ogórkus kurczakus" shape-rendering="crispEdges">
+      <ellipse cx="122" cy="326" rx="58" ry="9" fill="rgba(16,40,26,.22)"/>
       <g class="og-body">
-        <g class="og-tail" fill="#f4b942">
-          <path d="M62 244C34 236 16 210 20 178c18 10 34 30 40 54z"/>
-          <path d="M178 244c28-8 46-34 42-66-18 10-34 30-40 54z"/>
-          <path d="M70 258c-24 2-42-12-48-34 17 2 34 14 44 30z" fill="#e89b2e"/>
-          <path d="M170 258c24 2 42-12 48-34-17 2-34 14-44 30z" fill="#e89b2e"/>
+        <g class="og-flame">
+          <rect x="138" y="6" width="16" height="16" fill="#f4fff8"/>
+          <rect x="146" y="20" width="16" height="16" fill="#dffbe9"/>
+          <rect x="132" y="34" width="18" height="18" fill="#c9f7d8"/>
+          <rect x="148" y="36" width="16" height="20" fill="#eafff2"/>
+          <rect x="138" y="52" width="20" height="20" fill="#b9f2c9"/>
         </g>
-        <g class="leg-a" stroke="#e89b2e" stroke-width="8" stroke-linecap="round" fill="none">
-          <path d="M98 274v22M98 296l-16 9M98 296v11M98 296l16 9"/>
+        <polygon points="170,70 188,60 188,80 170,90" fill="#42551d"/><polygon points="170,90 188,80 188,100 170,110" fill="#42551d"/><polygon points="170,110 188,100 188,120 170,130" fill="#4f6423"/><polygon points="170,130 188,120 188,140 170,150" fill="#42551d"/><polygon points="170,150 188,140 188,160 170,170" fill="#4f6423"/><polygon points="170,170 188,160 188,180 170,190" fill="#42551d"/><polygon points="170,190 188,180 188,200 170,210" fill="#4f6423"/><polygon points="170,210 188,200 188,220 170,230" fill="#5d7229"/><polygon points="170,230 188,220 188,240 170,250" fill="#42551d"/><polygon points="170,250 188,240 188,260 170,270" fill="#42551d"/><polygon points="170,270 188,260 188,280 170,290" fill="#5d7229"/>
+        <rect x="70" y="70" width="20" height="20" fill="#5d7229"/><rect x="90" y="70" width="20" height="20" fill="#7f9840"/><rect x="110" y="70" width="20" height="20" fill="#8aa544"/><rect x="130" y="70" width="20" height="20" fill="#4f6423"/><rect x="150" y="70" width="20" height="20" fill="#718636"/><rect x="70" y="90" width="20" height="20" fill="#718636"/><rect x="90" y="90" width="20" height="20" fill="#677c2f"/><rect x="110" y="90" width="20" height="20" fill="#718636"/><rect x="130" y="90" width="20" height="20" fill="#5d7229"/><rect x="150" y="90" width="20" height="20" fill="#677c2f"/><rect x="70" y="110" width="20" height="20" fill="#718636"/><rect x="90" y="110" width="20" height="20" fill="#677c2f"/><rect x="110" y="110" width="20" height="20" fill="#7f9840"/><rect x="130" y="110" width="20" height="20" fill="#718636"/><rect x="150" y="110" width="20" height="20" fill="#718636"/><rect x="70" y="130" width="20" height="20" fill="#8aa544"/><rect x="90" y="130" width="20" height="20" fill="#8aa544"/><rect x="110" y="130" width="20" height="20" fill="#718636"/><rect x="130" y="130" width="20" height="20" fill="#7f9840"/><rect x="150" y="130" width="20" height="20" fill="#718636"/><rect x="70" y="150" width="20" height="20" fill="#677c2f"/><rect x="90" y="150" width="20" height="20" fill="#8aa544"/><rect x="110" y="150" width="20" height="20" fill="#718636"/><rect x="130" y="150" width="20" height="20" fill="#677c2f"/><rect x="150" y="150" width="20" height="20" fill="#718636"/><rect x="70" y="170" width="20" height="20" fill="#7f9840"/><rect x="90" y="170" width="20" height="20" fill="#4f6423"/><rect x="110" y="170" width="20" height="20" fill="#4f6423"/><rect x="130" y="170" width="20" height="20" fill="#677c2f"/><rect x="150" y="170" width="20" height="20" fill="#718636"/><rect x="70" y="190" width="20" height="20" fill="#677c2f"/><rect x="90" y="190" width="20" height="20" fill="#677c2f"/><rect x="110" y="190" width="20" height="20" fill="#8aa544"/><rect x="130" y="190" width="20" height="20" fill="#718636"/><rect x="150" y="190" width="20" height="20" fill="#7f9840"/><rect x="70" y="210" width="20" height="20" fill="#718636"/><rect x="90" y="210" width="20" height="20" fill="#677c2f"/><rect x="110" y="210" width="20" height="20" fill="#7f9840"/><rect x="130" y="210" width="20" height="20" fill="#5d7229"/><rect x="150" y="210" width="20" height="20" fill="#8aa544"/><rect x="70" y="230" width="20" height="20" fill="#7f9840"/><rect x="90" y="230" width="20" height="20" fill="#677c2f"/><rect x="110" y="230" width="20" height="20" fill="#718636"/><rect x="130" y="230" width="20" height="20" fill="#677c2f"/><rect x="150" y="230" width="20" height="20" fill="#5d7229"/><rect x="70" y="250" width="20" height="20" fill="#677c2f"/><rect x="90" y="250" width="20" height="20" fill="#4f6423"/><rect x="110" y="250" width="20" height="20" fill="#7f9840"/><rect x="130" y="250" width="20" height="20" fill="#718636"/><rect x="150" y="250" width="20" height="20" fill="#677c2f"/><rect x="70" y="270" width="20" height="20" fill="#677c2f"/><rect x="90" y="270" width="20" height="20" fill="#4f6423"/><rect x="110" y="270" width="20" height="20" fill="#7f9840"/><rect x="130" y="270" width="20" height="20" fill="#5d7229"/><rect x="150" y="270" width="20" height="20" fill="#718636"/>
+        <rect x="70" y="110" width="20" height="20" fill="#050505"/>
+        <rect x="150" y="110" width="20" height="20" fill="#050505"/>
+        <g class="og-beak">
+          <rect x="48" y="130" width="144" height="22" fill="#d9a94f"/>
+          <rect x="48" y="152" width="144" height="20" fill="#b98534"/>
+          <polygon points="192,130 206,120 206,162 192,172" fill="#a8762c"/>
         </g>
-        <g class="leg-b" stroke="#d98a1f" stroke-width="8" stroke-linecap="round" fill="none">
-          <path d="M144 274v22M144 296l-16 9M144 296v11M144 296l16 9"/>
+        <rect x="100" y="172" width="42" height="42" fill="#f20d1d"/>
+        <g class="leg-a" fill="#c47b24">
+          <rect x="88" y="290" width="12" height="18"/><rect x="76" y="308" width="34" height="10"/>
         </g>
-        <path d="M120 34c36 0 60 28 60 70v142c0 32-25 50-60 50s-60-18-60-50V104c0-42 24-70 60-70z" fill="url(#ogBody)"/>
-        <path d="M88 48c-8 62-8 168 0 228M152 48c8 62 8 168 0 228" stroke="rgba(227,239,210,.38)" stroke-width="9" fill="none" stroke-linecap="round"/>
-        <g fill="rgba(227,239,210,.55)"><circle cx="82" cy="124" r="4"/><circle cx="160" cy="108" r="4"/><circle cx="76" cy="214" r="4"/><circle cx="164" cy="228" r="4"/></g>
-        <g class="wing-l">
-          <path d="M62 168c-28 10-40 38-31 64 5 14 20 18 31 8 15-13 17-42 8-66z" fill="#f4b942"/>
-          <path d="M50 192c9 15 9 32 0 48M65 184c8 17 8 36 0 53" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="leg-b" fill="#a8641c">
+          <rect x="138" y="290" width="12" height="18"/><rect x="126" y="308" width="34" height="10"/>
         </g>
-        <g class="wing-r">
-          <path d="M178 168c28 10 40 38 31 64-5 14-20 18-31 8-15-13-17-42-8-66z" fill="#f4b942"/>
-          <path d="M190 192c-9 15-9 32 0 48M175 184c-8 17-8 36 0 53" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </g>
-        <g class="og-comb" fill="#e23b3b">
-          <circle cx="94" cy="32" r="16"/><circle cx="120" cy="21" r="19"/><circle cx="146" cy="32" r="16"/>
-          <path d="M82 45c11-13 65-13 76 0-9 9-67 9-76 0z"/>
-        </g>
-        <path d="M120 38c-2-14 4-24 16-30 3 13-3 25-16 30z" fill="#7ac74f"/>
-        <g class="og-eye"><circle cx="92" cy="104" r="11" fill="#142b1a"/><circle cx="96" cy="100" r="3.6" fill="#fff"/></g>
-        <g class="og-eye"><circle cx="148" cy="104" r="11" fill="#142b1a"/><circle cx="152" cy="100" r="3.6" fill="#fff"/></g>
-        <ellipse cx="73" cy="135" rx="13" ry="8" fill="#f2a0a8" opacity=".8"/>
-        <ellipse cx="167" cy="135" rx="13" ry="8" fill="#f2a0a8" opacity=".8"/>
-        <path d="M88 126h64l-32 32z" fill="#f4a62a"/>
-        <path d="M97 129h46l-23 21z" fill="#f7bc4f"/>
-        <ellipse cx="104" cy="166" rx="9" ry="14" fill="#e23b3b"/>
-        <ellipse cx="136" cy="166" rx="9" ry="14" fill="#e23b3b"/>
-        <path d="M120 240c-14-12-30-4-30 8 0 12 16 20 30 30 14-10 30-18 30-30 0-12-16-20-30-8z" fill="#ff5d8f"/>
       </g>
     </svg>
   </button>
+  <div class="sea-chickle-label" aria-hidden="true">sea chickle</div>
 </div>
 <script src="czat.js"></script>
 <script>
@@ -1229,6 +1228,7 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
     'marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷',
     'kocham cię, wiesz? tak po prostu, bardzo bardzo 😘',
     'hai:3 Duduś, co tam u ciebie, Kotku?',
+    'sea chickle 🥒🐔 tak, to ja, nie mylić z nikim innym 😂',
     'nie zamartwiaj się na zapas, jestem tu i chodzę za tobą 🫶',
     'całego cię wytulę, jak tylko mnie klikniesz 🧸'
   ];
