@@ -221,6 +221,11 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 .event-card h3{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;color:var(--green-950);margin-bottom:8px;line-height:1.25}
 .event-card p{color:var(--ink-soft);font-size:.97rem}
 .event-card .e-emoji{font-size:1.7rem;display:block;margin-bottom:10px}
+.game-card{display:flex;flex-direction:column}
+.game-card p{flex:1}
+.game-link{margin-top:16px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:.95rem;padding:11px 20px;border-radius:999px;background:var(--green-900);color:#fff;box-shadow:0 10px 24px rgba(23,61,36,.28);transition:transform .2s,background .2s}
+.game-link:hover{background:var(--green-700);transform:translateY(-2px)}
+.game-link:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .dict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .dict-card{background:var(--green-950);color:#f3efdd;border-radius:20px;padding:24px}
 .dict-card.light{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
@@ -325,6 +330,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <li><a href="#wydarzenia">Wydarzenia</a></li>
         <li><a href="#kronika">Kronika</a></li><li><a href="#czat">Czat z Ogórczakiem</a></li><li><a href="#slownik">Nasz słownik</a></li>
         <li><a href="#wspomnienia">Wspomnienia</a></li>
+        <li><a href="#gry">Gry Ogórczaka</a></li>
       </ul>
     </nav>
     <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" title="Włącz / wyłącz muzykę">
@@ -707,6 +713,54 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
           <img alt="Czapla nad wodą" loading="lazy">
           <span class="g-caption">Czapla nad wodą<small>grudzień 2026</small></span>
         </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRY OGÓRCZAKA -->
+  <section class="events" id="gry" aria-labelledby="gry-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Ogórczak żyje, i to jak</p>
+        <h2 id="gry-title">Gry Ogórczaka 🎮🥒</h2>
+        <p>Bo jeden Ogórczak na stronie to za mało, Duduś. Piotr narobił mu całe uniwersum gier — karm go, zbieraj grzyby, nie daj się dzikowi i ratuj północ. Kurwa, jest co robić.</p>
+      </div>
+      <div class="event-grid">
+        <article class="event-card game-card reveal">
+          <span class="e-emoji" aria-hidden="true">🌙</span>
+          <p class="e-date">Przygoda · platforma</p>
+          <h3>Ogórczak: Droga do Watykanu</h3>
+          <p>Boss-indyk ukradł Ziarno Północy, więc Ogórczak, Piotr i Marcin wyruszają z kotem Lucyferem ratować północ. Dwanaście stref, crafting, sekrety i Rada Absurdu. Największa z naszych gier, temsz.</p>
+          <a class="game-link" href="https://piotrwastag092-art.github.io/ogorczak-droga-do-watykanu/" target="_blank" rel="noopener">Graj teraz 🎮</a>
+        </article>
+        <article class="event-card game-card reveal">
+          <span class="e-emoji" aria-hidden="true">❤️</span>
+          <p class="e-date">Opieka · pet</p>
+          <h3>Ogórczak — Twój pet</h3>
+          <p>Karm Ogórczaka świeżym ogórkiem, pizzą, czekoladą albo serduszkiem Marcina i patrz, jak rośnie mu miłość. Banan też jest, ale to już zboczone XD.</p>
+          <a class="game-link" href="https://piotrwastag092-art.github.io/Ogorczak-your-pet/" target="_blank" rel="noopener">Graj teraz 🎮</a>
+        </article>
+        <article class="event-card game-card reveal">
+          <span class="e-emoji" aria-hidden="true">🍄</span>
+          <p class="e-date">Symulator · wieś</p>
+          <h3>Ogórczak Simulator</h3>
+          <p>Marcin, zbieraj grzyby, unikaj trujących, gładź kury, wołaj czarnego Lucyfera i walcz z dzikiem. Piotrek chodzi po mapie — napisz do niego, kaczkuuu 🦆.</p>
+          <a class="game-link" href="https://piotrwastag092-art.github.io/Ogorczak-Simulator/" target="_blank" rel="noopener">Graj teraz 🎮</a>
+        </article>
+        <article class="event-card game-card reveal">
+          <span class="e-emoji" aria-hidden="true">🐗</span>
+          <p class="e-date">Symulator · farma</p>
+          <h3>Ogórczak — Przygody Marcina</h3>
+          <p>Żywy świat pełen konsekwencji: farma stoi, buduj zagrodę, zbieraj drewno i nie daj się dzikowi. Lucyfer poluje, grzyby bywają trujące, a Piotrek żyje swoim życiem.</p>
+          <a class="game-link" href="https://piotrwastag092-art.github.io/Ogorczak-Sim/" target="_blank" rel="noopener">Graj teraz 🎮</a>
+        </article>
+        <article class="event-card game-card reveal">
+          <span class="e-emoji" aria-hidden="true">🏡</span>
+          <p class="e-date">Symulator · życie na wsi</p>
+          <h3>Ogórczak — Życie na wsi</h3>
+          <p>Wersja wiejska przygód Marcina: zagroda, drewno, kury do głaskania i dzik, który tylko czeka, aż się zagapisz. Gut? Gut.</p>
+          <a class="game-link" href="https://piotrwastag092-art.github.io/ogorczak-zycie-na-wsi/" target="_blank" rel="noopener">Graj teraz 🎮</a>
+        </article>
       </div>
     </div>
   </section>
