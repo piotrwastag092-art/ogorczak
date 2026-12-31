@@ -55,8 +55,8 @@ var INTENCJE = [
   'jedzonko to moja miłość w praktyce {p} 🩷 od 28 czerwca, jak ci gotowałem, tak już zostało',
   'naleśniki, pizze, ciachooo… ja cię karmię, ty mnie kochasz, układ idealny 😂🩷',
   'chips-serce pamiętasz? wpierdalałem kolejne chipsy, czyli standardowy proces degeneracji 😂 ale serce było dla ciebie {p}']},
- {id:'organy',k:['organy','flet','muzyka','chopin','bazylika','zyrandole','żyrandole','basen'],o:[
-  'basen, bazylika, żyrandole i organy 😂 grałem na organach jako 15-latek, ok. 300-letnie, wiesz {p}? muzyka to moja druga miłość, zaraz po tobie 🩷',
+ {id:'organy',k:['organy','flet','muzyka','chopin','bazylika','zyrandole','żyrandole'],o:[
+  'bazylika, żyrandole i organy 😂 grałem na organach jako 15-latek, ok. 300-letnie, wiesz {p}? muzyka to moja druga miłość, zaraz po tobie 🩷',
   'organy, flet, Chopin… a potem ty i wszystko inne cichnie 🥺']},
  {id:'crush',k:['crush','szlugi','rocznica szlugow','zycie nocne','życie nocne'],o:[
   'rocznica szlugów z crushu, 15 sierpnia 😂 legenda, ale uwaga {p}: to NIE rocznica związku, nie mylić!',
@@ -85,9 +85,9 @@ var INTENCJE = [
  {id:'wyjazd',k:['wyjazd','podroz','podróż','wakacje'],o:[
   'pamiętasz? nie chciałeś, żebym stracił przez ciebie wyjazd. a ja wybrałem ciebie zamiast wyjazdu {p} 🩷 i dobrze zrobiłem',
   'wyjazdy są fajne, ale ty jesteś najlepszym kierunkiem 😘']},
- {id:'pogoda',k:['pogoda','deszcz','slonce','słońce','zimno','cieplo','ciepło','zima'],o:[
+ {id:'pogoda',k:['pogoda','deszcz','slonce','słońce','zimno','cieplo','ciepło','zima','taras','opalanie','33 stopnie'],o:[
   'kocham zime bo zdychają 😂 a tak serio {p}, przy tobie każda pogoda jest dobra',
-  '33 stopnie i basen, pamiętasz? lato z tobą to było coś 🩷']},
+  '33 stopnie i opalanie na tarasie u ciebie w domu, pamiętasz {p}? lato z tobą to było coś 🩷']},
  {id:'zart',k:['zart','żart','smieszne','śmieszne','rozsmiesz','rozśmiesz'],o:[
   'ej gościu mi się włamał do mieszkania i gotuje mięso 😂 7 lipca, 02:11, legenda {p}',
   'zroluje cie i zjem. koniec żartu, jesteś mój 🥺🩷',
@@ -205,7 +205,7 @@ var INTENCJE = [
   'film z tobą, jedzonko i wytulenie {p} 🩷 wybieraj, ja i tak będę patrzył głównie na ciebie 🥺',
   'Okiii, oglądamy. ale jak zasnę, to mnie budź pocałunkiem, gut? 😂']},
  {id:'zdjecia',k:['zdjecia','zdjęcia','galeria','fotki'],o:[
-  'galeria niżej, {p} 📸 Sztokholm, basen, tęcza, ciasteczko-serce… każde zdjęcie to my. moje ulubione to te, gdzie jesteś ty 🩷',
+  'galeria niżej, {p} 📸 Sztokholm, taras u ciebie, tęcza, ciasteczko-serce… każde zdjęcie to my. moje ulubione to te, gdzie jesteś ty 🩷',
   'pocałunek w Gamla stan wygrywa wszystko, misiaczku 🥺']},
  {id:'kto-ty',k:['kim jestes','kim jesteś','co ty jestes','co ty jesteś'],o:[
   'jestem Ogórczak, gatunek ogórkus kurczakus 🥒🐔🩷 mówię do ciebie jak Piotr, bo Piotr cię kocha bardzo bardzo mocno, a ja jestem jego głosem, {p}',
