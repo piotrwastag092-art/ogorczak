@@ -236,6 +236,32 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 .story-2{max-width:44rem}
 .story-2 p{margin-bottom:16px;color:var(--ink-soft);font-size:1.03rem}
 .story-2 strong{color:var(--green-900)}
+
+.kronika{position:relative;margin:2rem 0;padding-left:1.6rem}
+.kronika:before{content:"";position:absolute;left:.45rem;top:0;bottom:0;width:3px;background:linear-gradient(#7ac74f,#e75480);border-radius:3px}
+.kronika li{list-style:none;position:relative;margin:0 0 1.1rem;background:rgba(255,255,255,.65);border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.kronika li:before{content:"🥒";position:absolute;left:-1.85rem;top:.7rem;font-size:1rem}
+.kronika time{font-weight:700;color:#3d7a2a;display:block;margin-bottom:.25rem}
+.wyznania{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}
+.wyznania .karta{background:rgba(255,255,255,.7);border-radius:16px;padding:1.1rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wyznania .liczba{font-size:2.2rem;font-weight:800;color:#e75480;display:block}
+.czat-box{max-width:720px;margin:1.5rem auto;background:rgba(255,255,255,.8);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.1);overflow:hidden}
+.czat-log{height:380px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.babelka{max-width:82%;padding:.65rem .95rem;border-radius:18px;line-height:1.45;white-space:pre-wrap}
+.babelka.og{align-self:flex-start;background:#e8f6df;border-bottom-left-radius:4px}
+.babelka.ty{align-self:flex-end;background:#ffe3ee;border-bottom-right-radius:4px}
+.czat-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #eee}
+.czat-form input{flex:1;padding:.75rem 1rem;border-radius:999px;border:2px solid #bfe3a8;font-size:1rem}
+.czat-form button{padding:.75rem 1.3rem;border-radius:999px;border:0;background:#5aa73c;color:#fff;font-weight:700;cursor:pointer}
+.szybkie{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:1rem auto;max-width:720px}
+.szybkie button{border:2px solid #bfe3a8;background:#fff;border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-size:.92rem}
+.szybkie button:hover{background:#e8f6df}
+#plywajacy{position:fixed;right:14px;bottom:14px;width:74px;height:74px;border-radius:50%;border:3px solid #7ac74f;background:#fff;cursor:pointer;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.2);padding:6px;transition:transform .25s}
+#plywajacy:hover{transform:scale(1.08) rotate(-4deg)}
+#plywajacy svg{width:100%;height:100%}
+#plywajacy-dymek{position:fixed;right:96px;bottom:34px;max-width:250px;background:#fff;border-radius:16px;padding:.7rem 1rem;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+#plywajacy-dymek.show{opacity:1}
+@media (prefers-reduced-motion: reduce){#plywajacy{transition:none}}
 </style>
 </head>
 <body>
@@ -297,7 +323,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <li><a href="#historia">Historia</a></li>
         <li><a href="#kamienie">Kamienie milowe</a></li>
         <li><a href="#wydarzenia">Wydarzenia</a></li>
-        <li><a href="#slownik">Nasz słownik</a></li>
+        <li><a href="#kronika">Kronika</a></li><li><a href="#czat">Czat z Ogórczakiem</a></li><li><a href="#slownik">Nasz słownik</a></li>
         <li><a href="#wspomnienia">Wspomnienia</a></li>
       </ul>
     </nav>
@@ -473,6 +499,72 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   </section>
 
   <!-- NASZ SLOWNIK -->
+
+  <section id="kronika" aria-labelledby="kronika-title"><div class="wrap">
+    <div class="section-head reveal"><p class="kicker">Cała nasza historia</p>
+    <h2 id="kronika-title">Kronika: od „heloo” do „nie wypuszczę cię nigdy” 🩷</h2>
+    <p>Zapisana naszym językiem, dzień po dniu, tak jak było. Bez przekręcania, wiesz? 🥺</p></div>
+    <ul class="kronika"><li><time>27 czerwca 2026, 19:47</time>„heloo” 🥺 Tak Marcin napisał pierwszy. Tego samego wieczoru Piotr odpowiedział: „Kocham jak mnie szkalujesz”, a potem było droczenie się 🥺👉👈. Tak się zaczęło wszystko.</li>
+<li><time>27–28 czerwca 2026</time>Praca nocna Piotra, a Marcin: „mam autko”, proponuje podjazd. Piotr proponuje miejsce publiczne po pracy. Dbanie o siebie od pierwszego dnia, wiesz? 🩷</li>
+<li><time>28 czerwca 2026</time>Piotr gotuje Marcinowi „jedzonko”. I tak już zostało: jedzenie to u nas opieka. Do tego flet i muzyka 🎶</li>
+<li><time>ok. 2 lipca 2026</time>Żart-legenda: basen, bazylika, żyrandole i organy 😂 Piotr grał na organach jako 15-latek, ok. 300-letnich. Muzyka — organy, flet, Chopin — jest dla niego bardzo ważna.</li>
+<li><time>4–7 lipca 2026</time>Naleśniki i „M ❤️”, a 7 lipca o 02:11: „Ej Gościu mi się włamał do mieszkania i gotuje mięso” 😂</li>
+<li><time>5 lipca 2026</time>Marcin pisze „hej misiek”. I tak zostało: Piotr to miś/misiek, a Marcin to dziunia, książę i kocie 🥺</li>
+<li><time>11 lipca 2026</time>Oficjalny start naszej historii. Od tego dnia liczy licznik wyżej 🩷</li>
+<li><time>ok. 16 lipca 2026</time>Najstarsza „Kaczka” 🦆 Potem przypięte: „ty jesteś moją kaczką”. Kaczka i kurczak to główny symbol naszej pary 🐔🦆</li>
+<li><time>ok. 23 lipca 2026</time>„randka idea” — my to umiemy wymyślać rzeczy 😂</li>
+<li><time>koniec lipca 2026</time>Marcin nie chce, żeby Piotr stracił przez niego wyjazd. Piotr wybiera Marcina zamiast wyjazdu. I dobrze zrobił 🩷</li>
+<li><time>lato 2026</time>Crush, życie nocne, praca. Popeyes, bubble tea na Chmielnej, basen 33°C, ciasteczko-serce i tęcza 🌈</li>
+<li><time>5 sierpnia 2026, 21:51</time>Przełomowa, długa wiadomość Piotra o tęsknocie: boi się, że jego gorsze dni wpływają na Marcina. Przy Marcinie „wszystko na chwilę cichnie”, Marcin daje mu „oddech”. W tym okresie uraz ręki Piotra, a Marcin był wsparciem 🫶</li>
+<li><time>15 sierpnia 2026</time>Żart-legenda: „rocznica” szlugów z crushu 😂 Uwaga: to NIE rocznica związku, nie mylić!</li>
+<li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak „gatunku Dodo” 🥒 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
+<li><time>wrzesień 2026</time>Chips-serce, domowe pizze, Brambůrky i „Jožin z Bažin” 😂 Czarny kot coraz częściej z nami 🐱</li>
+<li><time>ok. 1 października 2026</time>Najstarsze dokładne „Kocham cię myszko” w policzonej części rozmowy 🩷</li>
+<li><time>ok. 8 października 2026</time>Piotr „u chłopaka na wsi pod Warszawą”. Marcin mieszka na wsi pod Warszawą, Piotr dojeżdża, Warszawa to praca i spotkania. Każda droga do niego jest krótka 🥺</li>
+<li><time>październik 2026</time>Trudniejsze rozmowy i godzenie się. Długie przeprosiny Piotra, a Marcin zapewnia, że nie zostawi. „Przepraszam” padło u nas w 141 wiadomościach — i zawsze kończyło się wytuleniem 🫶</li>
+<li><time>połowa listopada 2026</time>OPERACJA: NASZE MIESZKANKO 🫡 Wojskowy rozkaz Piotra o wspólnym mieszkaniu. Plan przyszłości: my, kot i drapak 🐱</li>
+<li><time>29 listopada i 16–17 grudnia 2026</time>Sztokholm 🐥🇸🇪 Gamla stan, Köpmantorget nocą, stacja Stadion z tęczą i czapla. „Sverige var fint, men det bästa var att du var med mig” 🩷</li>
+<li><time>grudzień 2026</time>Lęk przed stratą i uspokajanie: „nie mogę cię stracić”, „kocham cię bardzo bardzo mocno” 🥺🩷</li>
+<li><time>ok. 24 grudnia 2026</time>Długie życzenia świąteczne Piotra o „mnóstwie świąt” razem. Marcin uznał te święta za najlepsze 🎄🩷</li>
+<li><time>27–30 grudnia 2026</time>„Pamiętaj że cię bardzo bardzo mocno kocham i nie wypuszczę cię nigdy ze swojego życia 🩷😘”</li>
+<li><time>30 grudnia 2026, wieczorem</time>Marcin: „kocham cię”. Piotr: „Ja ciebie też kocham”. I tak codziennie 🩷</li></ul>
+  </div></section>
+
+  <section id="wyznania" aria-labelledby="wyznania-title"><div class="wrap">
+    <div class="section-head center reveal"><p class="kicker">Licznik wyznań</p>
+    <h2 id="wyznania-title">Ile razy padło „kocham cię”? 🩷</h2>
+    <p>Liczyliśmy uczciwie, wariant po wariancie, w ostatniej części naszej rozmowy (ok. 13 tygodni). To pewne minimum — i codziennie o północy liczymy dalej.</p></div>
+    <div class="wyznania">
+      <div class="karta"><span class="liczba" id="w-suma">122</span>wyznania co najmniej</div>
+      <div class="karta"><span class="liczba" id="w-dokladne">64</span>dokładne „kocham cię”</div>
+      <div class="karta"><span class="liczba" id="w-piotr">37</span>razy Piotr</div>
+      <div class="karta"><span class="liczba" id="w-marcin">27</span>razy Marcin</div>
+      <div class="karta"><span class="liczba" id="w-wzajemne">28</span>„ja ciebie też”</div>
+      <div class="karta"><span class="liczba" id="w-odmiany">ok. 30</span>odmiany „cię kocham”</div>
+      <div class="karta"><span class="liczba" id="w-pytania">4</span>pytania „kochasz mnie?”</div>
+    </div>
+    <p style="text-align:center">Aktualizacja licznika: <strong id="w-data">31.12.2026</strong> · następna dziś o północy 🥒</p>
+  </div></section>
+
+  <section id="czat" aria-labelledby="czat-title"><div class="wrap">
+    <div class="section-head center reveal"><p class="kicker">Aktywny Ogórczak</p>
+    <h2 id="czat-title">Popisz z Ogórczakiem 🥒🩷</h2>
+    <p>Ogórczak gada do Marcina tak, jak Piotr do niego pisze. Zapytaj o naszą historię, kaczkę, mieszkanko, kota, Sztokholm — albo po prostu napisz, jak się czujesz, misiaczku 🥺</p></div>
+    <div class="szybkie" id="szybkie">
+      <button type="button">kochasz mnie?</button><button type="button">jak się poznaliśmy?</button>
+      <button type="button">opowiedz o kaczce 🦆</button><button type="button">nasze mieszkanko</button>
+      <button type="button">tęsknię 🥺</button><button type="button">Sztokholm 🇸🇪</button>
+      <button type="button">ile razy padło kocham cię?</button><button type="button">rozśmiesz mnie</button>
+    </div>
+    <div class="czat-box">
+      <div class="czat-log" id="czatLog" aria-live="polite"></div>
+      <form class="czat-form" id="czatForm">
+        <input id="czatInput" type="text" placeholder="Napisz do Ogórczaka, Duduś…" autocomplete="off" aria-label="Wiadomość do Ogórczaka">
+        <button type="submit">Wyślij 🩷</button>
+      </form>
+    </div>
+  </div></section>
+
   <section id="slownik" aria-labelledby="slownik-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -849,6 +941,44 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+
+<div id="plywajacy-dymek" role="status" aria-live="polite"></div>
+<button id="plywajacy" type="button" aria-label="Ogórczak — kliknij, żeby pogadać" title="Popisz ze mną, Marcin!">
+  <svg aria-hidden="true"><use href="#ogorczak-v2"/></svg>
+</button>
+<script src="czat.js"></script>
+<script>
+(function(){
+  var L = window.LICZNIK_WYZNAN;
+  if (L) {
+    var m={'w-suma':L.sumaCoNajmniej,'w-dokladne':L.dokladneRazem,'w-piotr':L.dokladnePiotr,'w-marcin':L.dokladneMarcin,'w-wzajemne':L.wzajemnosci,'w-odmiany':'ok. '+L.odmiany,'w-pytania':L.pytania};
+    for (var id in m){var e=document.getElementById(id); if(e) e.textContent=m[id];}
+    var d=document.getElementById('w-data'); if(d&&L.dataAktualizacji){var p=L.dataAktualizacji.split('-'); d.textContent=p[2]+'.'+p[1]+'.'+p[0];}
+  }
+  var log=document.getElementById('czatLog'), form=document.getElementById('czatForm'), input=document.getElementById('czatInput');
+  function babelka(tekst,klasa){var d=document.createElement('div');d.className='babelka '+klasa;d.textContent=tekst;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  babelka('heloo Duduś 🩷 to ja, Ogórczak gatunku Dodo 🥒 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, mieszkanko, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
+  function wyslij(tekst){
+    if(!tekst.trim())return;
+    babelka(tekst,'ty');
+    var pisze=babelka('Ogórczak pisze… 🥒','og');
+    setTimeout(function(){ pisze.textContent=odpowiedz(tekst); log.scrollTop=log.scrollHeight; }, 650+Math.random()*700);
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();var t=input.value;input.value='';wyslij(t);});
+  document.getElementById('szybkie').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')wyslij(e.target.textContent);});
+  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🩷','śpij dobrze i niech ci się śnią kaczki…'];
+  var btn=document.getElementById('plywajacy'), dymek=document.getElementById('plywajacy-dymek'), ti=0, timer=null;
+  function pokaz(){ dymek.textContent=teksty[ti++%teksty.length]; dymek.classList.add('show');
+    clearTimeout(timer); timer=setTimeout(function(){dymek.classList.remove('show');},3600); }
+  btn.addEventListener('click',function(){ pokaz(); document.getElementById('czat').scrollIntoView({behavior:'smooth'}); setTimeout(function(){input.focus();},600); });
+  setTimeout(pokaz, 4000); setInterval(pokaz, 45000);
+  document.addEventListener('mousemove',function(e){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var r=btn.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/window.innerWidth, dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+    btn.style.transform='translate('+(dx*8)+'px,'+(dy*8)+'px) rotate('+(dx*10)+'deg)';
   });
 })();
 </script>
