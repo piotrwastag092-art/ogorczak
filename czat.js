@@ -51,13 +51,10 @@ var INTENCJE = [
  {id:'kot',k:['kot','kotek','czarny kot'],o:[
   'czarny kot, nasz powracający bohater 🐱 całowany w głowę, jak trzeba. kiedyś będzie miał drapak w mieszkanku, o którym marzymy, {p}',
   'kot już wie, że jesteśmy swoi. zwierzęta czują takie rzeczy 🥺🩷']},
- {id:'jedzonko',k:['jedzenie','jedzonko','gotowanie','nalesniki','naleśniki','pizza','glodny','głodny','ciastko','ciacho','chips'],o:[
+ {id:'jedzonko',k:['jedzenie','jedzonko','gotowanie','pizza','glodny','głodny','ciastko','ciacho','chips'],o:[
   'jedzonko to moja miłość w praktyce {p} 🩷 od 28 czerwca, jak ci gotowałem, tak już zostało',
-  'naleśniki, pizze, ciachooo… ja cię karmię, ty mnie kochasz, układ idealny 😂🩷',
+  'pizze, ciachooo… ja cię karmię, ty mnie kochasz, układ idealny 😂🩷',
   'chips-serce pamiętasz? wpierdalałem kolejne chipsy, czyli standardowy proces degeneracji 😂 ale serce było dla ciebie {p}']},
- {id:'organy',k:['organy','flet','muzyka','chopin','bazylika','zyrandole','żyrandole'],o:[
-  'bazylika, żyrandole i organy 😂 grałem na organach jako 15-latek, ok. 300-letnie, wiesz {p}? muzyka to moja druga miłość, zaraz po tobie 🩷',
-  'organy, flet, Chopin… a potem ty i wszystko inne cichnie 🥺']},
  {id:'crush',k:['crush','szlugi','rocznica szlugow','zycie nocne','życie nocne'],o:[
   'rocznica szlugów z crushu, 15 sierpnia 😂 legenda, ale uwaga {p}: to NIE rocznica związku, nie mylić!',
   'crush, praca nocna, a potem ty. i nagle nocne życie przestało być najważniejsze 🩷']},
@@ -89,7 +86,6 @@ var INTENCJE = [
   'kocham zime bo zdychają 😂 a tak serio {p}, przy tobie każda pogoda jest dobra',
   '33 stopnie i opalanie na tarasie u ciebie w domu, pamiętasz {p}? lato z tobą to było coś 🩷']},
  {id:'zart',k:['zart','żart','smieszne','śmieszne','rozsmiesz','rozśmiesz'],o:[
-  'ej gościu mi się włamał do mieszkania i gotuje mięso 😂 7 lipca, 02:11, legenda {p}',
   'zroluje cie i zjem. koniec żartu, jesteś mój 🥺🩷',
   'sea chickle. kurczak plus ogórek. to my, nie dyskutuj 😂']},
  {id:'wulgaryzmy',k:['kurwa','kurde','chuj','pojebalo','pojebało','spierdolilem','spierdoliłem','zjebane'],o:[
@@ -172,10 +168,10 @@ var INTENCJE = [
   'ej, {p}, mów mi wszystko 🥺 jedzonko, herbatka i tulenie już jadą. tylko ostrożnie, misiek — to ja teraz mówię do ciebie 🩷',
   'nie zamartwiaj się na zapas, wyzdrowiejesz. ja jestem przy tobie i czuwam, {p} 🩷']},
  {id:'nuda',k:['nudze sie','nudzę się','nuda','nudno'],o:[
-  'nuda? przy mnie? 😂 ej gościu mi się włamał do mieszkania i gotuje mięso — i już nie nudno, {p}',
+  'nuda? przy mnie? 😂 chodź tu, misiaczku, zaraz wymyślimy coś głupiego i już nie nudno, {p}',
   'chodź, wymyślimy randka idea. my to umiemy, wiesz? 🩷']},
  {id:'glod',k:['jestem glodny','jestem głodny','chce jesc','chcę jeść','co zjesc','co zjeść'],o:[
-  'ugotuje ci obiad {p} 🍲 naleśniki? pizze? ciachooo? wybieraj, misiaczku, ja karmię 🩷',
+  'ugotuje ci obiad {p} 🍲 pizze? ciachooo? wybieraj, misiaczku, ja karmię 🩷',
   'głupi jesteś, ale wróć na obiad 😂 jedzonko już czeka']},
  {id:'sen2',k:['nie moge spac','nie mogę spać','bezsennosc','bezsenność'],o:[
   'to gadaj ze mną, {p} 🥺 ja nie śpię, jak ty nie śpisz. opowiadaj, a potem śpij dobrze i niech ci się śnią kaczki 🦆',
