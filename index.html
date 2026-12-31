@@ -533,6 +533,11 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 #og-walker.act-slide #plywajacy{animation:ogSlide .8s ease-in-out 3}
 @keyframes ogSlide{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) translateY(8px)}}
 @media (prefers-reduced-motion:reduce){#og-walker[class*="act-"] #plywajacy{animation:none}}
+
+/* Górny pasek: chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę */
+.nav{transition:transform .38s cubic-bezier(.22,.8,.28,1);will-change:transform}
+.nav.nav-schowana{transform:translateY(calc(-100% - 28px));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 </style>
 </head>
 <body>
@@ -2017,6 +2022,25 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     }
     requestAnimationFrame(animate);
   })();
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav'); if(!nav)return;
+  var lastY=window.scrollY||0, ticking=false;
+  function update(){
+    ticking=false;
+    var y=Math.max(0,window.scrollY||0);
+    if(y<=100){ nav.classList.remove('nav-schowana'); }
+    else if(y>lastY+4){ nav.classList.add('nav-schowana'); }
+    else if(y<lastY-4){ nav.classList.remove('nav-schowana'); }
+    lastY=y;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  },{passive:true});
+  update();
 })();
 </script>
 </body>
