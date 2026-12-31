@@ -625,6 +625,28 @@ img{content-visibility:auto}
  .section-head{transform:translateZ(46px)}
  .event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{transform:translateZ(24px)}
 }
+
+/* ===== Akcent noworoczny/sylwestrowy (31.12 i 1.01) ===== */
+#syl-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none;display:none}
+#syl-canvas.on{display:block}
+#syl-overlay{position:fixed;inset:0;z-index:201;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s ease;padding:24px}
+#syl-overlay.show{opacity:1}
+#syl-overlay .syl-title{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(2.2rem,7.5vw,5.6rem);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(92deg,#123d22 4%,#2e7d43 30%,#d6336c 62%,#f4b942 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(255,255,255,.75)) drop-shadow(0 4px 18px rgba(214,51,108,.35));transform:translateY(26px) scale(.94);transition:transform 1s cubic-bezier(.18,1.4,.3,1)}
+#syl-overlay.show .syl-title{transform:translateY(0) scale(1)}
+#syl-overlay .syl-years{margin-top:14px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(3.4rem,13vw,9.5rem);line-height:1;letter-spacing:.01em;color:#123d22;text-shadow:0 0 0 #fff,0 14px 44px rgba(255,255,255,.8),0 6px 26px rgba(46,125,67,.45);display:flex;align-items:baseline;justify-content:center}
+#syl-overlay .syl-digit{display:inline-block;min-width:.62em;perspective:600px}
+#syl-overlay .syl-digit .syl-flip{display:inline-block;transform-origin:50% 100%}
+#syl-overlay .syl-digit.flipping .syl-flip{animation:sylFlip 1.1s cubic-bezier(.2,1.6,.3,1) both}
+@keyframes sylFlip{0%{transform:rotateX(0) scale(1);color:#123d22}45%{transform:rotateX(-92deg) scale(1.35);color:#d6336c}70%{transform:rotateX(18deg) scale(1.18);color:#f4b942}100%{transform:rotateX(0) scale(1);color:#d6336c}}
+#syl-overlay .syl-sub{margin-top:10px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.6vw,1.5rem);color:#1e5631;text-shadow:0 2px 18px rgba(255,255,255,.9)}
+#og-rocket{position:absolute;right:-6px;bottom:26px;width:26px;height:64px;z-index:3;pointer-events:none;opacity:0;transform:translate(-34px,16px) rotate(-38deg) scale(.4);transform-origin:50% 90%;transition:transform .8s cubic-bezier(.2,1.5,.3,1),opacity .35s}
+#og-rocket::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border:11px solid transparent;border-bottom:20px solid #d6336c;border-top:0}
+#og-rocket::after{content:"";position:absolute;left:4px;right:4px;top:18px;bottom:8px;border-radius:5px;background:repeating-linear-gradient(180deg,#f4b942 0 9px,#2e7d43 9px 18px,#d6336c 18px 27px);box-shadow:0 8px 18px rgba(7,23,13,.35)}
+#og-rocket .syl-fuse{position:absolute;left:50%;bottom:-4px;width:3px;height:14px;background:#7a3cff;transform:translateX(-50%) rotate(18deg);border-radius:2px}
+#og-walker.syl-pull #og-rocket{opacity:1;transform:translate(6px,-6px) rotate(14deg) scale(1)}
+#og-walker.syl-wave #plywajacy{animation:sylWaveBody .55s ease-in-out 5}
+@keyframes sylWaveBody{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#syl-overlay .syl-title{transform:none;transition:opacity .4s}#og-walker.syl-wave #plywajacy{animation:none}}
 </style>
 </head>
 <body>
@@ -1152,6 +1174,13 @@ img{content-visibility:auto}
   </div>
 </footer>
 
+<canvas id="syl-canvas" aria-hidden="true"></canvas>
+<div id="syl-overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="syl-title">Szczęśliwego Nowego Roku Kaczuszko!</div>
+  <div class="syl-years" aria-label="2026 przechodzi w 2027"><span class="syl-y1">202</span><span class="syl-digit"><span class="syl-flip">6</span></span></div>
+  <div class="syl-sub">— twój Pipi i Ogórczak 🥒🩷</div>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Zamknij powiększenie">✕</button>
   <figure>
@@ -1385,6 +1414,7 @@ img{content-visibility:auto}
 <div id="og-walker">
   <div id="plywajacy-dymek" role="status" aria-live="polite"></div>
   <span id="og-zzz" aria-hidden="true">💤</span>
+  <div id="og-rocket" aria-hidden="true"><span class="syl-fuse"></span></div>
   <div id="og-thought" role="status" aria-live="polite"></div>
   <button id="og-mute" type="button" aria-label="Wycisz zaczepki Ogórczaka" title="Wycisz zaczepki">🔕</button>
   <button id="plywajacy" type="button" aria-label="Ogórczak — kliknij mnie, Marcin!" title="Kliknij mnie, Duduś!">
@@ -1897,6 +1927,7 @@ img{content-visibility:auto}
     }
   }
   function ogBehaviorTick(now){
+    if(ogMode==='sylwester') return sylTick(now);
     /* spanie przy bezczynności — nie przeszkadza w czytaniu */
     var idleMs=now-pointer.lastMove;
     if(!ogSleeping && idleMs>26000 && ogMode==='follow'){
@@ -2003,6 +2034,249 @@ img{content-visibility:auto}
     }
     return false;
   }
+
+  /* ===== Akcent noworoczny/sylwestrowy: tylko 31.12 i 1.01 (data lokalna) =====
+     Test podglądu: ?sylwester=1 (niewidoczny na stronie). Raz na wizytę. */
+  var sylParams=new URLSearchParams(window.location.search);
+  var sylNow=new Date();
+  var sylIsDay=(sylNow.getMonth()===11&&sylNow.getDate()===31)||(sylNow.getMonth()===0&&sylNow.getDate()===1);
+  var sylTest=sylParams.get('sylwester')==='1';
+  var sylActive=sylIsDay||sylTest;
+  var sylFromYear=sylNow.getMonth()===0?sylNow.getFullYear()-1:sylNow.getFullYear();
+  var sylDone=false;
+  try{ sylDone=sessionStorage.getItem('og-sylwester-'+sylFromYear)==='1' && !sylTest; }catch(e){}
+  var sylPhase='', sylPhaseAt=0, sylBottomSince=0, sylScrollTween=null;
+  var sylCanvas=document.getElementById('syl-canvas');
+  var sylOverlay=document.getElementById('syl-overlay');
+  /* Dźwięk fajerwerek generowany WebAudio (bez plików zewnętrznych);
+     gra tylko po interakcji Marcina i gdy nie wyciszono Ogórczaka. */
+  var sylAudio=null, sylAudioReady=false;
+  function sylUnlockAudio(){
+    if(sylAudioReady||muted) return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      sylAudio=sylAudio||new AC();
+      if(sylAudio.state==='suspended') sylAudio.resume();
+      sylAudioReady=sylAudio.state==='running';
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown',sylUnlockAudio,{passive:true});
+  document.addEventListener('keydown',sylUnlockAudio);
+  function sylBoom(big){
+    if(muted||reduced||!sylAudio||sylAudio.state!=='running') return;
+    var t=sylAudio.currentTime, dur=big?1.15:.8;
+    var len=Math.floor(sylAudio.sampleRate*dur);
+    var buf=sylAudio.createBuffer(1,len,sylAudio.sampleRate);
+    var ch=buf.getChannelData(0);
+    for(var i=0;i<len;i++){ var p=i/len; ch[i]=(Math.random()*2-1)*Math.pow(1-p,2.4)*(p<.04?p/.04:1); }
+    var src=sylAudio.createBufferSource(); src.buffer=buf;
+    var filt=sylAudio.createBiquadFilter(); filt.type='lowpass';
+    filt.frequency.setValueAtTime(big?900:1400,t);
+    filt.frequency.exponentialRampToValueAtTime(90,t+dur);
+    var gain=sylAudio.createGain();
+    gain.gain.setValueAtTime(big?.5:.32,t);
+    gain.gain.exponentialRampToValueAtTime(.001,t+dur);
+    src.connect(filt); filt.connect(gain); gain.connect(sylAudio.destination); src.start(t);
+    /* trzaski iskier po wybuchu */
+    for(var k=0;k<(big?16:9);k++){
+      var st=t+.12+Math.random()*.55, sl=Math.floor(sylAudio.sampleRate*.05);
+      var sb=sylAudio.createBuffer(1,sl,sylAudio.sampleRate), sc=sb.getChannelData(0);
+      for(var j=0;j<sl;j++) sc[j]=(Math.random()*2-1)*(1-j/sl);
+      var ss=sylAudio.createBufferSource(); ss.buffer=sb;
+      var sg=sylAudio.createGain(); sg.gain.value=.10+Math.random()*.12;
+      var sf=sylAudio.createBiquadFilter(); sf.type='highpass'; sf.frequency.value=2400;
+      ss.connect(sf); sf.connect(sg); sg.connect(sylAudio.destination); ss.start(st);
+    }
+  }
+  function sylWhistle(){
+    if(muted||reduced||!sylAudio||sylAudio.state!=='running') return;
+    var t=sylAudio.currentTime, osc=sylAudio.createOscillator(), g=sylAudio.createGain();
+    osc.type='sine'; osc.frequency.setValueAtTime(700,t);
+    osc.frequency.exponentialRampToValueAtTime(2100,t+.85);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.06,t+.15);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.95);
+    osc.connect(g); g.connect(sylAudio.destination); osc.start(t); osc.stop(t+1);
+  }
+  /* Fajerwerki na canvasie: rakiety w górę + kolorowe wybuchy */
+  var sylParts=[], sylRockets=[], sylFwRaf=0, sylFwUntil=0;
+  var sylColors=['#ff5d8f','#f4b942','#7ac74f','#40e0ff','#b388ff','#ffffff','#ff8a5c'];
+  function sylFwResize(){ if(sylCanvas){ sylCanvas.width=window.innerWidth; sylCanvas.height=window.innerHeight; } }
+  function sylLaunch(n){
+    if(reduced||!sylCanvas) return;
+    sylFwResize(); sylCanvas.classList.add('on');
+    for(var i=0;i<n;i++){
+      sylRockets.push({x:window.innerWidth*(.18+Math.random()*.64),y:window.innerHeight+10,
+        vy:-(window.innerHeight*.011+Math.random()*4),vx:(Math.random()-.5)*1.6,
+        targetY:window.innerHeight*(.14+Math.random()*.34),delay:Date.now()+i*260+Math.random()*180,
+        color:sylColors[Math.floor(Math.random()*sylColors.length)]});
+    }
+    sylWhistle();
+    if(!sylFwRaf) sylFwFrame();
+  }
+  function sylExplode(x,y,color,big){
+    sylBoom(big);
+    var n=big?150:95;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2, sp=(big?2.2:1.6)+Math.random()*(big?6.4:4.8);
+      sylParts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,life:1,
+        decay:.008+Math.random()*.012,size:1.6+Math.random()*2.6,
+        color:Math.random()<.72?color:sylColors[Math.floor(Math.random()*sylColors.length)]});
+    }
+    /* serduszka wśród iskier */
+    for(var h=0;h<7;h++) sylParts.push({x:x,y:y,vx:(Math.random()-.5)*4,vy:-1-Math.random()*3,
+      life:1,decay:.010,size:13+Math.random()*9,heart:true,color:'#ff5d8f'});
+  }
+  function sylFwFrame(){
+    var ctx=sylCanvas.getContext('2d'), now=Date.now();
+    ctx.clearRect(0,0,sylCanvas.width,sylCanvas.height);
+    sylRockets=sylRockets.filter(function(r){
+      if(now<r.delay) return true;
+      r.x+=r.vx; r.y+=r.vy; r.vy+=.055;
+      ctx.globalAlpha=1; ctx.fillStyle=r.color;
+      ctx.beginPath(); ctx.arc(r.x,r.y,3.2,0,7); ctx.fill();
+      ctx.globalAlpha=.55; ctx.fillRect(r.x-1,r.y+4,2,16); ctx.globalAlpha=1;
+      if(r.y<=r.targetY||r.vy>=-1.2){ sylExplode(r.x,r.y,r.color,Math.random()<.4); return false; }
+      return true;
+    });
+    sylParts=sylParts.filter(function(pt){
+      pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=.045; pt.vx*=.985; pt.life-=pt.decay;
+      if(pt.life<=0) return false;
+      ctx.globalAlpha=Math.max(0,pt.life);
+      if(pt.heart){ ctx.font=pt.size+'px serif'; ctx.fillText('🩷',pt.x,pt.y); }
+      else { ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.size*pt.life,0,7); ctx.fill(); }
+      ctx.globalAlpha=1; return true;
+    });
+    if(sylRockets.length||sylParts.length||now<sylFwUntil){ sylFwRaf=requestAnimationFrame(sylFwFrame); }
+    else { sylFwRaf=0; sylCanvas.classList.remove('on'); ctx.clearRect(0,0,sylCanvas.width,sylCanvas.height); }
+  }
+  function sylShowText(){
+    if(!sylOverlay) return;
+    var y1=sylOverlay.querySelector('.syl-y1'), flip=sylOverlay.querySelector('.syl-flip'), dig=sylOverlay.querySelector('.syl-digit');
+    var from=String(sylFromYear), to=String(sylFromYear+1);
+    if(y1) y1.textContent=from.slice(0,3);
+    if(flip) flip.textContent=from.slice(3);
+    sylOverlay.setAttribute('aria-label','Szczęśliwego Nowego Roku Kaczuszko! '+from+' przechodzi w '+to);
+    sylOverlay.setAttribute('aria-hidden','false');
+    sylOverlay.classList.add('show');
+    setTimeout(function(){
+      if(dig) dig.classList.add('flipping');
+      setTimeout(function(){ if(flip) flip.textContent=to.slice(3); },520);
+      if(!reduced){ sylLaunch(4); }
+    }, reduced?300:1100);
+  }
+  function sylHideText(){
+    if(sylOverlay){ sylOverlay.classList.remove('show'); sylOverlay.setAttribute('aria-hidden','true'); }
+  }
+  function sylFinish(){
+    sylPhase=''; sylDone=true;
+    try{ sessionStorage.setItem('og-sylwester-'+sylFromYear,'1'); }catch(e){}
+    walker.classList.remove('syl-wave','syl-pull','waving');
+    walker.dataset.sylWave='0';
+    sylHideText();
+    ogMode='follow'; walker.dataset.state='follow'; ogNextAct=Date.now()+9000;
+  }
+  function sylStart(){
+    if(sylDone||sylPhase||!sylActive) return;
+    sylDone=true; /* raz na wizytę, nawet gdyby przerwano */
+    ogSleeping=false; walker.classList.remove('sleeping');
+    btn.style.clipPath=''; walker.classList.remove('behind','jumping','on-card');
+    walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
+    clearPerch();
+    ogMode='sylwester'; walker.dataset.state='sylwester';
+    if(reduced){
+      /* Wersja spokojna: sam napis, bez fajerwerek, dźwięku i przewijania */
+      sylPhase='text'; sylPhaseAt=Date.now();
+      pokaz('hej Duduś 🩷 mam dla ciebie życzenia na nowy rok, kaczkuuu',4600);
+      sylShowText();
+      setTimeout(sylFinish,7600); /* frame() w reduced nie woła sylTick */
+      return;
+    }
+    sylPhase='wave'; sylPhaseAt=Date.now();
+    walker.classList.add('syl-wave','waving'); walker.dataset.sylWave='1';
+    pokaz('hej Duduś! widzę cię za ekranem 👀 macham do ciebie, bo mam niespodziankę 🥒🩷',4200);
+    hearts();
+  }
+  function sylTick(now){
+    if(ogMode!=='sylwester') return false;
+    var footer=document.querySelector('footer');
+    var floorY=footer?footer.offsetTop:document.documentElement.scrollHeight-220;
+    if(sylPhase==='wave'){
+      target.x=pos.x; target.y=pos.y; /* stoi i macha do Marcina */
+      if(now-sylPhaseAt>2700){
+        sylPhase='walk'; sylPhaseAt=now;
+        walker.classList.remove('syl-wave','waving'); walker.dataset.sylWave='0';
+        ogTempo=2.1; /* idzie/biegnie fizycznie na środek zielonego pasa */
+        target.x=window.innerWidth/2-ogW/2;
+        target.y=floorY-ogH+16; /* stopy na początku zielonego pasa (podłoga) */
+        pokaz('chodź, Duduś, idę na środek… patrz na mnie, kaczkuuu 🥒💨',3800);
+      }
+      return false;
+    }
+    if(sylPhase==='walk'){
+      target.x=window.innerWidth/2-ogW/2;
+      target.y=floorY-ogH+16;
+      if(Math.hypot(target.x-pos.x,target.y-pos.y)<20||now-sylPhaseAt>14000){
+        pos.x=target.x; /* domknięcie ostatnich kroków na podłodze */
+        sylPhase='pull'; sylPhaseAt=now;
+        walker.classList.add('syl-pull');
+        pokaz('wyjmuję zza pleców fajerwerki… tylko dla ciebie, misiaczku 🎆🥺',3600);
+        hop();
+      }
+      return false;
+    }
+    if(sylPhase==='pull'){
+      target.x=pos.x; target.y=pos.y;
+      if(now-sylPhaseAt>1900){
+        sylPhase='launch'; sylPhaseAt=now;
+        walker.classList.remove('syl-pull');
+        pokaz('odpalam! lecą do ciebie, Duduś 🎆🩷',3400);
+        sylFwUntil=now+9500;
+        sylLaunch(6);
+        /* Strona płynnie przewija się za fajerwerkami do części tytułowej */
+        var hero=document.querySelector('.hero');
+        var destY=hero?Math.max(0,hero.offsetTop-70):0;
+        sylScrollTween={from:window.scrollY,to:destY,start:now,dur:3200};
+      }
+      return false;
+    }
+    if(sylPhase==='launch'){
+      target.x=pos.x; target.y=pos.y; /* Ogórczak zostaje na dole, na zielonej podłodze */
+      if(sylScrollTween){
+        var t=clamp((now-sylScrollTween.start)/sylScrollTween.dur,0,1);
+        var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+        window.scrollTo(0,sylScrollTween.from+(sylScrollTween.to-sylScrollTween.from)*e);
+        if(t>=1) sylScrollTween=null;
+      }
+      if(now-sylPhaseAt>3400){
+        sylPhase='text'; sylPhaseAt=now;
+        sylShowText();
+        sylLaunch(5);
+      }
+      return false;
+    }
+    if(sylPhase==='text'){
+      target.x=pos.x; target.y=pos.y;
+      if(now-sylPhaseAt>(reduced?7000:8200)) sylFinish();
+      return false;
+    }
+    return false;
+  }
+  /* Marcin przewinął do samego dołu -> po krótkiej chwili zaczyna się akcent */
+  if(sylActive&&!sylDone){
+    setInterval(function(){
+      if(document.hidden||sylPhase||sylDone) return;
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      var atBottom=max>200&&window.scrollY>=max-10;
+      if(atBottom){
+        if(!sylBottomSince) sylBottomSince=Date.now();
+        else if(Date.now()-sylBottomSince>1300) sylStart();
+      } else sylBottomSince=0;
+    },300);
+    /* Marcin przejmuje przewijanie = koniec tweenu, animacja toczy się dalej */
+    document.addEventListener('wheel',function(){ sylScrollTween=null; },{passive:true});
+    document.addEventListener('touchmove',function(){ sylScrollTween=null; },{passive:true});
+  }
+
   function frame(){
     if(reduced){
       var w=ogW,h=ogH;
@@ -2149,6 +2423,11 @@ img{content-visibility:auto}
       return pivot;
     }
     var legL=leg(-.3,0xc47b24), legR=leg(.3,0xa8641c);
+    /* rączka do machania Marcinowi (akcent sylwestrowy) */
+    var armPivot=new THREE.Group(); armPivot.position.set(.62,2.05,0); og.add(armPivot);
+    box(.16,.62,.16,0xd9a94f,.10,.26,0,armPivot);
+    box(.3,.14,.3,0xf4b942,.16,.6,0,armPivot);
+    armPivot.rotation.z=.5;
     /* cień */
     var shadow=new THREE.Mesh(new THREE.CircleGeometry(.78,24),
       new THREE.MeshBasicMaterial({color:0x10281a,transparent:true,opacity:.22}));
@@ -2191,6 +2470,8 @@ img{content-visibility:auto}
         og.rotation.z=reduced?0:Math.sin(t*1.6)*.03;
       }
       if(hopT>0){ hopT=Math.max(0,hopT-1/45); og.position.y+=Math.sin(hopT*Math.PI)*.55; }
+      if(walker.dataset.sylWave==='1'&&!reduced) armPivot.rotation.z=2.45+Math.sin(t*9)*.55;
+      else armPivot.rotation.z+=(.5-armPivot.rotation.z)*.12;
       flame.scale.y=reduced?1:1+Math.sin(t*6)*.07;
       shadow.scale.setScalar(1-og.position.y*.22);
       renderer.render(scene,camera);
