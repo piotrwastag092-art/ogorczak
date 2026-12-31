@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ogórczak &amp; My – Nasza Historia</title>
-<meta name="description" content="Ogórczak &amp; My – Nasza Historia. Piotr i Marcin: od pierwszego „hej” na Grindrze, przez wodę z mopa na Prawilonach, po Ogórczaka — symbol ich miłości. Od 11 lipca 2026.">
+<meta name="description" content="Ogórczak &amp; My – Nasza Historia. Piotrek i Marcin: od pierwszego „hej” na Grindrze, przez wodę z mopa na Prawilonach, po Ogórczaka — symbol ich miłości. Od 11 lipca 2026.">
 <meta name="theme-color" content="#173d24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ogórczak &amp; My – Nasza Historia">
-<meta property="og:description" content="Póki jest w nas miłość, jest z nami Ogórczak. Historia Piotra i Marcina od 11 lipca 2026.">
+<meta property="og:description" content="Póki jest w nas miłość, jest z nami Ogórczak. Historia Piotrka i Marcina od 11 lipca 2026.">
 <meta property="og:image" content="https://piotrwastag092-art.github.io/ogorczak/nasze-zdjecie.jpg">
 <meta property="og:url" content="https://piotrwastag092-art.github.io/ogorczak/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='8' width='36' height='50' rx='16' fill='%232e7d43'/%3E%3Cpath d='M32 8c0-5 4-7 8-7-1 5-4 7-8 7z' fill='%237ac74f'/%3E%3Ccircle cx='25' cy='26' r='3.4' fill='%23142b1a'/%3E%3Ccircle cx='39' cy='26' r='3.4' fill='%23142b1a'/%3E%3Crect x='19' y='32' width='26' height='9' rx='4.5' fill='%23e0aa5e'/%3E%3Cpath d='M27 41h10v6a5 5 0 0 1-10 0z' fill='%23e23b3b'/%3E%3C/svg%3E">
@@ -381,7 +381,7 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
 }
 
 
-/* Ogórczak sea chickle — pikselowa sylwetka wg obrazu Piotra */
+/* Ogórczak sea chickle — pikselowa sylwetka wg obrazu Piotrka */
 #og-walker{width:118px}
 #plywajacy{width:118px;height:168px}
 #plywajacy svg{shape-rendering:crispEdges;image-rendering:pixelated}
@@ -434,7 +434,7 @@ main,footer{position:relative;z-index:1}
 .btn::after,.game-link::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 48%,transparent 68%);transform:translateX(-130%);transition:transform .65s ease}
 .btn:hover::after,.game-link:hover::after{transform:translateX(130%)}
 .photo-card{transform:rotate(2.4deg);transition:transform .35s ease;will-change:transform}
-.photo-card::before{content:"PIOTR × MARCIN 🩷";position:absolute;left:18px;top:-16px;z-index:2;background:linear-gradient(92deg,var(--wow-pink),#ff8a5c);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.14em;padding:8px 13px;border-radius:999px;box-shadow:0 14px 32px rgba(255,79,154,.38);transform:rotate(-3deg)}
+.photo-card::before{content:"PIPI × MARCIN 🩷";position:absolute;left:18px;top:-16px;z-index:2;background:linear-gradient(92deg,var(--wow-pink),#ff8a5c);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.14em;padding:8px 13px;border-radius:999px;box-shadow:0 14px 32px rgba(255,79,154,.38);transform:rotate(-3deg)}
 .wow-marquee{max-width:min(1220px,calc(100% - 24px));margin:22px auto 0;overflow:hidden;border-radius:999px;background:linear-gradient(92deg,#07170d,#123d22,#3b1230);color:#fff;box-shadow:0 24px 55px rgba(7,23,13,.25);transform:rotate(-.35deg)}
 .wow-marquee-track{display:flex;width:max-content;gap:0;padding:13px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:800;font-size:1.08rem;white-space:nowrap;animation:wowMarquee 28s linear infinite}
 .wow-marquee span{padding:0 22px}
@@ -509,6 +509,30 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 #og-walker.sleeping #og-zzz{opacity:1;animation:ogZzz 2.4s ease-in-out infinite}
 @keyframes ogZzz{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){#og-walker.sleeping #og-zzz{animation:none}}
+
+/* Dymek myślowy Ogórczaka — chmurka z kropkami, inna niż mówiona */
+#og-thought{position:absolute;bottom:calc(100% + 34px);left:50%;transform:translate(-50%,8px) scale(.94);width:max-content;max-width:255px;
+ background:rgba(255,255,255,.96);color:#17301f;font-style:italic;font-weight:700;font-size:.9rem;line-height:1.35;
+ border:2px dashed rgba(214,51,108,.55);border-radius:999px;padding:.65rem 1rem;box-shadow:0 18px 40px rgba(7,23,13,.25);
+ opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:6;text-align:center}
+#og-thought.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#og-thought::before,#og-thought::after{content:"";position:absolute;left:50%;background:rgba(255,255,255,.96);border:2px dashed rgba(214,51,108,.45);border-radius:50%}
+#og-thought::before{width:16px;height:16px;bottom:-20px;transform:translateX(-90%)}
+#og-thought::after{width:9px;height:9px;bottom:-34px;transform:translateX(-40%)}
+/* Czynności Ogórczaka — własne życie */
+#og-walker.act-dance #plywajacy{animation:ogDance .5s ease-in-out 8}
+@keyframes ogDance{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-16px)}}
+#og-walker.act-stretch #plywajacy{animation:ogStretch 1.6s ease-in-out 2}
+@keyframes ogStretch{0%,100%{transform:scale(1,1)}40%{transform:scale(.92,1.14) translateY(-8px)}70%{transform:scale(1.06,.94)}}
+#og-walker.act-spin #plywajacy{animation:ogSpin .9s cubic-bezier(.2,.8,.3,1) 2}
+@keyframes ogSpin{to{transform:rotateY(360deg)}}
+#og-walker.act-yawn #plywajacy{animation:ogYawn 1.8s ease-in-out 2}
+@keyframes ogYawn{0%,100%{transform:rotate(0)}45%{transform:rotate(-9deg) scale(1.05)}}
+#og-walker.act-sit #plywajacy{animation:ogSit 2.2s ease-in-out infinite}
+@keyframes ogSit{0%,100%{transform:translateY(10px) scale(1.04,.94)}50%{transform:translateY(13px) scale(1.06,.92)}}
+#og-walker.act-slide #plywajacy{animation:ogSlide .8s ease-in-out 3}
+@keyframes ogSlide{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#og-walker[class*="act-"] #plywajacy{animation:none}}
 </style>
 </head>
 <body>
@@ -603,7 +627,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">💚 Piotr &amp; Marcin · od 11 lipca 2026</span>
+        <span class="eyebrow">💚 Pipi &amp; Marcin · od 11 lipca 2026</span>
         <h1>Ogórczak <span class="amp">&amp;</span> My</h1>
         <p class="hero-sub">— Nasza Historia</p>
         <p class="hero-lead">Duduś, zaczęło się od twojego „heloo”, a potem była woda z mopa, pierwsze łzy i Ogórczak 🥒 którego nie da się do końca wytłumaczyć. Po prostu jest. I ja też jestem, przy tobie, zawsze 🩷</p>
@@ -619,8 +643,8 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
       </div>
       <div class="hero-visual">
         <figure class="photo-card">
-          <img src="nasze-zdjecie.jpg" alt="Piotr i Marcin całujący się na tle warszawskiej kamienicy" fetchpriority="high">
-          <figcaption><span>My 💚</span><span>Piotr &amp; Marcin</span></figcaption>
+          <img src="nasze-zdjecie.jpg" alt="Piotrek i Marcin całujący się na tle warszawskiej kamienicy" fetchpriority="high">
+          <figcaption><span>My 💚</span><span>Piotrek &amp; Marcin</span></figcaption>
         </figure>
         <div class="ogorczak-stage">
           <div class="speech" id="speech" role="status" aria-live="polite">💚</div>
@@ -647,7 +671,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         <h2 id="licznik-title">Jesteśmy razem już…</h2>
         <p>Każda sekunda z tobą się liczy, misiaczku — dosłownie. Licznik aktualizuje się na żywo, a ja cię kocham bardzo bardzo mocno 🩷</p>
       </div>
-      <div class="counter-grid reveal" role="timer" aria-label="Czas, który Piotr i Marcin są razem">
+      <div class="counter-grid reveal" role="timer" aria-label="Czas, który Piotrek i Marcin są razem">
         <div class="time-unit"><span class="time-number" id="years">0</span><span class="time-name">lat</span></div>
         <div class="time-unit"><span class="time-number" id="months">0</span><span class="time-name">miesięcy</span></div>
         <div class="time-unit"><span class="time-number" id="days">0</span><span class="time-name">dni</span></div>
@@ -807,7 +831,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   <section id="czat" aria-labelledby="czat-title"><div class="wrap">
     <div class="section-head center reveal"><p class="kicker">Aktywny Ogórczak</p>
     <h2 id="czat-title">Popisz z Ogórczakiem 🥒🩷</h2>
-    <p>Ogórczak gada do Marcina tak, jak Piotr do niego pisze. Zapytaj o naszą historię, kaczkę, marzenie o mieszkanku, kota, Sztokholm — albo po prostu napisz, jak się czujesz, misiaczku 🥺</p></div>
+    <p>Ogórczak gada do Marcina tak, jak Pipi do niego pisze. Zapytaj o naszą historię, kaczkę, marzenie o mieszkanku, kota, Sztokholm — albo po prostu napisz, jak się czujesz, misiaczku 🥺</p></div>
     <div class="szybkie" id="szybkie">
       <button type="button">kochasz mnie?</button><button type="button">jak się poznaliśmy?</button>
       <button type="button">opowiedz o kaczce 🦆</button><button type="button">nasze marzenie o mieszkanku</button>
@@ -835,7 +859,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         <div class="dict-card reveal">
           <h3>Przezwiska</h3>
           <p>Marcin to: <strong>Duduś</strong>, tygrysku, miśku, piękny mój, słońce, ziemniaczku, kaczkuuu 🦆 i bratku.</p>
-          <p>Piotr to: <strong>Pipi</strong>, chrupeczek i cycuś. A czasem po prostu kaczka.</p>
+          <p>Piotrek to: <strong>Pipi</strong>, chrupeczek i cycuś. A czasem po prostu kaczka.</p>
           <ul class="chips"><li>🩷Duduś🩷</li><li>Twój Pipi</li><li>hai :3</li><li>c:</li><li>🥺</li><li>🫡</li></ul>
         </div>
         <div class="dict-card light reveal">
@@ -870,8 +894,8 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
           <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho" loading="lazy">
           <span class="g-caption">Ciachooo<small>kliknij, aby powiększyć</small></span>
         </button>
-        <button class="g-card reveal" type="button" data-lightbox="nasze-zdjecie.jpg" data-caption="My 💚 Piotr &amp; Marcin" aria-label="Powiększ zdjęcie: Piotr i Marcin">
-          <img src="nasze-zdjecie.jpg" alt="Piotr i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy">
+        <button class="g-card reveal" type="button" data-lightbox="nasze-zdjecie.jpg" data-caption="My 💚 Pipi &amp; Marcin" aria-label="Powiększ zdjęcie: Piotrek i Marcin">
+          <img src="nasze-zdjecie.jpg" alt="Piotrek i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy">
           <span class="g-caption">My 💚<small>kliknij, aby powiększyć</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-gotowanie" data-caption="Lato 2026 · domowo, ciepło i bez udawania 🩷" aria-label="Powiększ zdjęcie: lato 2026">
@@ -1261,6 +1285,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 <div id="og-walker">
   <div id="plywajacy-dymek" role="status" aria-live="polite"></div>
   <span id="og-zzz" aria-hidden="true">💤</span>
+  <div id="og-thought" role="status" aria-live="polite"></div>
   <button id="og-mute" type="button" aria-label="Wycisz zaczepki Ogórczaka" title="Wycisz zaczepki">🔕</button>
   <button id="plywajacy" type="button" aria-label="Ogórczak — kliknij mnie, Marcin!" title="Kliknij mnie, Duduś!">
     <svg viewBox="0 0 240 340" role="img" aria-label="Chodzący Ogórczak sea chickle, gatunek ogórkus kurczakus" shape-rendering="crispEdges">
@@ -1394,6 +1419,53 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     'całego cię wytulę i nie wypuszczę, wiesz? bardzo bardzo mocno 🥺',
     'nie uciekam do czatu, zostaję tu z tobą za szybą, Duduś 👀🩷'
   ];
+
+  zaczepki.push(
+    'ej Duduś, chodzę tu po kafelkach i myślę tylko o tobie 🥒🩷',
+    'nie patrz tak, bo się rumienię pod dziobem, misiaczku 🥺',
+    'hai:3 Kotku, twój sea chickle melduje się zza szyby 🥒🐔',
+    'jak mnie złapiesz kursorem, to cię wytulę. umowa? 😏🩷',
+    'przeciągam się i ziewam, ale dla ciebie zawsze mam siłę, Duduś 🥱🩷',
+    'tańczę tu dla ciebie, kaczkuuu 🦆💃 patrzysz? dobrze, patrz dalej 😏',
+    'ej byczku, chodź tu bliżej ekranu. jeszcze bliżej… tak dobrze 🥺🩷',
+    'siedzę na kafelku i pilnuję naszej historii, misiaczku 🩷',
+    'zjeżdżam po stronie jak po zjeżdżalni, łap mnie, Duduś 😂🥒',
+    'gonię twój kursor, bo pachnie tobą, Kotku 😏🩷',
+    'obracam się, bo chcę, żebyś widział mnie z każdej strony, tygrysku 😂',
+    'stuk stuk. to ja, twój Ogórczak. wpuść mnie do siebie, Duduś 🥺👉👈',
+    'nie zamartwiaj się na zapas, ja tu jestem i cię kocham, wiesz? 🫶',
+    'całego cię wytulę, jak tylko przestaniesz udawać grzecznego 😏🩷',
+    'ej ziemniaczku, przestań być taki słodki, bo zjem cię jak chipsa 😂🩷',
+    'tęsknię za twoim ciepłem, Duduś. ekran jest zimny, ty nie 🥺',
+    'macham do ciebie zza szyby, misiaczku 👋🩷 widzisz? widzisz!',
+    'jak śpię za kafelkiem, to śnisz mi się ty, kaczkuuu 🦆💤',
+    'chodź, posiedzimy razem na tej karcie i nic nie będziemy robić 🩷',
+    'ej Kotku, twoje oczy za ekranem to mój ulubiony widok 👀🩷'
+  );
+  clickTeases.push(
+    'o! jeszcze raz, Duduś, lubię jak mnie dotykasz przez szybę 😏🩷',
+    'złapany! teraz musisz mnie wytulić, taka zasada, misiaczku 🧸',
+    'ej, tak mnie klikasz, że aż dziób mi się grzeje, kaczkuuu 🥵',
+    'nie przestawaj, Kotku… żartuję, możesz. ale nie chcę, żebyś przestał 🥺',
+    'mam cię i nie wypuszczę, bardzo bardzo mocno 🩷'
+  );
+  /* Losowanie bez powtórek: worek shuffle, nie powtarzaj ostatnich N */
+  function shuffleBag(pool,avoidN){
+    var bag=[],last=[];
+    return function(){
+      if(!bag.length){
+        bag=pool.map(function(_,i){return i;});
+        for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t;}
+        /* odsuń ostatnio użyte na koniec worka */
+        bag.sort(function(a,b){return (last.indexOf(b)>-1?1:0)-(last.indexOf(a)>-1?1:0);}); /* ostatnio użyte na początku worka, pop bierze z końca */
+      }
+      var idx=bag.pop();
+      last.push(idx); if(last.length>(avoidN||6)) last.shift();
+      return pool[idx];
+    };
+  }
+  var nextZaczepka=shuffleBag(zaczepki,8);
+  var nextClick=shuffleBag(clickTeases,4);
   var sekcje=[
     ['licznik','liczę każdy dzień z tobą, Duduś 🩷'],
     ['historia','tu się wszystko zaczęło, misiaczku 🥺'],
@@ -1412,7 +1484,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     clearTimeout(dymekTimer);
     dymekTimer=setTimeout(function(){ dymek.classList.remove('show'); }, ms||3600);
   }
-  function zaczep(){ pokaz(zaczepki[ti++%zaczepki.length]); }
+  function zaczep(){ pokaz(nextZaczepka()); }
   function hop(){
     if(reduced) return;
     walker.classList.remove('hopping'); void walker.offsetWidth; walker.classList.add('hopping');
@@ -1506,7 +1578,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     setTimeout(function(){ walker.classList.remove('waving'); },1700);
   });
   btn.addEventListener('click',function(){
-    hop(); hearts(); knock(clickTeases[clickTi++%clickTeases.length]);
+    hop(); hearts(); knock(nextClick());
     walker.dataset.spin=String(Date.now());
   });
 
@@ -1542,10 +1614,77 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
       if(wpis && window.scrollY>240){ pokaz(wpis[1],3400); hop(); }
     }
   }
+  /* Dymek myślowy: Ogórczak widzi, na czym Marcin skupił kursor */
+  var thoughtEl=document.getElementById('og-thought');
+  var thoughtTimer=null,lastThought=0,hoverKey='',hoverSince=Date.now(),hoverEl=null,lastFromPoint=0;
+  var thoughtPools={
+    sztokholm:['myśli: patrzy na Sztokholm… tam było najlepiej, bo ty 🩷','myśli: Sztokholm, Gamla stan i jego ręka w mojej 🥺','myśli: znowu Szwecja. tęskni? ja też, Duduś 🩷'],
+    mieszkanko:['myśli: czyta o mieszkanku, naszym marzeniu 🥺🩷','myśli: mieszkanko… jeszcze go nie ma, ale plan jest piękny 🐱','myśli: wyobraża sobie nasz dom. ja też, misiaczku 🩷'],
+    licznik:['myśli: liczy dni ze mną… a ja liczę jego uśmiechy 🩷','myśli: patrzy na licznik. każdy dzień z nim to wygrana 🥺'],
+    historia:['myśli: czyta, jak się zaczęło. heloo, Duduś 🩷','myśli: Prawilony i woda z mopa… i tak się zaczęła miłość 😂🩷'],
+    kronika:['myśli: przegląda naszą kronikę. wszystko tu jest, bez przekręcania 🩷','myśli: czyta o nas. ciekawe, przy czym się uśmiecha 🥺'],
+    gry:['myśli: patrzy na moje gry! droga do Watykanu czeka 🥒','myśli: grałby ze mną? ja zawsze, kaczkuuu 🦆🩷'],
+    zdjecia:['myśli: ogląda nasze zdjęcia. jaki on ładny, no 🥺🩷','myśli: zatrzymał się na zdjęciu… tęskni za tą chwilą? ja też 🩷'],
+    slownik:['myśli: czyta nasz słownik. gut? Okiii 😂🩷','myśli: sea chickle, temsz, döm… nasz język jest najlepszy 🥒'],
+    czat:['myśli: patrzy na czat. napisze do mnie? proszę, Duduś 🥺👉👈','myśli: zaraz do mnie napisze, czuję to dziobem 🥒🩷'],
+    karta:['myśli: czyta tę kartę… ciekawe, co teraz czuje 🥺','myśli: zatrzymał kursor. myśli o nas, na pewno 🩷','myśli: patrzy i patrzy. ja patrzę na niego zza ekranu 👀🩷'],
+    ogorczak:['myśli: patrzy na mnie! na mnie, Duduś! 🥺🩷','myśli: widzi mnie za szybą. kliknie? kliknij, misiaczku 😏']
+  };
+  var thoughtBags={};
+  function thoughtFor(key){
+    if(!thoughtBags[key]) thoughtBags[key]=shuffleBag(thoughtPools[key]||thoughtPools.karta,2);
+    return thoughtBags[key]();
+  }
+  function showThought(tekst){
+    if(muted||!thoughtEl) return;
+    thoughtEl.textContent=tekst; thoughtEl.classList.add('show');
+    clearTimeout(thoughtTimer);
+    thoughtTimer=setTimeout(function(){ thoughtEl.classList.remove('show'); },4600);
+  }
+  function hoverKeyFor(el){
+    if(!el) return '';
+    if(el.closest('#og-walker')) return 'ogorczak';
+    var card=el.closest('.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item,.photo-card');
+    var txt=((card?card.textContent:'')+' '+(el.getAttribute&&el.getAttribute('aria-label')||'')).toLowerCase();
+    if(/sztokholm|szwecj|gamla/.test(txt)) return 'sztokholm';
+    if(/mieszkank/.test(txt)) return 'mieszkanko';
+    if(card && card.classList.contains('g-card')) return 'zdjecia';
+    if(card && card.classList.contains('game-card')) return 'gry';
+    if(card && card.classList.contains('dict-card')) return 'slownik';
+    var sec=el.closest('section[id],footer[id]');
+    if(sec){
+      if(sec.id==='licznik') return 'licznik';
+      if(sec.id==='historia'||sec.id==='kamienie') return 'historia';
+      if(sec.id==='kronika') return 'kronika';
+      if(sec.id==='gry') return 'gry';
+      if(sec.id==='wspomnienia') return 'zdjecia';
+      if(sec.id==='slownik') return 'slownik';
+      if(sec.id==='czat') return 'czat';
+      if(sec.id==='wydarzenia') return /mieszkank/.test(txt)?'mieszkanko':'karta';
+    }
+    return card?'karta':'';
+  }
+  document.addEventListener('pointermove',function(ev){
+    var now=Date.now();
+    if(now-lastFromPoint<380) return;
+    lastFromPoint=now;
+    var el=document.elementFromPoint(ev.clientX,ev.clientY);
+    var key=hoverKeyFor(el);
+    if(key!==hoverKey){ hoverKey=key; hoverSince=now; hoverEl=el; }
+  },{passive:true});
+  setInterval(function(){
+    if(document.hidden||muted||ogSleeping) return;
+    var now=Date.now();
+    if(hoverKey && now-hoverSince>2200 && now-lastThought>17000 && Math.random()<.75){
+      lastThought=now; hoverSince=now;
+      showThought(thoughtFor(hoverKey));
+    }
+  },2600);
+
   /* ===== Trójwymiarowy świat Ogórczaka: chowanie za kartami, wynurzanie pyszczka, skoki między kafelkami ===== */
   var ogShadow=document.getElementById('og-ground-shadow');
   var ogMode='follow', ogModeUntil=0, ogNextAct=Date.now()+7000, ogCard=null, ogSide=1, ogPeekOut=false, ogLastAct='';
-  var ogJump=null, ogSleeping=false, ogLastScrollAct=window.scrollY;
+  var ogJump=null, ogSleeping=false, ogLastScrollAct=window.scrollY, ogTempo=1, ogActBag=null;
   walker.dataset.state='follow';
   function visibleCards(){
     var out=[];
@@ -1558,16 +1697,18 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   function clearPerch(){ document.querySelectorAll('.og-perch').forEach(function(e){e.classList.remove('og-perch');}); }
   function endAct(){
     ogMode='follow'; walker.dataset.state='follow'; ogCard=null; ogJump=null; ogPeekOut=false;
-    walker.classList.remove('behind','jumping'); clearPerch();
+    walker.classList.remove('behind','jumping'); walker.className=walker.className.replace(/\bact-\w+/g,'').trim(); clearPerch(); ogTempo=.8+Math.random()*.7;
     if(ogShadow) ogShadow.style.opacity='0';
-    ogNextAct=Date.now()+8000+Math.random()*7000;
+    ogNextAct=Date.now()+5500+Math.random()*9000;
     computeTarget();
   }
   function startAct(){
     if(reduced || document.hidden || ogSleeping) return;
     var cards=visibleCards(); if(!cards.length) return;
-    var acts=['hide','jump','perch','hide','jump'].filter(function(a){return a!==ogLastAct;});
-    var act=acts[Math.floor(Math.random()*acts.length)]; ogLastAct=act;
+    if(!ogActBag) ogActBag=shuffleBag(['hide','jump','perch','dance','stretch','spin','yawn','chase','slide','sit','knock','wave','hide','jump'],3);
+    var act=ogActBag(); ogLastAct=act;
+    ogTempo=.65+Math.random()*1.05; /* zmienne tempo życia */
+    walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
     var w=walker.offsetWidth||118, h=walker.offsetHeight||168;
     var c=cards[Math.floor(Math.random()*cards.length)];
     ogCard=c.el; c.el.classList.add('og-perch');
@@ -1581,6 +1722,27 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
       target.x=clamp(c.r.left+c.r.width*(.25+Math.random()*.5)-w/2,4,window.innerWidth-w-4);
       target.y=clamp(c.r.top-h+26,80,window.innerHeight-h-10);
       pokaz('stoję na twoim kafelku, Duduś 🥒 widzę cię z góry 👀🩷',3400);
+    } else if(act!=='jump'){
+      ogMode='act'; walker.dataset.state=act; ogModeUntil=Date.now()+3400+Math.random()*2600;
+      walker.classList.add('act-'+act);
+      var actTeksty={
+        dance:'tańczę dla ciebie, Duduś 💃 patrzysz zza ekranu? 😏🩷',
+        stretch:'przeciągam się jak kotek… a ty, misiaczku? 🥱🩷',
+        spin:'obracam się, żebyś widział mnie całego, tygrysku 😂🩷',
+        yawn:'ziewam… ale nie śpię, pilnuję cię, Kotku 🥱👀',
+        chase:'gonię twój kursor, kaczkuuu! nie uciekniesz mi 🦆😏',
+        slide:'zjeżdżam po stronie, łap mnie, Duduś 😂🥒',
+        sit:'siadam na kafelku i patrzę na ciebie, misiaczku 🥺🩷',
+        knock:'stuk stuk dziobem w szybę. słyszysz mnie, Duduś? 👀',
+        wave:'macham do ciebie, heloo Duduś 👋🩷'
+      };
+      if(act==='sit'){ target.x=clamp(c.r.left+c.r.width*(.3+Math.random()*.4)-w/2,4,window.innerWidth-w-4); target.y=clamp(c.r.top-h+34,80,window.innerHeight-h-10); }
+      else if(act==='slide'){ target.x=clamp(pos.x+(Math.random()<.5?-260:260),4,window.innerWidth-w-4); target.y=clamp(window.innerHeight-h-16,80,window.innerHeight-h-10); }
+      else if(act==='chase'){ target.x=clamp(pointer.x-w/2+(Math.random()*120-60),4,window.innerWidth-w-4); target.y=clamp(pointer.y-h*.7,80,window.innerHeight-h-10); }
+      else if(act==='knock'){ knock(actTeksty.knock); }
+      else if(act==='wave'){ walker.classList.add('waving'); setTimeout(function(){walker.classList.remove('waving');},1700); }
+      if(act!=='knock') pokaz(actTeksty[act]||nextZaczepka(),3400);
+      if(act==='dance') hearts();
     } else {
       var c2=cards[Math.floor(Math.random()*cards.length)];
       var from={x:pos.x,y:pos.y};
@@ -1661,6 +1823,16 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
       if(now>ogModeUntil) endAct();
       return false;
     }
+    if(ogMode==='act'){
+      if(walker.dataset.state==='chase' && pointer.seen){
+        var ww=walker.offsetWidth||118, hh=walker.offsetHeight||168;
+        target.x=clamp(pointer.x-ww/2,4,window.innerWidth-ww-4);
+        target.y=clamp(pointer.y-hh*.72,80,window.innerHeight-hh-10);
+        if(Math.hypot(target.x-pos.x,target.y-pos.y)<36 && Math.random()<.02){ hearts(); pokaz('złapałem twój kursor, Duduś 😏🩷 teraz wytulenie!',3200); endAct(); }
+      }
+      if(now>ogModeUntil){ walker.className=walker.className.replace(/\bact-\w+/g,'').trim(); endAct(); }
+      return false;
+    }
     return false;
   }
   function frame(){
@@ -1675,7 +1847,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     var dist=Math.hypot(dx,dy);
     if(ogHandled && (ogMode==='jump'||ogSleeping)){ /* pozycję ustawia łuk skoku */ }
     else if(dist>2){
-      var step=Math.min(dist,Math.max(2.2,dist*.055));
+      var step=Math.min(dist,Math.max(2.2,dist*.055)*ogTempo);
       pos.x+=dx/dist*step; pos.y+=dy/dist*step;
       if(Math.abs(dx)>6) facing=dx>0?1:-1;
       walker.classList.add('walking'); idleSince=Date.now();
