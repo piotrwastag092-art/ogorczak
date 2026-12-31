@@ -392,6 +392,12 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
 #og-walker .leg-a,#og-walker .leg-b{transform-origin:120px 292px}
 @media (max-width:760px){#og-walker{width:82px}#plywajacy{width:82px;height:118px}.sea-chickle-label{font-size:10px}}
 @media (prefers-reduced-motion:reduce){#og-walker .og-flame{animation:none}}
+
+/* Ogórczak 3D (Three.js) */
+#og3d{position:absolute;inset:-14px -16px auto -16px;width:150px;height:190px;pointer-events:none;display:none;z-index:2}
+#og-walker.has3d #og3d{display:block}
+#og-walker.has3d #plywajacy svg{visibility:hidden}
+@media (max-width:760px){#og3d{width:112px;height:142px;inset:-10px -15px auto -15px}}
 </style>
 </head>
 <body>
@@ -1151,8 +1157,10 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       </g>
     </svg>
   </button>
+  <canvas id="og3d" width="300" height="380" aria-hidden="true"></canvas>
   <div class="sea-chickle-label" aria-hidden="true">sea chickle</div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="czat.js"></script>
 <script>
 (function(){
@@ -1329,11 +1337,11 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
       walker.classList.remove('walking');
       if(Date.now()-idleSince>9000){ idleSince=Date.now(); hop(); zaczep(); }
     }
-    walker.style.transform='translate('+pos.x+'px,'+pos.y+'px) scaleX('+facing+')';
+    walker.style.transform='translate('+pos.x+'px,'+pos.y+'px)'; walker.dataset.facing=facing; walker.dataset.walking=walker.classList.contains('walking')?'1':'0';
     /* Dymek i przycisk wyciszenia nie mogą być lustrzane */
     dymek.style.left=(pos.x<150?'82%':(pos.x>window.innerWidth-280?'18%':'50%'));
-    dymek.style.transform='translate(-50%,'+(dymek.classList.contains('show')?'0':'8px')+') scaleX('+facing+')';
-    muteBtn.style.transform='scaleX('+facing+')';
+    dymek.style.transform='translate(-50%,'+(dymek.classList.contains('show')?'0':'8px')+')';
+    
     requestAnimationFrame(frame);
   }
   var ticking=false;
@@ -1345,6 +1353,109 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
   requestAnimationFrame(frame);
   setTimeout(function(){ pokaz('heloo Duduś 🩷 chodzę tu za tobą po stronie, kliknij mnie 🥒🐔',4200); hop(); },2600);
   setInterval(function(){ if(!document.hidden && !walker.classList.contains('walking')) zaczep(); },38000);
+
+  /* ===== Ogórczak 3D: bryła sea chickle (Three.js, fallback 2D) ===== */
+  (function init3D(){
+    var canvas=document.getElementById('og3d');
+    if(!canvas || !window.THREE) return; /* fallback: pikselowy SVG */
+    var renderer;
+    try{
+      renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    }catch(e){ return; }
+    if(!renderer) return;
+    walker.classList.add('has3d');
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setSize(150,190,false);
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(34,150/190,.1,100);
+    camera.position.set(2.6,2.5,7.4); camera.lookAt(0,1.35,0);
+    scene.add(new THREE.AmbientLight(0xffffff,.82));
+    var sun=new THREE.DirectionalLight(0xfff2d8,.95); sun.position.set(3,6,5); scene.add(sun);
+    var fill=new THREE.DirectionalLight(0xbfe3ff,.35); fill.position.set(-4,2,-3); scene.add(fill);
+
+    function pixelTexture(cols,rows,palette,seed){
+      var c=document.createElement('canvas'); c.width=cols; c.height=rows;
+      var g=c.getContext('2d'); var n=seed;
+      function rnd(){ n=(n*1103515245+12345)%2147483648; return n/2147483648; }
+      for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
+        g.fillStyle=palette[Math.floor(rnd()*palette.length)];
+        g.fillRect(x,y,1,1);
+      }
+      var t=new THREE.CanvasTexture(c);
+      t.magFilter=THREE.NearestFilter; t.minFilter=THREE.NearestFilter;
+      return t;
+    }
+    var greens=['#718636','#7f9840','#5d7229','#8aa544','#677c2f','#4f6423'];
+    var darks=['#4f6423','#42551d','#5d7229','#3c4e1a'];
+    function mat(tex){ return new THREE.MeshLambertMaterial({map:tex}); }
+    var front=mat(pixelTexture(5,11,greens,7));
+    var side=mat(pixelTexture(5,11,darks,21));
+    var top=mat(pixelTexture(5,5,greens,35));
+    var og=new THREE.Group(); scene.add(og);
+    var body=new THREE.Mesh(new THREE.BoxGeometry(1.15,2.5,1.15),[side,side,top,side,front,side]);
+    body.position.y=1.55; og.add(body);
+    function box(w,h,d,color,x,y,z,parent){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:color}));
+      m.position.set(x,y,z); (parent||og).add(m); return m;
+    }
+    /* czarne kwadratowe oczy */
+    box(.2,.2,.06,0x050505,-.34,2.42,.59);
+    box(.2,.2,.06,0x050505,.34,2.42,.59);
+    /* szeroki musztardowy dziób wystający do przodu */
+    box(1.45,.3,.62,0xd9a94f,0,2.14,.78);
+    box(1.45,.26,.58,0xb98534,0,1.9,.76);
+    /* czerwony dzwonek pod dziobem */
+    box(.46,.5,.14,0xf20d1d,0,1.5,.62);
+    /* jasny miętowy płomyk na głowie */
+    var flame=new THREE.Group(); flame.position.set(.22,2.8,0); og.add(flame);
+    box(.3,.3,.3,0xc9f7d8,0,.14,0,flame);
+    box(.24,.3,.24,0xeafff2,.1,.42,0,flame);
+    box(.18,.26,.18,0xf4fff8,-.04,.68,0,flame);
+    /* łapki z pivotem w biodrze */
+    function leg(x,color){
+      var pivot=new THREE.Group(); pivot.position.set(x,.32,0); og.add(pivot);
+      box(.16,.34,.16,color,0,-.16,0,pivot);
+      box(.34,.1,.5,color,0,-.34,.12,pivot);
+      return pivot;
+    }
+    var legL=leg(-.3,0xc47b24), legR=leg(.3,0xa8641c);
+    /* cień */
+    var shadow=new THREE.Mesh(new THREE.CircleGeometry(.78,24),
+      new THREE.MeshBasicMaterial({color:0x10281a,transparent:true,opacity:.22}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=-.06; scene.add(shadow);
+
+    var visible=true, hopT=0, spinT=0, t0=performance.now();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ visible=en[0].isIntersecting; }).observe(canvas);
+    }
+    btn.addEventListener('click',function(){ hopT=1; spinT=1; });
+    btn.addEventListener('mouseenter',function(){ spinT=Math.max(spinT,.7); });
+    function animate(now){
+      requestAnimationFrame(animate);
+      if(document.hidden || !visible) return; /* pauza poza ekranem */
+      var t=(now-t0)/1000;
+      var walking=walker.dataset.walking==='1' && !reduced;
+      var facing=parseFloat(walker.dataset.facing||'1');
+      var targetRot=reduced? .35 : facing*.62 + Math.sin(t*1.4)*.08;
+      if(spinT>0){ spinT=Math.max(0,spinT-.016); targetRot+=spinT*Math.PI*2; }
+      og.rotation.y+=(targetRot-og.rotation.y)*.09;
+      if(walking){
+        var sw=Math.sin(t*11);
+        legL.rotation.x=sw*.75; legR.rotation.x=-sw*.75;
+        og.position.y=Math.abs(Math.cos(t*11))*.13;
+        og.rotation.z=sw*.055;
+      }else{
+        legL.rotation.x*=.85; legR.rotation.x*=.85;
+        og.position.y=reduced?0:Math.sin(t*2)*.035; /* oddychanie/kołysanie */
+        og.rotation.z=reduced?0:Math.sin(t*1.6)*.03;
+      }
+      if(hopT>0){ hopT=Math.max(0,hopT-.022); og.position.y+=Math.sin(hopT*Math.PI)*.55; }
+      flame.scale.y=reduced?1:1+Math.sin(t*6)*.07;
+      shadow.scale.setScalar(1-og.position.y*.22);
+      renderer.render(scene,camera);
+    }
+    requestAnimationFrame(animate);
+  })();
 })();
 </script>
 </body>
