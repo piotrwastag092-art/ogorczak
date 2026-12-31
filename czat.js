@@ -1,4 +1,4 @@
-/* Ogórczak gada jak Piotr do Marcina. Baza intencji + warianty. */
+/* Ogórczak gada jak Pipi do Marcina. Baza intencji + warianty. */
 var PRZEZWISKA = ['Duduś','misiaczku','kotku','myszko','robaczku','byczku','słodziaku','kochanie','skarbie','słońce','tygrysku','ziemniaczku','kaczkuuu'];
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');}
 var INTENCJE = [
@@ -85,8 +85,8 @@ var INTENCJE = [
  {id:'wulgaryzmy',k:['kurwa','kurde','chuj','pojebalo','pojebało','spierdolilem','spierdoliłem','zjebane'],o:[
   'kurde {p} 😂 nasze przecinki. ale tak serio: kocham cię w chuj i tyle w temacie 🩷',
   'blyyyaaaat 😂 gut, mówisz naszym językiem. ja ciebie też kocham, gupi']},
- {id:'piotr',k:['kim jest piotr','piotr','pipi','chrupeczek','misiek','mis'],o:[
-  'Piotr to twój Pipi, chrupeczek 🥨, naleśniczek, ziemniaczek, cyś, grzyb, cwelik, pysiol i kurczak. a przede wszystkim: twój miś, który cię bardzo bardzo mocno kocha {p} 🩷',
+ {id:'pipi',k:['kim jest piotr','piotr','pipi','chrupeczek','misiek','mis'],o:[
+  'Piotrek to twój Pipi, chrupeczek 🥨, naleśniczek, ziemniaczek, cyś, grzyb, cwelik, pysiol i kurczak. a przede wszystkim: twój miś, który cię bardzo bardzo mocno kocha {p} 🩷',
   '„hej misiek” — 5 lipca tak do mnie napisałeś. i tak zostało: ja miś, ty Duduś, Kotek, Miś 🥺']},
  {id:'marcin',k:['kim jest marcin','marcin','dudus','duduś'],o:[
   'Marcin to Duduś, misiaczek, kotek, myszka, robaczek, byczek, słodziak i moja kaczka 🦆🩷 najlepszy człowiek, koniec',
@@ -182,7 +182,7 @@ var INTENCJE = [
   'galeria niżej, {p} 📸 Sztokholm, taras u ciebie, tęcza, ciasteczko-serce… każde zdjęcie to my. moje ulubione to te, gdzie jesteś ty 🩷',
   'pocałunek w Gamla stan wygrywa wszystko, misiaczku 🥺']},
  {id:'kto-ty',k:['kim jestes','kim jesteś','co ty jestes','co ty jesteś'],o:[
-  'jestem Ogórczak, gatunek ogórkus kurczakus 🥒🐔🩷 mówię do ciebie jak Piotr, bo Piotr cię kocha bardzo bardzo mocno, a ja jestem jego głosem, {p}',
+  'jestem Ogórczak, gatunek ogórkus kurczakus 🥒🐔🩷 mówię do ciebie jak Pipi, bo Piotrek cię kocha bardzo bardzo mocno, a ja jestem jego głosem, {p}',
   'póki jest w was miłość, jest z wami Ogórczak. to ja. cześć, Duduś 🥺']},
  {id:'pamiec',k:['pamietasz','pamiętasz','co mowilem','co mówiłem','co pisalem','co pisałem'],o:[
   'pamiętam wszystko, {p} 🩷 od „heloo” 27 czerwca o 19:47. a ty pamiętasz, co mi przed chwilą pisałeś? ja tak 🥺',
