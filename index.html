@@ -552,6 +552,56 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 #og-walker.on-card{filter:drop-shadow(0 10px 10px rgba(7,23,13,.35))}
 @media (prefers-reduced-motion:reduce){#plywajacy{transition:none}}
 body{position:relative}
+
+/* ===== Wielowymiarowa przestrzeń: plany głębi, aurora, światło, podłogi 3D ===== */
+:root{--light-x:50vw;--light-y:30vh}
+body{background:
+ radial-gradient(1100px 700px at 12% -5%,rgba(183,243,74,.28),transparent 60%),
+ radial-gradient(1000px 760px at 92% 8%,rgba(255,79,154,.24),transparent 62%),
+ radial-gradient(900px 900px at 50% 55%,rgba(64,224,255,.13),transparent 65%),
+ linear-gradient(180deg,#f7f2e4 0%,#eef6df 34%,#fdeef4 68%,#e9f4e2 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;mix-blend-mode:soft-light;
+ background:radial-gradient(560px circle at var(--light-x) var(--light-y),rgba(255,255,255,.95),rgba(255,210,235,.35) 42%,transparent 68%)}
+@keyframes auroraDrift{0%{transform:translate3d(-4%,-2%,0) rotate(0deg) scale(1.05)}50%{transform:translate3d(4%,3%,0) rotate(4deg) scale(1.16)}100%{transform:translate3d(-4%,-2%,0) rotate(0deg) scale(1.05)}}
+.bg-orbs span{will-change:transform,opacity}
+section{perspective:1400px;perspective-origin:50% 18%}
+section::before{content:"";position:absolute;left:4%;right:4%;bottom:6px;height:120px;pointer-events:none;opacity:.30;
+ background:repeating-linear-gradient(90deg,rgba(46,125,67,.30) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(214,51,108,.22) 0 1px,transparent 1px 36px);
+ transform:rotateX(64deg);transform-origin:50% 100%;mask-image:linear-gradient(180deg,transparent,#000 55%,transparent)}
+.section-head{transform:translateZ(46px);transform-style:preserve-3d}
+.section-head h2,.hero h1{background:linear-gradient(92deg,#123d22 8%,#2e7d43 34%,#d6336c 68%,#7a3cff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.hero h1{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.94;text-shadow:none}
+.section-head h2{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.02}
+.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{
+ transform:translateZ(24px);
+ box-shadow:6px 3px 0 #dcebC4,12px 7px 0 #b9d98f,18px 11px 0 #8fbf6a,24px 15px 0 rgba(46,125,67,.55),36px 34px 60px rgba(7,23,13,.30),10px 14px 24px rgba(7,23,13,.16)}
+.event-card:hover,.fact:hover,.game-card:hover,.g-card:hover,.dict-card:hover{
+ box-shadow:8px 4px 0 #f6d7e4,16px 9px 0 #efa8c4,24px 14px 0 #e57ba6,32px 19px 0 rgba(214,51,108,.45),48px 52px 84px rgba(7,23,13,.34),14px 20px 30px rgba(7,23,13,.20)}
+.reveal2{opacity:0;transform:translateY(44px) rotateX(9deg) translateZ(-40px);transition:opacity .8s ease,transform .9s cubic-bezier(.18,.8,.24,1)}
+.reveal2.in{opacity:1;transform:translateY(0) rotateX(0) translateZ(24px)}
+.btn,.game-link{position:relative;overflow:hidden}
+.btn::after,.game-link::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-55%;transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transition:left .55s ease;pointer-events:none}
+.btn:hover::after,.game-link:hover::after{left:115%}
+.nav{background:rgba(255,253,246,.55);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)}
+.photo-card{transform:rotate(2.4deg) translateZ(70px);box-shadow:18px 22px 0 rgba(214,51,108,.28),36px 48px 90px rgba(0,0,0,.38)}
+@media (max-width:760px){section::before{opacity:.16}.section-head{transform:none}.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal2{opacity:1;transform:none;transition:none}body::after{display:none}}
+
+/* ===== Wydajność: mniej blurów/cieni, lekki sprzęt i mobile ===== */
+.event-card,.fact,.game-card,.t-item,.kronika li,.dict-card,.story-aside,.czat-box{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,253,246,.92)}
+.dict-card{background:linear-gradient(150deg,#10281a,#1e5631)}
+body::after{mix-blend-mode:normal;opacity:.45;background:radial-gradient(420px circle at var(--light-x) var(--light-y),rgba(255,255,255,.55),transparent 65%)}
+.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{will-change:auto;
+ box-shadow:5px 3px 0 #cfe6ae,11px 7px 0 #8fbf6a,18px 12px 0 rgba(46,125,67,.45),28px 30px 44px rgba(7,23,13,.24)}
+.bg-orbs span{will-change:auto}
+@media (max-width:760px){
+ .nav{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ body::after{display:none}
+ section::before{display:none}
+ .bg-orbs{display:none}
+}
 </style>
 </head>
 <body>
@@ -910,103 +960,103 @@ body{position:relative}
       </div>
       <div class="gallery">
         <button class="g-card reveal" type="button" data-lightbox="ciastko.jpg" data-caption="Ciachooo 🍪" aria-label="Powiększ zdjęcie: ciastko w kształcie serca">
-          <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho" loading="lazy">
+          <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho" loading="lazy" decoding="async">
           <span class="g-caption">Ciachooo<small>kliknij, aby powiększyć</small></span>
         </button>
         <button class="g-card reveal" type="button" data-lightbox="nasze-zdjecie.jpg" data-caption="My 💚 Pipi &amp; Marcin" aria-label="Powiększ zdjęcie: Piotrek i Marcin">
-          <img src="nasze-zdjecie.jpg" alt="Piotrek i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy">
+          <img src="nasze-zdjecie.jpg" alt="Piotrek i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy" decoding="async">
           <span class="g-caption">My 💚<small>kliknij, aby powiększyć</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-gotowanie" data-caption="Lato 2026 · domowo, ciepło i bez udawania 🩷" aria-label="Powiększ zdjęcie: lato 2026">
-          <img alt="Lato 2026" loading="lazy">
+          <img alt="Lato 2026" loading="lazy" decoding="async">
           <span class="g-caption">Lato 2026<small>domowo, ciepło i bez udawania 🩷</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-nalesniki" data-caption="Lato 2026 · domowo 🩷" aria-label="Powiększ zdjęcie: lato 2026">
-          <img alt="Lato 2026" loading="lazy">
+          <img alt="Lato 2026" loading="lazy" decoding="async">
           <span class="g-caption">Lato 2026<small>domowo 🩷</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-wlamanie-kuchenne" data-caption="Lato 2026 · kuchnia i my 🩷" aria-label="Powiększ zdjęcie: lato 2026">
-          <img alt="Lato 2026" loading="lazy">
+          <img alt="Lato 2026" loading="lazy" decoding="async">
           <span class="g-caption">Lato 2026<small>kuchnia i my 🩷</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-kolaz" data-caption="My, 14:08 — 31 lipca 2026" aria-label="Powiększ zdjęcie: My, 14:08">
-          <img alt="My, 14:08" loading="lazy">
+          <img alt="My, 14:08" loading="lazy" decoding="async">
           <span class="g-caption">My, 14:08<small>31 lipca 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-selfie" data-caption="Wieczorne selfie — lato 2026" aria-label="Powiększ zdjęcie: Wieczorne selfie">
-          <img alt="Wieczorne selfie" loading="lazy">
+          <img alt="Wieczorne selfie" loading="lazy" decoding="async">
           <span class="g-caption">Wieczorne selfie<small>lato 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-popeyes" data-caption="Popeyes we dwoje — 1 sierpnia 2026" aria-label="Powiększ zdjęcie: Popeyes we dwoje">
-          <img alt="Popeyes we dwoje" loading="lazy">
+          <img alt="Popeyes we dwoje" loading="lazy" decoding="async">
           <span class="g-caption">Popeyes we dwoje<small>1 sierpnia 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-bubble-tea" data-caption="Bubble tea na Chmielnej — 2 sierpnia 2026 · Warszawa" aria-label="Powiększ zdjęcie: Bubble tea na Chmielnej">
-          <img alt="Bubble tea na Chmielnej" loading="lazy">
+          <img alt="Bubble tea na Chmielnej" loading="lazy" decoding="async">
           <span class="g-caption">Bubble tea na Chmielnej<small>2 sierpnia 2026 · Warszawa</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-selfie-bw" data-caption="Blisko, czarno-biało — sierpień 2026" aria-label="Powiększ zdjęcie: Blisko, czarno-biało">
-          <img alt="Blisko, czarno-biało" loading="lazy">
+          <img alt="Blisko, czarno-biało" loading="lazy" decoding="async">
           <span class="g-caption">Blisko, czarno-biało<small>sierpień 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-basen" data-caption="Opalanie na tarasie u Marcina, 33°C — 6 sierpnia 2026" aria-label="Powiększ zdjęcie: Opalanie na tarasie u Marcina, 33°C">
-          <img alt="Opalanie na tarasie u Marcina, 33°C" loading="lazy">
+          <img alt="Opalanie na tarasie u Marcina, 33°C" loading="lazy" decoding="async">
           <span class="g-caption">Opalanie na tarasie u ciebie, 33°C<small>6 sierpnia 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-ciasteczka" data-caption="Domowe ciasteczka — 6 sierpnia 2026" aria-label="Powiększ zdjęcie: Domowe ciasteczka">
-          <img alt="Domowe ciasteczka" loading="lazy">
+          <img alt="Domowe ciasteczka" loading="lazy" decoding="async">
           <span class="g-caption">Domowe ciasteczka<small>6 sierpnia 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-ciasteczko-serce" data-caption="Ciachooo-serce — 6 sierpnia 2026" aria-label="Powiększ zdjęcie: Ciachooo-serce">
-          <img alt="Ciachooo-serce" loading="lazy">
+          <img alt="Ciachooo-serce" loading="lazy" decoding="async">
           <span class="g-caption">Ciachooo-serce<small>6 sierpnia 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-chips-serce" data-caption="Chips w kształcie serca — 5 września 2026" aria-label="Powiększ zdjęcie: Chips w kształcie serca">
-          <img alt="Chips w kształcie serca" loading="lazy">
+          <img alt="Chips w kształcie serca" loading="lazy" decoding="async">
           <span class="g-caption">Chips w kształcie serca<small>5 września 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-bramburky" data-caption="Brambůrky i Jožin z Bažin — 29 września 2026" aria-label="Powiększ zdjęcie: Brambůrky i Jožin z Bažin">
-          <img alt="Brambůrky i Jožin z Bažin" loading="lazy">
+          <img alt="Brambůrky i Jožin z Bažin" loading="lazy" decoding="async">
           <span class="g-caption">Brambůrky i Jožin z Bažin<small>29 września 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-pizze" data-caption="Domowe pizze — 29 września 2026" aria-label="Powiększ zdjęcie: Domowe pizze">
-          <img alt="Domowe pizze" loading="lazy">
+          <img alt="Domowe pizze" loading="lazy" decoding="async">
           <span class="g-caption">Domowe pizze<small>29 września 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="mylove-czarny-kot" data-caption="Czarny kot — 6 października 2026" aria-label="Powiększ zdjęcie: Czarny kot">
-          <img alt="Czarny kot" loading="lazy">
+          <img alt="Czarny kot" loading="lazy" decoding="async">
           <span class="g-caption">Czarny kot<small>6 października 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-pocalunek" data-caption="Pocałunek w Gamla stan — 29 listopada 2026 · Sztokholm 🇸🇪" aria-label="Powiększ zdjęcie: Pocałunek w Gamla stan">
-          <img alt="Pocałunek w Gamla stan" loading="lazy">
+          <img alt="Pocałunek w Gamla stan" loading="lazy" decoding="async">
           <span class="g-caption">Pocałunek w Gamla stan<small>29 listopada 2026 · Sztokholm 🇸🇪</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-marcin" data-caption="Duduś w Sztokholmie — grudzień 2026 🇸🇪" aria-label="Powiększ zdjęcie: Duduś w Sztokholmie">
-          <img alt="Duduś w Sztokholmie" loading="lazy">
+          <img alt="Duduś w Sztokholmie" loading="lazy" decoding="async">
           <span class="g-caption">Duduś w Sztokholmie<small>grudzień 2026 🇸🇪</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-zachod" data-caption="Zachód słońca nad Szwecją — grudzień 2026" aria-label="Powiększ zdjęcie: Zachód słońca nad Szwecją">
-          <img alt="Zachód słońca nad Szwecją" loading="lazy">
+          <img alt="Zachód słońca nad Szwecją" loading="lazy" decoding="async">
           <span class="g-caption">Zachód słońca nad Szwecją<small>grudzień 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-noc" data-caption="Nocą na Köpmantorget — grudzień 2026 · Sztokholm" aria-label="Powiększ zdjęcie: Nocą na Köpmantorget">
-          <img alt="Nocą na Köpmantorget" loading="lazy">
+          <img alt="Nocą na Köpmantorget" loading="lazy" decoding="async">
           <span class="g-caption">Nocą na Köpmantorget<small>grudzień 2026 · Sztokholm</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-gamla-stan" data-caption="Uliczka Gamla stan — grudzień 2026" aria-label="Powiększ zdjęcie: Uliczka Gamla stan">
-          <img alt="Uliczka Gamla stan" loading="lazy">
+          <img alt="Uliczka Gamla stan" loading="lazy" decoding="async">
           <span class="g-caption">Uliczka Gamla stan<small>grudzień 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-norstedtshuset" data-caption="Norstedtshuset nad wodą — grudzień 2026" aria-label="Powiększ zdjęcie: Norstedtshuset nad wodą">
-          <img alt="Norstedtshuset nad wodą" loading="lazy">
+          <img alt="Norstedtshuset nad wodą" loading="lazy" decoding="async">
           <span class="g-caption">Norstedtshuset nad wodą<small>grudzień 2026</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-stadion-tecza" data-caption="Stacja Stadion i tęcza — grudzień 2026 🌈" aria-label="Powiększ zdjęcie: Stacja Stadion i tęcza">
-          <img alt="Stacja Stadion i tęcza" loading="lazy">
+          <img alt="Stacja Stadion i tęcza" loading="lazy" decoding="async">
           <span class="g-caption">Stacja Stadion i tęcza<small>grudzień 2026 🌈</small></span>
         </button>
         <button class="g-card reveal" type="button" data-zdjecie="sztokholm-czapla" data-caption="Czapla nad wodą — grudzień 2026" aria-label="Powiększ zdjęcie: Czapla nad wodą">
-          <img alt="Czapla nad wodą" loading="lazy">
+          <img alt="Czapla nad wodą" loading="lazy" decoding="async">
           <span class="g-caption">Czapla nad wodą<small>grudzień 2026</small></span>
         </button>
       </div>
@@ -1351,7 +1401,7 @@ body{position:relative}
   if(!reduced){
     var bg=document.createElement('div'); bg.className='bg-orbs'; bg.setAttribute('aria-hidden','true');
     var icons=['🩷','🦆','🥒','🐔','✨','💚','🫧'];
-    for(var i=0;i<22;i++){
+    for(var i=0;i<10;i++){
       var sp=document.createElement('span');
       sp.textContent=icons[i%icons.length];
       sp.style.left=(Math.random()*96)+'vw';
@@ -1544,8 +1594,8 @@ body{position:relative}
     if(tekst)pokaz(tekst,4400);
   }
   function updateLook(){
-    var r=walker.getBoundingClientRect();
-    var cx=r.left+r.width/2, cy=r.top+r.height*.38;
+    var ww=walker.offsetWidth||118, hh=walker.offsetHeight||168;
+    var cx=pos.x+ww/2-window.scrollX, cy=pos.y-window.scrollY+hh*.38;
     var dx=pointer.x-cx, dy=pointer.y-cy;
     var dist=Math.hypot(dx,dy)||1;
     walker.dataset.lookX=String(clamp(dx/420,-1,1));
@@ -1563,8 +1613,7 @@ body{position:relative}
     var dist=updateLook();
     /* Marcin ucieka kursorem, gdy Ogórczak jest blisko */
     if(dist<190 && speed>1.15){
-      var r=walker.getBoundingClientRect();
-      var away=((ev.clientX-(r.left+r.width/2))*vx+(ev.clientY-(r.top+r.height/2))*vy)>0;
+      var away=((ev.clientX-(pos.x+(walker.offsetWidth||118)/2-window.scrollX))*vx+(ev.clientY-(pos.y+(walker.offsetHeight||168)/2-window.scrollY))*vy)>0;
       if(away) aware('ej! nie uciekaj mi kursorem, Duduś 😂 widzę cię 👀',14000);
     }
     pointer.lastX=ev.clientX; pointer.lastY=ev.clientY; pointer.lastT=now;
@@ -1858,8 +1907,7 @@ body{position:relative}
     }
     if(ogMode==='hide' && ogHideCard){
       var wH=walker.offsetWidth||118;
-      var r=walker.getBoundingClientRect();
-      var pd=Math.hypot(pointer.x-(r.left+r.width/2),pointer.y-(r.top+r.height*.4));
+      var pd=Math.hypot(pointer.docX-(pos.x+(walker.offsetWidth||118)/2),pointer.docY-(pos.y+(walker.offsetHeight||168)*.4));
       var watching=pointer.seen && pd<340 && (now-pointer.lastMove<6000);
       if(ogHidePhase===1){
         /* Najpierw idzie/biegnie obok kafelka, w pełni widoczny */
@@ -1970,7 +2018,7 @@ body{position:relative}
     });
     var lastHeart=0;
     document.addEventListener('pointermove',function(ev){
-      var now=Date.now(); if(now-lastHeart<130) return; lastHeart=now;
+      var now=Date.now(); if(now-lastHeart<240) return; lastHeart=now;
       var h=document.createElement('span'); h.className='cursor-heart';
       h.textContent=['🩷','💚','✨'][Math.floor(Math.random()*3)];
       h.style.left=ev.clientX+'px'; h.style.top=ev.clientY+'px';
@@ -1988,12 +2036,12 @@ body{position:relative}
     if(!canvas || !window.THREE) return; /* fallback: pikselowy SVG */
     var renderer;
     try{
-      renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+      renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});
     }catch(e){ return; }
     if(!renderer) return;
     walker.classList.add('has3d');
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setSize(150,190,false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.setSize(132,168,false);
     var scene=new THREE.Scene();
     var camera=new THREE.PerspectiveCamera(34,150/190,.1,100);
     camera.position.set(2.6,2.5,7.4); camera.lookAt(0,1.35,0);
@@ -2058,9 +2106,12 @@ body{position:relative}
     }
     btn.addEventListener('click',function(){ hopT=1; spinT=1; });
     btn.addEventListener('mouseenter',function(){ spinT=Math.max(spinT,.7); });
+    var lastRender=0;
     function animate(now){
       requestAnimationFrame(animate);
       if(document.hidden || !visible) return; /* pauza poza ekranem */
+      if(now-lastRender<33) return; /* maks. ~30 fps dla bryły Ogórczaka */
+      lastRender=now;
       var t=(now-t0)/1000;
       var walking=walker.dataset.walking==='1' && !reduced;
       var facing=parseFloat(walker.dataset.facing||'1');
@@ -2109,6 +2160,40 @@ body{position:relative}
     if(!ticking){ ticking=true; requestAnimationFrame(update); }
   },{passive:true});
   update();
+})();
+</script>
+
+<script>
+/* Wielowymiarowość: światło za kursorem + parallax planów głębi (transform/opacity, rAF) */
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+  var root=document.documentElement, ticking=false, mx=innerWidth/2, my=innerHeight/3;
+  var planes=[];
+  document.querySelectorAll('.section-head,.photo-card,.hero-lead,.eyebrow').forEach(function(el,i){
+    planes.push({el:el,depth:.025+(i%4)*.018});
+  });
+  document.querySelectorAll('.bg-orbs span').forEach(function(el,i){
+    var d=(i%5)/4; el.style.opacity=String(.9-d*.4); el.style.scale=String(1-d*.35);
+    planes.push({el:el,depth:.05+d*.09,orb:true});
+  });
+  function frame(){
+    ticking=false;
+    root.style.setProperty('--light-x',mx+'px');
+    root.style.setProperty('--light-y',my+'px');
+    var cy=window.scrollY+window.innerHeight/2;
+    planes.forEach(function(p){
+      if(p.orb) return; /* orby mają własną animację unoszenia */
+      var r=p.el.getBoundingClientRect();
+      if(r.bottom<-80||r.top>window.innerHeight+80) return; /* pauza poza ekranem */
+      var off=(r.top+r.height/2-window.innerHeight/2)*-p.depth;
+      p.el.style.translate='0 '+off.toFixed(1)+'px';
+    });
+  }
+  var lastSched=0; function schedule(){ var n=Date.now(); if(n-lastSched<40) return; lastSched=n; if(!ticking){ticking=true;requestAnimationFrame(frame);} }
+  document.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;schedule();},{passive:true});
+  document.addEventListener('scroll',schedule,{passive:true});
+  schedule();
 })();
 </script>
 </body>
