@@ -629,24 +629,31 @@ img{content-visibility:auto}
 /* ===== Akcent noworoczny/sylwestrowy (31.12 i 1.01) ===== */
 #syl-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none;display:none}
 #syl-canvas.on{display:block}
-#syl-overlay{position:fixed;inset:0;z-index:201;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s ease;padding:24px}
+#syl-overlay{position:fixed;inset:0;z-index:201;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s ease;padding:24px}
 #syl-overlay.show{opacity:1}
-#syl-overlay .syl-title{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(2.2rem,7.5vw,5.6rem);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(92deg,#123d22 4%,#2e7d43 30%,#d6336c 62%,#f4b942 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(255,255,255,.75)) drop-shadow(0 4px 18px rgba(214,51,108,.35));transform:translateY(26px) scale(.94);transition:transform 1s cubic-bezier(.18,1.4,.3,1)}
-#syl-overlay.show .syl-title{transform:translateY(0) scale(1)}
-#syl-overlay .syl-years{margin-top:14px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(3.4rem,13vw,9.5rem);line-height:1;letter-spacing:.01em;color:#123d22;text-shadow:0 0 0 #fff,0 14px 44px rgba(255,255,255,.8),0 6px 26px rgba(46,125,67,.45);display:flex;align-items:baseline;justify-content:center}
+#syl-overlay .syl-panel{position:relative;padding:clamp(22px,4.5vw,52px) clamp(24px,6vw,72px);border-radius:36px;background:radial-gradient(120% 150% at 50% 0%,rgba(46,125,67,.55),rgba(7,26,15,.82) 58%,rgba(5,16,10,.92));border:1px solid rgba(255,255,255,.38);box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.07),0 0 90px rgba(214,51,108,.45),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);transform:translateY(30px) scale(.93);transition:transform 1.15s cubic-bezier(.18,1.45,.3,1)}
+#syl-overlay.show .syl-panel{transform:translateY(0) scale(1)}
+#syl-overlay .syl-panel::before{content:"";position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.52),rgba(0,0,0,0) 72%);z-index:-1;filter:blur(6px)}
+#syl-overlay .syl-title{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(2.1rem,7vw,5.4rem);line-height:1.06;letter-spacing:-.02em;background:linear-gradient(94deg,#ffffff 2%,#ffe9a8 30%,#ffb3cd 58%,#ff5d8f 82%,#c8f7c5 108%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);filter:drop-shadow(0 3px 0 rgba(0,0,0,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,93,143,.55))}
+#syl-overlay .syl-years{margin-top:12px;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(3.6rem,13vw,9.5rem);line-height:1;letter-spacing:.01em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.55),0 16px 48px rgba(0,0,0,.7),0 0 38px rgba(244,185,66,.75);display:flex;align-items:baseline;justify-content:center}
 #syl-overlay .syl-digit{display:inline-block;min-width:.62em;perspective:600px}
 #syl-overlay .syl-digit .syl-flip{display:inline-block;transform-origin:50% 100%}
-#syl-overlay .syl-digit.flipping .syl-flip{animation:sylFlip 1.1s cubic-bezier(.2,1.6,.3,1) both}
-@keyframes sylFlip{0%{transform:rotateX(0) scale(1);color:#123d22}45%{transform:rotateX(-92deg) scale(1.35);color:#d6336c}70%{transform:rotateX(18deg) scale(1.18);color:#f4b942}100%{transform:rotateX(0) scale(1);color:#d6336c}}
-#syl-overlay .syl-sub{margin-top:10px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.6vw,1.5rem);color:#1e5631;text-shadow:0 2px 18px rgba(255,255,255,.9)}
-#og-rocket{position:absolute;right:-6px;bottom:26px;width:26px;height:64px;z-index:3;pointer-events:none;opacity:0;transform:translate(-34px,16px) rotate(-38deg) scale(.4);transform-origin:50% 90%;transition:transform .8s cubic-bezier(.2,1.5,.3,1),opacity .35s}
+#syl-overlay .syl-digit.flipping .syl-flip{animation:sylFlip 1.25s cubic-bezier(.2,1.6,.3,1) both}
+@keyframes sylFlip{0%{transform:rotateX(0) scale(1);color:#fff}45%{transform:rotateX(-92deg) scale(1.4);color:#ff5d8f;text-shadow:0 0 44px rgba(255,93,143,.95)}70%{transform:rotateX(18deg) scale(1.2);color:#f4b942}100%{transform:rotateX(0) scale(1);color:#ffe9a8}}
+#syl-overlay .syl-sub{margin-top:12px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.6vw,1.55rem);color:#ffeef5;text-shadow:0 2px 0 rgba(0,0,0,.6),0 6px 22px rgba(0,0,0,.8)}
+#syl-skip{position:fixed;right:16px;bottom:16px;z-index:202;pointer-events:auto;border:1px solid rgba(255,255,255,.5);background:rgba(7,26,15,.78);color:#fff;border-radius:999px;padding:9px 16px;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+#syl-skip.on{display:block}
+#og-rocket{position:absolute;right:-6px;bottom:26px;width:26px;height:64px;z-index:3;pointer-events:none;opacity:0;transform:translate(-34px,16px) rotate(-38deg) scale(.4);transform-origin:50% 90%;transition:transform 1.5s cubic-bezier(.2,1.35,.3,1),opacity .5s}
 #og-rocket::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border:11px solid transparent;border-bottom:20px solid #d6336c;border-top:0}
 #og-rocket::after{content:"";position:absolute;left:4px;right:4px;top:18px;bottom:8px;border-radius:5px;background:repeating-linear-gradient(180deg,#f4b942 0 9px,#2e7d43 9px 18px,#d6336c 18px 27px);box-shadow:0 8px 18px rgba(7,23,13,.35)}
 #og-rocket .syl-fuse{position:absolute;left:50%;bottom:-4px;width:3px;height:14px;background:#7a3cff;transform:translateX(-50%) rotate(18deg);border-radius:2px}
 #og-walker.syl-pull #og-rocket{opacity:1;transform:translate(6px,-6px) rotate(14deg) scale(1)}
 #og-walker.syl-wave #plywajacy{animation:sylWaveBody .55s ease-in-out 5}
 @keyframes sylWaveBody{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){#syl-overlay .syl-title{transform:none;transition:opacity .4s}#og-walker.syl-wave #plywajacy{animation:none}}
+#og-walker.syl-look #plywajacy{animation:sylLook 2.6s ease-in-out infinite}
+@keyframes sylLook{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+#og-walker.syl-bye #plywajacy{animation:sylWaveBody .6s ease-in-out 8}
+@media (prefers-reduced-motion:reduce){#syl-overlay .syl-panel{transform:none;transition:opacity .4s}#og-walker.syl-wave #plywajacy{animation:none}}
 </style>
 </head>
 <body>
@@ -1176,10 +1183,13 @@ img{content-visibility:auto}
 
 <canvas id="syl-canvas" aria-hidden="true"></canvas>
 <div id="syl-overlay" role="status" aria-live="polite" aria-hidden="true">
-  <div class="syl-title">Szczęśliwego Nowego Roku Kaczuszko!</div>
-  <div class="syl-years" aria-label="2026 przechodzi w 2027"><span class="syl-y1">202</span><span class="syl-digit"><span class="syl-flip">6</span></span></div>
-  <div class="syl-sub">— twój Pipi i Ogórczak 🥒🩷</div>
+  <div class="syl-panel">
+    <div class="syl-title">Szczęśliwego Nowego Roku Kaczuszko!</div>
+    <div class="syl-years" aria-label="2026 przechodzi w 2027"><span class="syl-y1">202</span><span class="syl-digit"><span class="syl-flip">6</span></span></div>
+    <div class="syl-sub">— twój Pipi i Ogórczak 🥒🩷</div>
+  </div>
 </div>
+<button id="syl-skip" type="button">Pomiń fajerwerki ✕</button>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Zamknij powiększenie">✕</button>
@@ -2120,51 +2130,122 @@ img{content-visibility:auto}
   var sylParts=[], sylRockets=[], sylFwRaf=0, sylFwUntil=0;
   var sylColors=['#ff5d8f','#f4b942','#7ac74f','#40e0ff','#b388ff','#ffffff','#ff8a5c'];
   function sylFwResize(){ if(sylCanvas){ sylCanvas.width=window.innerWidth; sylCanvas.height=window.innerHeight; } }
-  function sylLaunch(n){
+  var sylShapes=['heart','ring','willow','glitter','duck','cucumber','peony'];
+  function sylLaunch(n,shape){
     if(reduced||!sylCanvas) return;
     sylFwResize(); sylCanvas.classList.add('on');
     for(var i=0;i<n;i++){
-      sylRockets.push({x:window.innerWidth*(.18+Math.random()*.64),y:window.innerHeight+10,
-        vy:-(window.innerHeight*.011+Math.random()*4),vx:(Math.random()-.5)*1.6,
-        targetY:window.innerHeight*(.14+Math.random()*.34),delay:Date.now()+i*260+Math.random()*180,
+      sylRockets.push({x:window.innerWidth*(.14+Math.random()*.72),y:window.innerHeight+12,
+        vy:-(window.innerHeight*.0105+Math.random()*3.6),vx:(Math.random()-.5)*1.8,
+        targetY:window.innerHeight*(.12+Math.random()*.36),delay:Date.now()+i*340+Math.random()*220,
+        shape:shape||sylShapes[Math.floor(Math.random()*sylShapes.length)],
         color:sylColors[Math.floor(Math.random()*sylColors.length)]});
     }
     sylWhistle();
     if(!sylFwRaf) sylFwFrame();
   }
-  function sylExplode(x,y,color,big){
-    sylBoom(big);
-    var n=big?150:95;
-    for(var i=0;i<n;i++){
-      var a=Math.random()*Math.PI*2, sp=(big?2.2:1.6)+Math.random()*(big?6.4:4.8);
-      sylParts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,life:1,
-        decay:.008+Math.random()*.012,size:1.6+Math.random()*2.6,
-        color:Math.random()<.72?color:sylColors[Math.floor(Math.random()*sylColors.length)]});
+  function sylPush(x,y,vx,vy,life,decay,size,color,extra){
+    if(sylParts.length>1100) return;
+    var pt={x:x,y:y,px:x,py:y,vx:vx,vy:vy,life:life,decay:decay,size:size,color:color};
+    if(extra) for(var k in extra) pt[k]=extra[k];
+    sylParts.push(pt);
+  }
+  function sylExplode(x,y,color,big,shape){
+    sylBoom(big||shape==='heart');
+    shape=shape||'peony';
+    var i,a,sp;
+    /* poświata/odbicie wybuchu */
+    sylPush(x,y,0,0,1,.028,big?190:140,color,{glow:true});
+    if(shape==='heart'){
+      for(i=0;i<110;i++){ a=(i/110)*Math.PI*2;
+        var hx=16*Math.pow(Math.sin(a),3), hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+        sylPush(x,y,hx*.30,hy*.30,1,.0085,2.6,'#ff5d8f',{trail:true}); }
+      for(i=0;i<10;i++) sylPush(x,y,(Math.random()-.5)*4.4,-1-Math.random()*3.2,1,.009,14+Math.random()*10,'#ff5d8f',{heart:true});
+    } else if(shape==='ring'){
+      for(i=0;i<90;i++){ a=(i/90)*Math.PI*2; sp=big?5.6:4.4;
+        sylPush(x,y,Math.cos(a)*sp,Math.sin(a)*sp,1,.010,2.8,color,{trail:true}); }
+      for(i=0;i<45;i++){ a=(i/45)*Math.PI*2+.07;
+        sylPush(x,y,Math.cos(a)*sp*.55,Math.sin(a)*sp*.55,1,.012,2.2,'#ffffff',{trail:true}); }
+    } else if(shape==='willow'){
+      for(i=0;i<120;i++){ a=Math.random()*Math.PI*2; sp=1.4+Math.random()*4.6;
+        sylPush(x,y,Math.cos(a)*sp,Math.sin(a)*sp-1.4,1,.0042,2.1,'#f4b942',{trail:true,willow:true}); }
+    } else if(shape==='glitter'){
+      for(i=0;i<150;i++){ a=Math.random()*Math.PI*2; sp=.6+Math.random()*5.6;
+        sylPush(x,y,Math.cos(a)*sp,Math.sin(a)*sp-1,1,.007,2.4,
+          sylColors[Math.floor(Math.random()*sylColors.length)],{trail:true,twinkle:true}); }
+    } else if(shape==='duck'||shape==='cucumber'){
+      var pts=shape==='duck'
+        ? [[-3,-.4],[-2.2,-1.4],[-1,-1.9],[.4,-2],[1.2,-2.9],[2.1,-3],[2.5,-2.3],[3.6,-2],[2.6,-1.5],[2.2,-.7],[2.8,.6],[1.6,1.4],[.2,1.7],[-1.4,1.5],[-2.6,.8],[-3.4,-.1]]
+        : [[0,-3.4],[.9,-3],[1.3,-1.8],[1.4,0],[1.2,1.9],[.7,3.1],[0,3.5],[-.7,3.1],[-1.2,1.9],[-1.4,0],[-1.3,-1.8],[-.9,-3]];
+      var col=shape==='duck'?'#ffd93d':'#7ac74f';
+      for(var r=0;r<3;r++) for(i=0;i<pts.length;i++){
+        var q=pts[i], q2=pts[(i+1)%pts.length];
+        for(var t2=0;t2<4;t2++)
+          sylPush(x,y,(q[0]+(q2[0]-q[0])*t2/4)*(1.15+r*.38),(q[1]+(q2[1]-q[1])*t2/4)*(1.15+r*.38),
+            1,.008,2.7,col,{trail:true});
+      }
+      sylPush(x,y,0,-.4,1,.01,16,shape==='duck'?'#ffd93d':'#7ac74f',{glyph:shape==='duck'?'🦆':'🥒'});
+    } else {
+      var n=big?170:115;
+      for(i=0;i<n;i++){ a=Math.random()*Math.PI*2; sp=(big?2.2:1.6)+Math.random()*(big?6.6:5);
+        sylPush(x,y,Math.cos(a)*sp,Math.sin(a)*sp-1.1,1,.008+Math.random()*.011,1.7+Math.random()*2.6,
+          Math.random()<.72?color:sylColors[Math.floor(Math.random()*sylColors.length)],{trail:true}); }
     }
-    /* serduszka wśród iskier */
-    for(var h=0;h<7;h++) sylParts.push({x:x,y:y,vx:(Math.random()-.5)*4,vy:-1-Math.random()*3,
-      life:1,decay:.010,size:13+Math.random()*9,heart:true,color:'#ff5d8f'});
+  }
+  function sylSnow(n){
+    if(reduced||!sylCanvas) return;
+    sylFwResize(); sylCanvas.classList.add('on');
+    for(var i=0;i<n;i++)
+      sylPush(Math.random()*window.innerWidth,-20-Math.random()*window.innerHeight*.5,
+        (Math.random()-.5)*.7,.55+Math.random()*.9,1,.0016,2+Math.random()*3,
+        Math.random()<.4?'#ffb3cd':'#ffffff',{snow:true,heart:Math.random()<.22});
+    if(!sylFwRaf) sylFwFrame();
   }
   function sylFwFrame(){
     var ctx=sylCanvas.getContext('2d'), now=Date.now();
     ctx.clearRect(0,0,sylCanvas.width,sylCanvas.height);
+    ctx.globalCompositeOperation='lighter';
     sylRockets=sylRockets.filter(function(r){
       if(now<r.delay) return true;
-      r.x+=r.vx; r.y+=r.vy; r.vy+=.055;
-      ctx.globalAlpha=1; ctx.fillStyle=r.color;
-      ctx.beginPath(); ctx.arc(r.x,r.y,3.2,0,7); ctx.fill();
-      ctx.globalAlpha=.55; ctx.fillRect(r.x-1,r.y+4,2,16); ctx.globalAlpha=1;
-      if(r.y<=r.targetY||r.vy>=-1.2){ sylExplode(r.x,r.y,r.color,Math.random()<.4); return false; }
+      r.x+=r.vx; r.y+=r.vy; r.vy+=.052;
+      /* smuga rakiety */
+      for(var s2=0;s2<2;s2++) sylPush(r.x+(Math.random()-.5)*4,r.y+8,(Math.random()-.5)*.8,1.6+Math.random(),
+        .8,.03,1.8,'#ffd9a0',{});
+      ctx.globalAlpha=1; ctx.fillStyle='#fff3d6';
+      ctx.beginPath(); ctx.arc(r.x,r.y,3.4,0,7); ctx.fill();
+      ctx.fillStyle=r.color; ctx.beginPath(); ctx.arc(r.x,r.y,2,0,7); ctx.fill();
+      if(r.y<=r.targetY||r.vy>=-1.2){ sylExplode(r.x,r.y,r.color,Math.random()<.45,r.shape); return false; }
       return true;
     });
     sylParts=sylParts.filter(function(pt){
-      pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=.045; pt.vx*=.985; pt.life-=pt.decay;
-      if(pt.life<=0) return false;
-      ctx.globalAlpha=Math.max(0,pt.life);
-      if(pt.heart){ ctx.font=pt.size+'px serif'; ctx.fillText('🩷',pt.x,pt.y); }
-      else { ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.size*pt.life,0,7); ctx.fill(); }
+      pt.px=pt.x; pt.py=pt.y;
+      pt.x+=pt.vx; pt.y+=pt.vy;
+      if(pt.snow){ pt.vx+=Math.sin(now/700+pt.y/60)*.004; }
+      else if(pt.willow){ pt.vy+=.028; pt.vx*=.992; pt.vy*=.995; }
+      else if(!pt.glow){ pt.vy+=.045; pt.vx*=.986; }
+      pt.life-=pt.decay;
+      if(pt.life<=0||pt.y>sylCanvas.height+40) return false;
+      var alpha=Math.max(0,pt.life);
+      if(pt.twinkle) alpha*=(Math.random()<.45?.25:1);
+      ctx.globalAlpha=alpha;
+      if(pt.glow){
+        var g=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,pt.size*(1.15-pt.life*.5));
+        g.addColorStop(0,pt.color); g.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.globalAlpha=alpha*.34; ctx.fillStyle=g;
+        ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.size*(1.15-pt.life*.5),0,7); ctx.fill();
+      } else if(pt.heart||pt.glyph){
+        ctx.font=pt.size+'px serif'; ctx.fillText(pt.glyph||'🩷',pt.x,pt.y);
+      } else if(pt.trail){
+        ctx.strokeStyle=pt.color; ctx.lineWidth=pt.size*pt.life;
+        ctx.lineCap='round'; ctx.beginPath();
+        ctx.moveTo(pt.px-pt.vx*2.2,pt.py-pt.vy*2.2); ctx.lineTo(pt.x,pt.y); ctx.stroke();
+      } else {
+        ctx.fillStyle=pt.color;
+        ctx.beginPath(); ctx.arc(pt.x,pt.y,Math.max(.4,pt.size*pt.life),0,7); ctx.fill();
+      }
       ctx.globalAlpha=1; return true;
     });
+    ctx.globalCompositeOperation='source-over';
     if(sylRockets.length||sylParts.length||now<sylFwUntil){ sylFwRaf=requestAnimationFrame(sylFwFrame); }
     else { sylFwRaf=0; sylCanvas.classList.remove('on'); ctx.clearRect(0,0,sylCanvas.width,sylCanvas.height); }
   }
@@ -2174,26 +2255,55 @@ img{content-visibility:auto}
     var from=String(sylFromYear), to=String(sylFromYear+1);
     if(y1) y1.textContent=from.slice(0,3);
     if(flip) flip.textContent=from.slice(3);
+    if(dig) dig.classList.remove('flipping');
     sylOverlay.setAttribute('aria-label','Szczęśliwego Nowego Roku Kaczuszko! '+from+' przechodzi w '+to);
     sylOverlay.setAttribute('aria-hidden','false');
     sylOverlay.classList.add('show');
     setTimeout(function(){
       if(dig) dig.classList.add('flipping');
-      setTimeout(function(){ if(flip) flip.textContent=to.slice(3); },520);
-      if(!reduced){ sylLaunch(4); }
-    }, reduced?300:1100);
+      setTimeout(function(){ if(flip) flip.textContent=to.slice(3); },600);
+      if(!reduced){ sylLaunch(3,'heart'); sylLaunch(2,'ring'); }
+    }, reduced?300:1500);
   }
   function sylHideText(){
     if(sylOverlay){ sylOverlay.classList.remove('show'); sylOverlay.setAttribute('aria-hidden','true'); }
   }
+  var sylSkipBtn=document.getElementById('syl-skip');
   function sylFinish(){
-    sylPhase=''; sylDone=true;
+    sylPhase=''; sylDone=true; sylScrollTween=null;
     try{ sessionStorage.setItem('og-sylwester-'+sylFromYear,'1'); }catch(e){}
-    walker.classList.remove('syl-wave','syl-pull','waving');
-    walker.dataset.sylWave='0';
+    walker.classList.remove('syl-wave','syl-pull','syl-look','syl-bye','waving');
+    walker.dataset.sylWave='0'; walker.dataset.sylStop=''; walker.dataset.sylFuse='';
+    if(sylSkipBtn) sylSkipBtn.classList.remove('on');
     sylDuckMusic(false); /* płynny powrót muzyki do poprzedniej głośności */
     sylHideText();
     ogMode='follow'; walker.dataset.state='follow'; ogNextAct=Date.now()+9000;
+  }
+  if(sylSkipBtn) sylSkipBtn.addEventListener('click',function(){
+    if(sylPhase) sylFinish();
+  });
+  /* kwestie Ogórczaka w kolejnych aktach (jeden dymek, pierwsza osoba do Marcina) */
+  var sylLines={
+    wave:['hej Duduś! widzę cię za ekranem 👀 macham do ciebie, bo mam niespodziankę 🥒🩷',
+          'nie uciekaj mi teraz, kaczkuuu… zostań ze mną do końca strony 🥺👉👈'],
+    walk:['chodź za mną wzrokiem, Duduś… idę na środek, powoli, żebyś zdążył popatrzeć 🥒💨',
+          'widzisz mnie? jestem tu, na zielonej podłodze, tylko dla ciebie 🩷'],
+    look:['patrzę na ciebie, misiaczku… cały rok z tobą był najpiękniejszy, wiesz? 🥺🩷',
+          'zanim odpalę, chcę ci powiedzieć: kocham cię bardzo bardzo mocno, Duduś 😘'],
+    pull:['wyjmuję zza pleców fajerwerki… ustawiam je równiutko, tylko dla ciebie 🎆🥺',
+          'zapalam lont… iskierki lecą, trzymaj mnie za łapkę w myślach, kaczkuuu ✨🩷'],
+    launch:['odpalam! lecą do ciebie, Duduś 🎆🩷 patrz w górę razem ze mną!',
+            'widzisz te serca na niebie? to ja ci je wysyłam, misiaczku 🩷🎆'],
+    bye:['szczęśliwego nowego roku, moja kaczuszko 🦆🩷 macham ci i nie wypuszczę cię nigdy',
+         'zostań ze mną na cały nowy rok, Duduś… kocham cię 🥒😘']
+  };
+  var sylLineIdx=0, sylLineAt=0;
+  function sylSay(phase,now){
+    var arr=sylLines[phase]; if(!arr) return;
+    if(now-sylLineAt>3400){
+      sylLineAt=now;
+      pokaz(arr[sylLineIdx%arr.length],3600); sylLineIdx++;
+    }
   }
   function sylStart(){
     if(sylDone||sylPhase||!sylActive) return;
@@ -2203,85 +2313,147 @@ img{content-visibility:auto}
     walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
     clearPerch();
     ogMode='sylwester'; walker.dataset.state='sylwester';
+    if(sylSkipBtn) sylSkipBtn.classList.add('on');
     if(reduced){
       /* Wersja spokojna: sam napis, bez fajerwerek, dźwięku i przewijania */
       sylPhase='text'; sylPhaseAt=Date.now();
       pokaz('hej Duduś 🩷 mam dla ciebie życzenia na nowy rok, kaczkuuu',4600);
       sylShowText();
-      setTimeout(sylFinish,7600); /* frame() w reduced nie woła sylTick */
+      setTimeout(sylFinish,9000); /* frame() w reduced nie woła sylTick */
       return;
     }
-    sylPhase='wave'; sylPhaseAt=Date.now();
+    /* AKT 1: machanie i czułe kwestie */
+    sylPhase='wave'; sylPhaseAt=Date.now(); sylLineIdx=0; sylLineAt=0;
     walker.classList.add('syl-wave','waving'); walker.dataset.sylWave='1';
-    pokaz('hej Duduś! widzę cię za ekranem 👀 macham do ciebie, bo mam niespodziankę 🥒🩷',4200);
     hearts();
   }
   function sylTick(now){
     if(ogMode!=='sylwester') return false;
     var footer=document.querySelector('footer');
     var floorY=footer?footer.offsetTop:document.documentElement.scrollHeight-220;
-    if(sylPhase==='wave'){
-      target.x=pos.x; target.y=pos.y; /* stoi i macha do Marcina */
-      if(now-sylPhaseAt>2700){
-        sylPhase='walk'; sylPhaseAt=now;
+    var centerX=window.innerWidth/2-ogW/2, floorTop=floorY-ogH+16;
+    if(sylPhase==='wave'){ /* AKT 1 */
+      target.x=pos.x; target.y=pos.y; sylSay('wave',now);
+      if(now-sylPhaseAt>7600){
+        sylPhase='walk'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
         walker.classList.remove('syl-wave','waving'); walker.dataset.sylWave='0';
-        ogTempo=2.1; /* idzie/biegnie fizycznie na środek zielonego pasa */
-        target.x=window.innerWidth/2-ogW/2;
-        target.y=floorY-ogH+16; /* stopy na początku zielonego pasa (podłoga) */
-        pokaz('chodź, Duduś, idę na środek… patrz na mnie, kaczkuuu 🥒💨',3800);
+        ogTempo=1.15; /* wolne, uroczyste podchodzenie po podłodze */
+        target.x=centerX; target.y=floorTop;
       }
       return false;
     }
-    if(sylPhase==='walk'){
-      target.x=window.innerWidth/2-ogW/2;
-      target.y=floorY-ogH+16;
-      if(Math.hypot(target.x-pos.x,target.y-pos.y)<20||now-sylPhaseAt>14000){
-        pos.x=target.x; /* domknięcie ostatnich kroków na podłodze */
-        sylPhase='pull'; sylPhaseAt=now;
-        walker.classList.add('syl-pull');
-        pokaz('wyjmuję zza pleców fajerwerki… tylko dla ciebie, misiaczku 🎆🥺',3600);
+    if(sylPhase==='walk'){ /* AKT 2: podchodzenie z przystankami */
+      var distC=Math.hypot(centerX-pos.x,floorTop-pos.y);
+      /* przystanek w połowie drogi: zagląda do Marcina */
+      if(distC>260 && distC<340 && now-sylPhaseAt>2600 && !walker.dataset.sylStop){
+        walker.dataset.sylStop='1'; sylPhase='stop'; sylPhaseAt=now;
+        walker.classList.add('syl-look','waving'); walker.dataset.sylWave='1';
+        pokaz('czekaj, Duduś… zaglądam, czy na pewno patrzysz na mnie 👀🩷',3400);
+        hearts();
+        return false;
+      }
+      target.x=centerX; target.y=floorTop; sylSay('walk',now);
+      if(distC<18||now-sylPhaseAt>20000){
+        pos.x=centerX; pos.y=floorTop;
+        sylPhase='look'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
+        walker.classList.add('syl-look');
+      }
+      return false;
+    }
+    if(sylPhase==='stop'){
+      target.x=pos.x; target.y=pos.y;
+      if(now-sylPhaseAt>3600){
+        sylPhase='walk'; sylPhaseAt=now;
+        walker.classList.remove('syl-look','waving'); walker.dataset.sylWave='0';
+        ogTempo=1.3;
+      }
+      return false;
+    }
+    if(sylPhase==='look'){ /* AKT 2b: stoi na środku i patrzy na Marcina */
+      target.x=centerX; target.y=floorTop; sylSay('look',now);
+      if(now-sylPhaseAt>7800){
+        sylPhase='pull'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
+        walker.classList.remove('syl-look'); walker.classList.add('syl-pull');
         hop();
       }
       return false;
     }
-    if(sylPhase==='pull'){
-      target.x=pos.x; target.y=pos.y;
-      if(now-sylPhaseAt>1900){
-        sylPhase='launch'; sylPhaseAt=now;
+    if(sylPhase==='pull'){ /* AKT 3: fajerwerki zza pleców, ustawianie, lont */
+      target.x=centerX; target.y=floorTop; sylSay('pull',now);
+      if(now-sylPhaseAt>4200 && !walker.dataset.sylFuse){
+        walker.dataset.sylFuse='1';
+        /* iskry lontu przy Ogórczaku (canvas w koordynatach ekranu) */
+        sylFwResize(); sylCanvas.classList.add('on'); sylFwUntil=now+2600;
+        var r=walker.getBoundingClientRect();
+        for(var i=0;i<46;i++)
+          sylPush(r.left+r.width*.78,r.top+r.height*.72,(Math.random()-.5)*3.4,-Math.random()*3.4,
+            1,.016,2,'#ffd93d',{trail:true,twinkle:true});
+        if(!sylFwRaf) sylFwFrame();
+        sylWhistle();
+      }
+      if(now-sylPhaseAt>7600){
+        sylPhase='stepback'; sylPhaseAt=now;
         walker.classList.remove('syl-pull');
-        pokaz('odpalam! lecą do ciebie, Duduś 🎆🩷',3400);
-        sylFwUntil=now+9500;
+        pokaz('odsuwam się kawałek i patrzę w górę razem z tobą, Duduś 🎆🥺',3600);
+        ogTempo=1.6; target.x=centerX-Math.min(150,window.innerWidth*.18); target.y=floorTop;
+      }
+      return false;
+    }
+    if(sylPhase==='stepback'){
+      if(Math.hypot(target.x-pos.x,target.y-pos.y)<16||now-sylPhaseAt>4200){
+        sylPhase='launch'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
+        walker.classList.add('syl-look');
+        sylFwUntil=now+16000;
         sylDuckMusic(true); /* muzyka przycicha, świst fajerwerek na wierzchu */
-        sylLaunch(6);
+        /* AKT 4+5: salwy o różnych kształtach */
+        sylLaunch(3,'heart');
+        setTimeout(function(){ sylLaunch(3,'duck'); },1500);
+        setTimeout(function(){ sylLaunch(3,'cucumber'); },3000);
         /* Strona płynnie przewija się za fajerwerkami do części tytułowej */
         var hero=document.querySelector('.hero');
         var destY=hero?Math.max(0,hero.offsetTop-70):0;
-        sylScrollTween={from:window.scrollY,to:destY,start:now,dur:3200};
+        sylScrollTween={from:window.scrollY,to:destY,start:now+900,dur:5200};
       }
       return false;
     }
     if(sylPhase==='launch'){
-      target.x=pos.x; target.y=pos.y; /* Ogórczak zostaje na dole, na zielonej podłodze */
-      if(sylScrollTween){
+      target.x=pos.x; target.y=pos.y; sylSay('launch',now);
+      if(sylScrollTween&&now>=sylScrollTween.start){
         var t=clamp((now-sylScrollTween.start)/sylScrollTween.dur,0,1);
         var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
         window.scrollTo(0,sylScrollTween.from+(sylScrollTween.to-sylScrollTween.from)*e);
         if(t>=1) sylScrollTween=null;
       }
-      if(now-sylPhaseAt>3400){
-        sylPhase='text'; sylPhaseAt=now;
+      if(now-sylPhaseAt>6800){
+        sylPhase='text'; sylPhaseAt=now; /* AKT 6: napis i lata */
         sylShowText();
-        sylLaunch(5);
+        sylLaunch(3,'ring');
+        setTimeout(function(){ sylLaunch(3,'willow'); },1400);
+        setTimeout(function(){ sylLaunch(4,'glitter'); },2900);
       }
       return false;
     }
     if(sylPhase==='text'){
       target.x=pos.x; target.y=pos.y;
-      if(now-sylPhaseAt>(reduced?7000:8200)) sylFinish();
+      if(now-sylPhaseAt>7600){
+        sylPhase='finale'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
+        sylHideText();
+        /* AKT 7: finałowa salwa i opadające iskry/serca */
+        sylLaunch(5,'heart'); sylLaunch(4,'peony');
+        setTimeout(function(){ sylLaunch(4,'ring'); sylSnow(90); },1300);
+        walker.classList.remove('syl-look');
+        walker.classList.add('syl-bye','waving'); walker.dataset.sylWave='1';
+      }
+      return false;
+    }
+    if(sylPhase==='finale'){
+      target.x=pos.x; target.y=pos.y; sylSay('bye',now);
+      if(now-sylPhaseAt>8200) sylFinish();
       return false;
     }
     return false;
   }
+
   /* Marcin przewinął do samego dołu -> po krótkiej chwili zaczyna się akcent */
   if(sylActive&&!sylDone){
     setInterval(function(){
