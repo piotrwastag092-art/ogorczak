@@ -1577,6 +1577,8 @@ img{content-visibility:auto}
   ];
   function pokaz(tekst,ms){
     if(muted) return;
+    /* Zawsze tylko jeden dymek naraz: mówiony zastępuje myślowy. */
+    var th=document.getElementById('og-thought'); if(th) th.classList.remove('show');
     dymek.textContent=tekst;
     dymek.classList.add('show');
     clearTimeout(dymekTimer);
@@ -1603,7 +1605,7 @@ img{content-visibility:auto}
     e.stopPropagation(); muted=!muted; window.__ogMuted=muted;
     muteBtn.textContent=muted?'🔔':'🔕';
     muteBtn.setAttribute('aria-label',muted?'Włącz zaczepki Ogórczaka':'Wycisz zaczepki Ogórczaka');
-    if(muted){ dymek.classList.remove('show'); }
+    if(muted){ dymek.classList.remove('show'); var th2=document.getElementById('og-thought'); if(th2) th2.classList.remove('show'); }
     else { pokaz('wróciłem, Duduś 🩷 tęskniłem, wiesz?'); }
   });
 
@@ -1717,17 +1719,17 @@ img{content-visibility:auto}
   var thoughtEl=document.getElementById('og-thought');
   var thoughtTimer=null,lastThought=0,hoverKey='',hoverSince=Date.now(),hoverEl=null,lastFromPoint=0;
   var thoughtPools={
-    sztokholm:['myśli: patrzy na Sztokholm… tam było najlepiej, bo ty 🩷','myśli: Sztokholm, Gamla stan i jego ręka w mojej 🥺','myśli: znowu Szwecja. tęskni? ja też, Duduś 🩷'],
-    mieszkanko:['myśli: czyta o mieszkanku, naszym marzeniu 🥺🩷','myśli: mieszkanko… jeszcze go nie ma, ale plan jest piękny 🐱','myśli: wyobraża sobie nasz dom. ja też, misiaczku 🩷'],
-    licznik:['myśli: liczy dni ze mną… a ja liczę jego uśmiechy 🩷','myśli: patrzy na licznik. każdy dzień z nim to wygrana 🥺'],
-    historia:['myśli: czyta, jak się zaczęło. heloo, Duduś 🩷','myśli: Prawilony i woda z mopa… i tak się zaczęła miłość 😂🩷'],
-    kronika:['myśli: przegląda naszą kronikę. wszystko tu jest, bez przekręcania 🩷','myśli: czyta o nas. ciekawe, przy czym się uśmiecha 🥺'],
-    gry:['myśli: patrzy na moje gry! droga do Watykanu czeka 🥒','myśli: grałby ze mną? ja zawsze, kaczkuuu 🦆🩷'],
-    zdjecia:['myśli: ogląda nasze zdjęcia. jaki on ładny, no 🥺🩷','myśli: zatrzymał się na zdjęciu… tęskni za tą chwilą? ja też 🩷'],
-    slownik:['myśli: czyta nasz słownik. gut? Okiii 😂🩷','myśli: sea chickle, temsz, döm… nasz język jest najlepszy 🥒'],
-    czat:['myśli: patrzy na czat. napisze do mnie? proszę, Duduś 🥺👉👈','myśli: zaraz do mnie napisze, czuję to dziobem 🥒🩷'],
-    karta:['myśli: czyta tę kartę… ciekawe, co teraz czuje 🥺','myśli: zatrzymał kursor. myśli o nas, na pewno 🩷','myśli: patrzy i patrzy. ja patrzę na niego zza ekranu 👀🩷'],
-    ogorczak:['myśli: patrzy na mnie! na mnie, Duduś! 🥺🩷','myśli: widzi mnie za szybą. kliknie? kliknij, misiaczku 😏']
+    sztokholm:['widzisz to, Duduś? patrzysz na Sztokholm… tam było najlepiej, bo ty 🩷','Sztokholm, Gamla stan i twoja ręka w mojej, misiaczku 🥺','znowu Szwecja, kaczkuuu. tęsknisz? ja też, bardzo bardzo 🩷'],
+    mieszkanko:['czytasz o mieszkanku, naszym marzeniu, Duduś 🥺🩷','mieszkanko… jeszcze go nie ma, ale plan mam piękny, wiesz? 🐱','wyobrażasz sobie nasz dom, misiaczku? ja też, codziennie 🩷'],
+    licznik:['liczysz dni ze mną, Duduś… a ja liczę twoje uśmiechy 🩷','patrzysz na licznik, kaczkuuu. każdy dzień z tobą to moja wygrana 🥺'],
+    historia:['czytasz, jak się zaczęło, Duduś. heloo 🩷','Prawilony i woda z mopa… i tak zaczęła się moja miłość do ciebie 😂🩷'],
+    kronika:['przeglądasz naszą kronikę, misiaczku. wszystko tu mam, bez przekręcania 🩷','czytasz o nas, Duduś. przy czym się teraz uśmiechasz, co? 🥺'],
+    gry:['patrzysz na moje gry, Duduś! droga do Watykanu na nas czeka 🥒','zagrałbyś ze mną, kaczkuuu? ja z tobą zawsze 🦆🩷'],
+    zdjecia:['oglądasz nasze zdjęcia, Duduś. jaki ty jesteś ładny, no 🥺🩷','zatrzymałeś się na zdjęciu, misiaczku… tęsknisz za tą chwilą? ja też 🩷'],
+    slownik:['czytasz nasz słownik, Duduś. gut? Okiii 😂🩷','sea chickle, temsz, döm… nasz język jest najlepszy, wiesz? 🥒'],
+    czat:['patrzysz na czat, Duduś. napiszesz do mnie? proszę 🥺👉👈','zaraz do mnie napiszesz, misiaczku, czuję to dziobem 🥒🩷'],
+    karta:['czytasz tę kartę, Duduś… co teraz czujesz, co? 🥺','zatrzymałeś kursor, misiaczku. myślisz o nas, na pewno 🩷','patrzysz i patrzysz, kaczkuuu. a ja patrzę na ciebie zza ekranu 👀🩷'],
+    ogorczak:['patrzysz na mnie, Duduś! na mnie! 🥺🩷','widzisz mnie za szybą, misiaczku. klikniesz? kliknij mnie 😏']
   };
   var thoughtBags={};
   function thoughtFor(key){
@@ -1736,6 +1738,8 @@ img{content-visibility:auto}
   }
   function showThought(tekst){
     if(muted||!thoughtEl) return;
+    /* Zawsze tylko jeden dymek naraz: myślowy zastępuje mówiony. */
+    dymek.classList.remove('show'); clearTimeout(dymekTimer);
     thoughtEl.textContent=tekst; thoughtEl.classList.add('show');
     clearTimeout(thoughtTimer);
     thoughtTimer=setTimeout(function(){ thoughtEl.classList.remove('show'); },4600);
