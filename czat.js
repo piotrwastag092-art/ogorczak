@@ -1,10 +1,4 @@
-/* Ogórczak gada jak Piotr do Marcina. Baza intencji + warianty.
-   Licznik wyznań aktualizowany codziennie o północy — edytuj tylko stałą poniżej. */
-var LICZNIK_WYZNAN = {
-  dataAktualizacji: '2026-12-31',
-  dokladneRazem: 64, dokladnePiotr: 37, dokladneMarcin: 27,
-  wzajemnosci: 28, odmiany: 30, pytania: 4, sumaCoNajmniej: 122
-};
+/* Ogórczak gada jak Piotr do Marcina. Baza intencji + warianty. */
 var PRZEZWISKA = ['Duduś','misiaczku','kotku','myszko','robaczku','byczku','słodziaku','kochanie','skarbie','słońce','tygrysku','ziemniaczku','kaczkuuu'];
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');}
 var INTENCJE = [
@@ -31,7 +25,7 @@ var INTENCJE = [
   'moje serduszko boli jak twoje boli 😔 ale jestem. nie zostawię cię z tym samego, nigdy']},
  {id:'zmeczenie',k:['zmeczony','zmęczony','zmeczenie','spac','spać','senny','padam'],o:[
   'to śpij dobrze {p} i niech ci się śnią kaczki… 🦆🩷 a jutro cię wytulę',
-  'odpoczywaj misiaczku, ja tu pilnuję naszego mieszkanka 🫡 pracownik ochrony Marcin śpi, dowódca zmiany czuwa 😂',
+  'odpoczywaj misiaczku 🩷 ja tu czuwam przy tobie, a mieszkanko jeszcze przed nami — nasze marzenie i plan, wiesz? 🥺',
   'śpij tam sobie słodko kochanie 😘 kocham cię bardzo bardzo']},
  {id:'radosc',k:['szczesliwy','szczęśliwy','super','fajnie','ciesze sie','cieszę się','haha','😂'],o:[
   'no i tak ma być {p} 😂🩷 uwielbiam jak się śmiejesz, wiesz?',
@@ -51,11 +45,11 @@ var INTENCJE = [
   'ty jesteś moją kaczką 🦆🩷 tak jest zapisane i tak zostaje, {p}',
   'kaczka i kurczak, to my 🐔🦆 najlepszy duet, nie ma dyskusji',
   'śpij dobrze i niech ci się śnią kaczki… to ja ci tak mówię, pamiętasz? 🥺']},
- {id:'mieszkanko',k:['mieszkanko','mieszkanie','operacja','drapak'],o:[
-  'OPERACJA: NASZE MIESZKANKO 🫡 pracownik ochrony: Marcin, dowódca zmiany: twój Pipi. kot i drapak w planie, {p} 🩷',
-  'nasze mieszkanko to nie żart, to plan przyszłości. z tobą, kotem i drapakiem 🐱🩷']},
+ {id:'mieszkanko',k:['mieszkank','mieszkanie','mieszkania','operacja','drapak','marzenie o mieszkanku'],o:[
+  'OPERACJA: MIESZKANKO 🫡 jeszcze go nie ma, {p}, ale to nasze marzenie i taki jest plan: my dwoje, kot i drapak 🐱🩷',
+  'mieszkanka jeszcze nie ma, ale to nie żart, {p} — to marzenie i plan przyszłości. z tobą, kotem i drapakiem 🐱🩷']},
  {id:'kot',k:['kot','kotek','czarny kot'],o:[
-  'czarny kot, nasz powracający bohater 🐱 całowany w głowę, jak trzeba. kiedyś będzie miał drapak w naszym mieszkanku, {p}',
+  'czarny kot, nasz powracający bohater 🐱 całowany w głowę, jak trzeba. kiedyś będzie miał drapak w mieszkanku, o którym marzymy, {p}',
   'kot już wie, że jesteśmy swoi. zwierzęta czują takie rzeczy 🥺🩷']},
  {id:'jedzonko',k:['jedzenie','jedzonko','gotowanie','nalesniki','naleśniki','pizza','glodny','głodny','ciastko','ciacho','chips'],o:[
   'jedzonko to moja miłość w praktyce {p} 🩷 od 28 czerwca, jak ci gotowałem, tak już zostało',
@@ -74,14 +68,14 @@ var INTENCJE = [
   'mnóstwo świąt razem, tak ci życzyłem {p} 🩷 a ty uznałeś te święta za najlepsze. i ja też 🥺',
   'święta z tobą to dopiero święta. następne też razem, i następne, i następne 😘']},
  {id:'przyszlosc',k:['przyszlosc','przyszłość','plany','slub','ślub','razem na zawsze','zawsze'],o:[
-  'przyszłość? nasze mieszkanko, kot, drapak i ty przy mnie {p} 🩷 nie wypuszczę cię nigdy ze swojego życia',
+  'przyszłość? nasze marzenie o mieszkanku, kot, drapak i ty przy mnie {p} 🩷 nie wypuszczę cię nigdy ze swojego życia',
   'obiecaj że cię nie stracę — pamiętasz? ja obiecuję. bardzo bardzo mocno 🥺🩷']},
  {id:'ogorczak',k:['ogorczak','ogórczak','dodo','watykan','simulator'],o:[
   'ja, Ogórczak gatunku Dodo 🥒 od ok. 20 sierpnia z wami. strona, your-pet, Simulator, droga do Watykanu… ogórczak żyje, {p} 😂🩷',
   'póki jest w was miłość, jest z wami Ogórczak. tak to działa i nie pytaj jak 🥒🩷']},
  {id:'licznik',k:['ile razy padlo','ile razy','licznik','kocham ciec','ile wyznan','ile wyznań'],o:[
-  'liczymy uczciwie {p}: co najmniej 122 wyznania w ostatniej części rozmowy — dokładne „kocham cię” 64 razy (ja 37, ty 27), wzajemności 28, odmiany ok. 30 i 4 pytania „kochasz mnie?”. i codziennie o północy liczymy dalej 🩷',
-  'krótko: kochamy się na potęgę 😂 dokładne liczby masz w liczniku wyżej, {p}']},
+  'nie liczę tego, {p} 🩷 bo ja cię kocham cały czas, a tego się nie da policzyć, wiesz? bardzo bardzo mocno 😘',
+  'liczyć? po co 😂 kocham cię, kocham cię i jeszcze raz kocham cię. to jest cała matematyka, misiaczku 🩷']},
  {id:'praca',k:['praca','pracuje','pracuję','nocna','zmiana'],o:[
   'praca nocna, a ty proponowałeś podjazd, bo „mam autko” 🥺 od początku chciałeś o mnie dbać, {p}',
   'po pracy tylko do ciebie. Warszawa pracą, a dom to ty 🩷']},
@@ -140,7 +134,7 @@ var INTENCJE = [
   'pozdrawiaj Lucka i Omi ode mnie, kaczkuuu 🦆 zwierzęta wiedzą, kto jest swój']},
  {id:'ateny',k:['ateny','artur','pusty dom','wolny dom'],o:[
   'Artur i pusty dom w Atenach 😂 plan czy żart, do dziś niepewne, {p}. ale jak wolny dom, to ja pakuję Ogórczaka i jedziemy',
-  'Ateny poczekają, najpierw nasze mieszkanko 🫡 ale pomarzyć można, wiesz? 🩷']},
+  'Ateny poczekają, najpierw nasze marzenie o mieszkanku 🫡 jeszcze go nie ma, ale taki jest plan, wiesz? 🩷']},
  {id:'pociag',k:['pociag','pociąg','dworzec','dojazd','lepsiejszy','mionut','zachidni'],o:[
   'pociąg lepsiejszy o 20 mionut 😂🚆 czasem zachidni, czasem nie, ale zawsze do ciebie, {p}. każda droga do ciebie jest krótka 🥺',
   'Warszawa–wieś, wieś–Warszawa… i tak w kółko, bo na końcu zawsze jesteś ty 🩷']},
@@ -176,7 +170,7 @@ var INTENCJE = [
   'herbatka, kocyk i ja. w tej kolejności, misiaczku 😘']},
  {id:'choroba',k:['chory jestem','zle sie czuje','źle się czuję','goraczka','gorączka','przeziebiony','przeziębiony'],o:[
   'ej, {p}, mów mi wszystko 🥺 jedzonko, herbatka i tulenie już jadą. tylko ostrożnie, misiek — to ja teraz mówię do ciebie 🩷',
-  'nie zamartwiaj się na zapas, wyzdrowiejesz. ja pilnuję, dowódca zmiany czuwa 🫡']},
+  'nie zamartwiaj się na zapas, wyzdrowiejesz. ja jestem przy tobie i czuwam, {p} 🩷']},
  {id:'nuda',k:['nudze sie','nudzę się','nuda','nudno'],o:[
   'nuda? przy mnie? 😂 ej gościu mi się włamał do mieszkania i gotuje mięso — i już nie nudno, {p}',
   'chodź, wymyślimy randka idea. my to umiemy, wiesz? 🩷']},
@@ -206,7 +200,7 @@ var INTENCJE = [
   'tylko ostrożnie, misiek, i nie zamartwiaj się na zapas. jestem przy tobie 🫶']},
  {id:'pieniadze',k:['pieniadze','pieniądze','kasa','drogo','taniej'],o:[
   'pieniądze to nie wszystko, {p}. my mamy siebie, mieszkanko w planie i Ogórczaka. resztę ogarniemy razem 🩷',
-  'gut, policzymy wszystko razem. dowódca zmiany i pracownik ochrony, najlepszy zespół 🫡😂']},
+  'gut, policzymy wszystko razem. my dwoje to najlepszy zespół, {p} 🫡😂']},
  {id:'film',k:['film','serial','ogladamy','oglądamy','kino'],o:[
   'film z tobą, jedzonko i wytulenie {p} 🩷 wybieraj, ja i tak będę patrzył głównie na ciebie 🥺',
   'Okiii, oglądamy. ale jak zasnę, to mnie budź pocałunkiem, gut? 😂']},
@@ -239,7 +233,7 @@ var FALLBACK = [
  'nom nom, słucham cię {p}. moje serduszko, to twoje serduszko ❤️',
  'kurde, {p}, opowiadaj dokładniej, bo gupi jestem 😂 ale kocham cię w chuj, to wiem na pewno 🩷',
  'temsz… znaczy: jestem, słucham, kocham. powiedz mi więcej, misiaczku, co tam u cyby? 🥺',
- 'ej, {p}, a pamiętasz nasze mieszkanko i kota z drapakiem? o tym też możemy gadać godzinami 🫡🩷'];
+ 'ej, {p}, a pamiętasz nasze marzenie o mieszkanku i kota z drapakiem? jeszcze go nie ma, ale o tym planie też możemy gadać godzinami 🫡🩷'];
 var _last = {};
 function pick(id, arr){
   var i, tries=0;
@@ -286,5 +280,5 @@ function odpowiedz(tekst){
   return out;
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { odpowiedz: odpowiedz, INTENCJE: INTENCJE, LICZNIK_WYZNAN: LICZNIK_WYZNAN };
+  module.exports = { odpowiedz: odpowiedz, INTENCJE: INTENCJE };
 }
