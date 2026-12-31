@@ -285,6 +285,101 @@ h1 .amp{color:var(--pink);-webkit-text-fill-color:var(--pink)}
 #plywajacy-dymek{right:112px;bottom:auto;top:130px;background:var(--green-950);color:#fdf6dd;font-weight:600}
 @media (max-width:700px){#plywajacy{width:64px;height:86px;right:6px}#plywajacy-dymek{right:78px;max-width:190px;font-size:.85rem}}
 @media (prefers-reduced-motion: reduce){#plywajacy{transition:none;animation:none}.og-comb,.og-tail{animation:none}}
+
+/* ===== REDESIGN 2026: nowoczesna strona + chodzący Ogórczak ===== */
+:root{--max:1180px;--radius:28px;--shadow:0 30px 70px rgba(9,32,18,.20)}
+body{background:
+ radial-gradient(1000px 560px at 105% -5%,rgba(255,93,143,.22),transparent 62%),
+ radial-gradient(900px 620px at -12% 18%,rgba(122,199,79,.28),transparent 62%),
+ radial-gradient(760px 520px at 55% 115%,rgba(244,185,66,.18),transparent 60%),
+ linear-gradient(180deg,#fbf6e7,#f3ecd7 45%,#eef3df)}
+.bg-orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg-orbs span{position:absolute;opacity:.16;filter:saturate(1.2);animation:orbFloat linear infinite;will-change:transform}
+@keyframes orbFloat{from{transform:translateY(12vh) rotate(-8deg)}to{transform:translateY(-115vh) rotate(14deg)}}
+.nav{top:12px;margin:12px auto 0;max-width:min(1220px,calc(100% - 24px));border-radius:999px;border:1px solid rgba(255,255,255,.65);background:rgba(255,253,246,.68);box-shadow:0 18px 45px rgba(16,40,26,.16);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.nav-inner{padding:9px 12px 9px 20px}
+.nav-links a{border-radius:999px}
+.nav-links a:hover{background:linear-gradient(92deg,#dff0c8,#ffe0eb);color:var(--green-950);transform:translateY(-1px)}
+.music-btn{background:linear-gradient(92deg,#fff,#ffeef4);box-shadow:inset 0 0 0 1px rgba(214,69,96,.18)}
+.hero{margin:26px auto 0;max-width:min(1220px,calc(100% - 24px));border-radius:44px;overflow:hidden;color:#f7f2e4;background:
+ radial-gradient(720px 460px at 92% -10%,rgba(255,93,143,.42),transparent 62%),
+ radial-gradient(680px 520px at -8% 110%,rgba(122,199,79,.42),transparent 62%),
+ linear-gradient(135deg,#0b2415,#173d24 55%,#245c35);box-shadow:0 40px 90px rgba(9,32,18,.32)}
+.hero::after{content:"🥒 🐔 🦆 🩷";position:absolute;right:26px;top:18px;font-size:1.35rem;letter-spacing:.45em;opacity:.55;transform:rotate(4deg)}
+.hero-grid{padding:76px 48px 86px}
+.eyebrow{background:rgba(255,255,255,.12);color:#dff0c8;border-color:rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+h1{font-size:clamp(3.4rem,8vw,6.4rem);letter-spacing:-.035em;background:linear-gradient(92deg,#fff 25%,#bde59a 62%,#ff8fb2);-webkit-background-clip:text;background-clip:text}
+.hero-sub{color:#ffd9e5;font-size:clamp(1.5rem,3vw,2.15rem)}
+.hero-lead{color:rgba(247,242,228,.86);font-size:1.16rem}
+.btn{padding:16px 28px;font-size:1.02rem}
+.btn-primary{background:linear-gradient(92deg,#ff5d8f,#d64560);box-shadow:0 18px 38px rgba(214,69,96,.42)}
+.btn-primary:hover{background:linear-gradient(92deg,#ff739e,#e75480)}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.hero-meta li{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);color:rgba(247,242,228,.86);backdrop-filter:blur(8px)}
+.hero-meta strong{color:#fff}
+.photo-card{border-radius:34px;padding:16px;transform:rotate(2.4deg);background:rgba(255,253,246,.94);box-shadow:0 36px 80px rgba(0,0,0,.35)}
+section{padding:96px 0;position:relative;z-index:1}
+h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
+.kicker{background:linear-gradient(92deg,rgba(122,199,79,.20),rgba(255,93,143,.18));color:#b52b4d;box-shadow:inset 0 0 0 1px rgba(214,69,96,.16)}
+.counter-section{margin:34px auto 0;max-width:min(1220px,calc(100% - 24px));border-radius:44px;box-shadow:0 36px 80px rgba(9,32,18,.28)}
+.time-unit{border-radius:26px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.event-card,.fact,.game-card,.t-item,.kronika li,.dict-card,.story-aside,.czat-box{border-radius:26px;background:rgba(255,253,246,.72);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border:1px solid rgba(255,255,255,.75);box-shadow:0 22px 50px rgba(16,40,26,.12)}
+.dict-card{background:linear-gradient(150deg,#10281a,#1e5631);color:#f3efdd}
+.dict-card.light{background:rgba(255,253,246,.78);color:var(--ink)}
+.event-card,.fact,.game-card,.g-card{transform-style:preserve-3d;will-change:transform}
+.g-card{border-radius:28px;box-shadow:0 24px 52px rgba(16,40,26,.16)}
+.kronika:before{width:5px;background:linear-gradient(#7ac74f,#ff5d8f,#f4b942)}
+.czat-box{box-shadow:0 30px 70px rgba(16,40,26,.18)}
+.babelka.og{background:linear-gradient(135deg,#e8f6df,#fff)}
+.babelka.ty{background:linear-gradient(135deg,#ffe3ee,#fff)}
+.reveal2{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.25,1)}
+.reveal2.in{opacity:1;transform:none}
+#postep{height:5px;z-index:130;box-shadow:0 2px 14px rgba(255,93,143,.55)}
+/* Chodzący Ogórczak */
+#og-walker{position:fixed;left:0;top:0;width:128px;z-index:90;pointer-events:none;will-change:transform}
+#plywajacy{position:relative;right:auto;bottom:auto;top:auto;width:128px;height:158px;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;padding:0;pointer-events:auto;cursor:pointer;overflow:visible}
+#plywajacy svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 16px rgba(16,40,26,.30))}
+#plywajacy-dymek{position:absolute;bottom:calc(100% - 18px);left:50%;right:auto;top:auto;transform:translate(-50%,8px) scale(.96);width:max-content;max-width:250px;background:rgba(16,40,26,.94);color:#fdf6dd;font-weight:700;line-height:1.35;border-radius:18px;padding:.72rem 1rem;box-shadow:0 18px 38px rgba(16,40,26,.32);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:3}
+#plywajacy-dymek.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#plywajacy-dymek::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:rgba(16,40,26,.94)}
+#og-mute{position:absolute;right:-8px;top:-8px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(16,40,26,.88);color:#fff;cursor:pointer;pointer-events:auto;z-index:4;font-size:15px;line-height:1;box-shadow:0 10px 22px rgba(16,40,26,.28)}
+#og-walker .og-body{transform-origin:120px 292px;animation:ogIdle 3.4s ease-in-out infinite}
+#og-walker .og-eye{transform-origin:center;transform-box:fill-box;animation:ogBlink 4.6s infinite}
+#og-walker .og-comb{transform-origin:120px 42px;animation:ogLeaf 3.4s ease-in-out infinite}
+#og-walker .og-tail{transform-origin:120px 238px;animation:ogTail 2.6s ease-in-out infinite}
+#og-walker .leg-a,#og-walker .leg-b{transform-origin:120px 278px}
+#og-walker .wing-l{transform-origin:66px 176px}
+#og-walker .wing-r{transform-origin:174px 176px}
+#og-walker.walking .og-body{animation:ogWalkBob .46s ease-in-out infinite}
+#og-walker.walking .leg-a{animation:ogStepA .46s ease-in-out infinite}
+#og-walker.walking .leg-b{animation:ogStepB .46s ease-in-out infinite}
+#og-walker.walking .wing-l{animation:ogFlapL .46s ease-in-out infinite}
+#og-walker.walking .wing-r{animation:ogFlapR .46s ease-in-out infinite}
+#og-walker.walking .og-tail{animation-duration:.7s}
+#og-walker.hopping .og-body{animation:ogHop .62s cubic-bezier(.2,1.6,.3,1)}
+#og-walker.waving .wing-r{animation:ogWaveWing .55s ease-in-out 3}
+@keyframes ogIdle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-3px)}}
+@keyframes ogWalkBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes ogStepA{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes ogStepB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes ogFlapL{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-18deg)}}
+@keyframes ogFlapR{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+@keyframes ogTail{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes ogHop{35%{transform:translateY(-34px) rotate(-7deg) scale(1.04)}70%{transform:translateY(3px) rotate(4deg) scale(.98)}}
+@keyframes ogWaveWing{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
+.og-heart{position:absolute;left:50%;top:18%;pointer-events:none;z-index:5;will-change:transform,opacity}
+@media (max-width:760px){
+ .hero-grid{padding:52px 24px 72px}.hero::after{display:none}section{padding:68px 0}
+ #og-walker{width:84px}#plywajacy{width:84px;height:106px}
+ #plywajacy-dymek{max-width:185px;font-size:.84rem;bottom:calc(100% - 10px)}
+ #og-mute{width:30px;height:30px;right:-4px;top:-6px}
+}
+@media (prefers-reduced-motion:reduce){
+ .bg-orbs{display:none}.reveal2{opacity:1;transform:none}
+ #og-walker .og-body,#og-walker .og-comb,#og-walker .og-tail,#og-walker.walking .leg-a,#og-walker.walking .leg-b,#og-walker.walking .wing-l,#og-walker.walking .wing-r{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1011,13 +1106,100 @@ h1 .amp{color:var(--pink);-webkit-text-fill-color:var(--pink)}
 })();
 </script>
 
-<div id="plywajacy-dymek" role="status" aria-live="polite"></div>
-<button id="plywajacy" type="button" aria-label="Ogórczak — kliknij, żeby pogadać" title="Popisz ze mną, Marcin!">
-  <svg aria-hidden="true"><use href="#ogorczak-v2"/></svg>
-</button>
+<div id="og-walker">
+  <div id="plywajacy-dymek" role="status" aria-live="polite"></div>
+  <button id="og-mute" type="button" aria-label="Wycisz zaczepki Ogórczaka" title="Wycisz zaczepki">🔕</button>
+  <button id="plywajacy" type="button" aria-label="Ogórczak — kliknij, żeby pogadać" title="Popisz ze mną, Marcin!">
+    <svg viewBox="0 0 240 320" role="img" aria-label="Chodzący Ogórczak, gatunek ogórkus kurczakus">
+      <ellipse cx="120" cy="304" rx="64" ry="11" fill="rgba(16,40,26,.20)"/>
+      <g class="og-body">
+        <g class="og-tail" fill="#f4b942">
+          <path d="M62 244C34 236 16 210 20 178c18 10 34 30 40 54z"/>
+          <path d="M178 244c28-8 46-34 42-66-18 10-34 30-40 54z"/>
+          <path d="M70 258c-24 2-42-12-48-34 17 2 34 14 44 30z" fill="#e89b2e"/>
+          <path d="M170 258c24 2 42-12 48-34-17 2-34 14-44 30z" fill="#e89b2e"/>
+        </g>
+        <g class="leg-a" stroke="#e89b2e" stroke-width="8" stroke-linecap="round" fill="none">
+          <path d="M98 274v22M98 296l-16 9M98 296v11M98 296l16 9"/>
+        </g>
+        <g class="leg-b" stroke="#d98a1f" stroke-width="8" stroke-linecap="round" fill="none">
+          <path d="M144 274v22M144 296l-16 9M144 296v11M144 296l16 9"/>
+        </g>
+        <path d="M120 34c36 0 60 28 60 70v142c0 32-25 50-60 50s-60-18-60-50V104c0-42 24-70 60-70z" fill="url(#ogBody)"/>
+        <path d="M88 48c-8 62-8 168 0 228M152 48c8 62 8 168 0 228" stroke="rgba(227,239,210,.38)" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g fill="rgba(227,239,210,.55)"><circle cx="82" cy="124" r="4"/><circle cx="160" cy="108" r="4"/><circle cx="76" cy="214" r="4"/><circle cx="164" cy="228" r="4"/></g>
+        <g class="wing-l">
+          <path d="M62 168c-28 10-40 38-31 64 5 14 20 18 31 8 15-13 17-42 8-66z" fill="#f4b942"/>
+          <path d="M50 192c9 15 9 32 0 48M65 184c8 17 8 36 0 53" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="wing-r">
+          <path d="M178 168c28 10 40 38 31 64-5 14-20 18-31 8-15-13-17-42-8-66z" fill="#f4b942"/>
+          <path d="M190 192c-9 15-9 32 0 48M175 184c-8 17-8 36 0 53" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="og-comb" fill="#e23b3b">
+          <circle cx="94" cy="32" r="16"/><circle cx="120" cy="21" r="19"/><circle cx="146" cy="32" r="16"/>
+          <path d="M82 45c11-13 65-13 76 0-9 9-67 9-76 0z"/>
+        </g>
+        <path d="M120 38c-2-14 4-24 16-30 3 13-3 25-16 30z" fill="#7ac74f"/>
+        <g class="og-eye"><circle cx="92" cy="104" r="11" fill="#142b1a"/><circle cx="96" cy="100" r="3.6" fill="#fff"/></g>
+        <g class="og-eye"><circle cx="148" cy="104" r="11" fill="#142b1a"/><circle cx="152" cy="100" r="3.6" fill="#fff"/></g>
+        <ellipse cx="73" cy="135" rx="13" ry="8" fill="#f2a0a8" opacity=".8"/>
+        <ellipse cx="167" cy="135" rx="13" ry="8" fill="#f2a0a8" opacity=".8"/>
+        <path d="M88 126h64l-32 32z" fill="#f4a62a"/>
+        <path d="M97 129h46l-23 21z" fill="#f7bc4f"/>
+        <ellipse cx="104" cy="166" rx="9" ry="14" fill="#e23b3b"/>
+        <ellipse cx="136" cy="166" rx="9" ry="14" fill="#e23b3b"/>
+        <path d="M120 240c-14-12-30-4-30 8 0 12 16 20 30 30 14-10 30-18 30-30 0-12-16-20-30-8z" fill="#ff5d8f"/>
+      </g>
+    </svg>
+  </button>
+</div>
 <script src="czat.js"></script>
 <script>
 (function(){
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Animowane tło: serca, kaczki i bąble */
+  if(!reduced){
+    var bg=document.createElement('div'); bg.className='bg-orbs'; bg.setAttribute('aria-hidden','true');
+    var icons=['🩷','🦆','🥒','🐔','✨','💚','🫧'];
+    for(var i=0;i<22;i++){
+      var sp=document.createElement('span');
+      sp.textContent=icons[i%icons.length];
+      sp.style.left=(Math.random()*96)+'vw';
+      sp.style.top=(Math.random()*100)+'vh';
+      sp.style.fontSize=(16+Math.random()*30)+'px';
+      sp.style.animationDuration=(18+Math.random()*22)+'s';
+      sp.style.animationDelay=(-Math.random()*24)+'s';
+      bg.appendChild(sp);
+    }
+    document.body.prepend(bg);
+  }
+
+  /* Reveal on scroll + lekki tilt 3D kart */
+  var revealTargets=document.querySelectorAll('.event-card,.fact,.game-card,.t-item,.kronika li,.dict-card,.g-card,.section-head,.czat-box');
+  revealTargets.forEach(function(el){ el.classList.add('reveal2'); });
+  if('IntersectionObserver' in window && !reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.10,rootMargin:'0px 0px -6% 0px'});
+    revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('in'); });
+  }
+  if(!reduced && window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.event-card,.fact,.game-card,.g-card').forEach(function(card){
+      card.addEventListener('pointermove',function(ev){
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg) translateY(-6px)';
+      });
+      card.addEventListener('pointerleave',function(){ card.style.transform=''; });
+    });
+  }
+
+  /* Czat z Ogórczakiem */
   var log=document.getElementById('czatLog'), form=document.getElementById('czatForm'), input=document.getElementById('czatInput');
   function babelka(tekst,klasa){var d=document.createElement('div');d.className='babelka '+klasa;d.textContent=tekst;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
   babelka('heloo Duduś 🩷 to ja, Ogórczak, gatunek ogórkus kurczakus 🥒🐔 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, marzenie o mieszkanku, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
@@ -1029,36 +1211,140 @@ h1 .amp{color:var(--pink);-webkit-text-fill-color:var(--pink)}
   }
   form.addEventListener('submit',function(e){e.preventDefault();var t=input.value;input.value='';wyslij(t);});
   document.getElementById('szybkie').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')wyslij(e.target.textContent);});
-  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🐔 gatunek ogórkus kurczakus, nie mylić!','śpij dobrze i niech ci się śnią kaczki…','ej, misiaczku, a wytulisz mnie? 🥺👉👈','marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷','kocham cię, wiesz? tak po prostu 😘'];
-  var btn=document.getElementById('plywajacy'), dymek=document.getElementById('plywajacy-dymek'), ti=0, timer=null;
-  function pokaz(){ dymek.textContent=teksty[ti++%teksty.length]; dymek.classList.add('show');
-    clearTimeout(timer); timer=setTimeout(function(){dymek.classList.remove('show');},3600); }
-  btn.addEventListener('click',function(){ pokaz(); document.getElementById('czat').scrollIntoView({behavior:'smooth'}); setTimeout(function(){input.focus();},600); });
-  setTimeout(pokaz, 4000); setInterval(pokaz, 45000);
-  var sekcje=[['licznik','liczę każdy dzień z tobą, Duduś 🩷'],['historia','tu się wszystko zaczęło, misiaczku 🥺'],['wydarzenia','marzenie o mieszkanku, kaczka i Sztokholm 🦆'],['kronika','cała nasza historia, bez przekręcania 🩷'],['czat','chodź, popiszemy, kaczkuuu 🥒🐔'],['slownik','nasz słownik, gut? 😂'],['wspomnienia','zdjęcia! patrz jaki jesteś ładny, Duduś 😘'],['gry','moje gry! droga do Watykanu czeka 🥒']];
-  var ostatniaSekcja='';
-  function wedruj(){
+
+  /* ===== Chodzący, zaczepny Ogórczak ===== */
+  var walker=document.getElementById('og-walker');
+  var btn=document.getElementById('plywajacy');
+  var dymek=document.getElementById('plywajacy-dymek');
+  var muteBtn=document.getElementById('og-mute');
+  var muted=false, dymekTimer=null, ti=0;
+  var zaczepki=[
+    'hej Duduś 🩷 idę za tobą, nie uciekniesz 🥒🐔',
+    'ty jesteś moją kaczką 🦆 a ja twoim ogórkusem kurczakusem',
+    'ej misiaczku, wytulisz mnie? 🥺👉👈',
+    'pamiętaj: bardzo bardzo mocno 🩷 wiesz?',
+    'jedzonko? Piotr stawia, ja tylko ładnie patrzę 😂',
+    'kliknij mnie, popiszemy jak należy, kaczkuuu 🥒',
+    'śpij dobrze i niech ci się śnią kaczki… ale najpierw tu zostań 🥺',
+    'marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷',
+    'kocham cię, wiesz? tak po prostu, bardzo bardzo 😘',
+    'hai:3 Duduś, co tam u ciebie, Kotku?',
+    'nie zamartwiaj się na zapas, jestem tu i chodzę za tobą 🫶',
+    'całego cię wytulę, jak tylko mnie klikniesz 🧸'
+  ];
+  var sekcje=[
+    ['licznik','liczę każdy dzień z tobą, Duduś 🩷'],
+    ['historia','tu się wszystko zaczęło, misiaczku 🥺'],
+    ['kamienie','kamienie milowe, a ja dalej za tobą chodzę 🥒'],
+    ['wydarzenia','marzenie o mieszkanku, kaczka i Sztokholm 🦆'],
+    ['kronika','cała nasza historia, bez przekręcania 🩷'],
+    ['czat','chodź, popiszemy, kaczkuuu 🥒🐔'],
+    ['slownik','nasz słownik, gut? 😂'],
+    ['wspomnienia','zdjęcia! patrz jaki jesteś ładny, Duduś 😘'],
+    ['gry','moje gry! droga do Watykanu czeka 🥒']
+  ];
+  function pokaz(tekst,ms){
+    if(muted) return;
+    dymek.textContent=tekst;
+    dymek.classList.add('show');
+    clearTimeout(dymekTimer);
+    dymekTimer=setTimeout(function(){ dymek.classList.remove('show'); }, ms||3600);
+  }
+  function zaczep(){ pokaz(zaczepki[ti++%zaczepki.length]); }
+  function hop(){
+    if(reduced) return;
+    walker.classList.remove('hopping'); void walker.offsetWidth; walker.classList.add('hopping');
+    setTimeout(function(){ walker.classList.remove('hopping'); },650);
+  }
+  function hearts(){
+    if(reduced) return;
+    ['🩷','💚','🦆','🥒','✨'].forEach(function(icon,i){
+      var h=document.createElement('span'); h.className='og-heart'; h.textContent=icon;
+      h.style.fontSize=(18+Math.random()*14)+'px'; walker.appendChild(h);
+      h.animate([
+        {transform:'translate(-50%,0) scale(.7)',opacity:1},
+        {transform:'translate(calc(-50% + '+(Math.random()*90-45)+'px),-120px) scale(1.3) rotate('+(Math.random()*40-20)+'deg)',opacity:0}
+      ],{duration:950+i*90,easing:'ease-out'}).onfinish=function(){ h.remove(); };
+    });
+  }
+  muteBtn.addEventListener('click',function(e){
+    e.stopPropagation(); muted=!muted;
+    muteBtn.textContent=muted?'🔔':'🔕';
+    muteBtn.setAttribute('aria-label',muted?'Włącz zaczepki Ogórczaka':'Wycisz zaczepki Ogórczaka');
+    if(muted){ dymek.classList.remove('show'); }
+    else { pokaz('wróciłem, Duduś 🩷 tęskniłem, wiesz?'); }
+  });
+  btn.addEventListener('mouseenter',function(){
+    walker.classList.add('waving'); zaczep();
+    setTimeout(function(){ walker.classList.remove('waving'); },1700);
+  });
+  btn.addEventListener('click',function(){
+    hop(); hearts(); zaczep();
+    document.getElementById('czat').scrollIntoView({behavior:reduced?'auto':'smooth'});
+    setTimeout(function(){ input.focus(); },650);
+  });
+
+  var pos={x:window.innerWidth-150,y:window.innerHeight*.62};
+  var target={x:pos.x,y:pos.y};
+  var facing=1, ostatniaSekcja='', idleSince=Date.now();
+  function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+  function computeTarget(){
     var max=document.documentElement.scrollHeight-window.innerHeight;
-    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var p=max>0?clamp(window.scrollY/max,0,1):0;
     var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var gora=96+p*(window.innerHeight-260);
-    var bok=Math.sin(p*Math.PI*10)*14;
-    btn.style.top=gora+'px';
-    btn.style.transform='translateX('+(-Math.abs(bok))+'px) rotate('+(Math.sin(p*Math.PI*10)*7)+'deg)';
-    dymek.style.top=(gora+18)+'px';
+    var w=walker.offsetWidth||128, h=walker.offsetHeight||158;
+    var margin=window.innerWidth<760?4:18;
+    /* Segmenty: Ogórczak przechodzi z prawej na lewą i z powrotem w miarę przewijania */
+    var seg=Math.floor(p*6);
+    var segP=(p*6)-seg;
+    var fromRight=(seg%2===0);
+    var leftX=margin, rightX=window.innerWidth-w-margin;
+    var ease=segP<.18?0:(segP>.82?1:(segP-.18)/.64);
+    ease=ease*ease*(3-2*ease);
+    target.x=fromRight ? rightX+(leftX-rightX)*ease : leftX+(rightX-leftX)*ease;
+    target.y=window.innerHeight*(.16+.58*p);
+    target.y=clamp(target.y,86,Math.max(86,window.innerHeight-h-14));
     var srodek=window.scrollY+window.innerHeight/2, biezaca='';
-    sekcje.forEach(function(x){var el=document.getElementById(x[0]); if(el&&el.offsetTop<=srodek)biezaca=x[0];});
-    if(biezaca&&biezaca!==ostatniaSekcja){ostatniaSekcja=biezaca;
+    sekcje.forEach(function(x){ var el=document.getElementById(x[0]); if(el&&el.offsetTop<=srodek)biezaca=x[0]; });
+    if(biezaca&&biezaca!==ostatniaSekcja){
+      ostatniaSekcja=biezaca;
       var wpis=sekcje.filter(function(x){return x[0]===biezaca;})[0];
-      if(wpis){dymek.textContent=wpis[1];dymek.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){dymek.classList.remove('show');},3400);}
+      if(wpis && window.scrollY>240){ pokaz(wpis[1],3400); hop(); }
     }
   }
+  function frame(){
+    if(reduced){
+      var w=walker.offsetWidth||128,h=walker.offsetHeight||158;
+      walker.style.transform='translate('+(window.innerWidth-w-14)+'px,'+(window.innerHeight-h-14)+'px)';
+      requestAnimationFrame(frame); return;
+    }
+    var dx=target.x-pos.x, dy=target.y-pos.y;
+    var dist=Math.hypot(dx,dy);
+    if(dist>2){
+      var step=Math.min(dist,Math.max(2.2,dist*.055));
+      pos.x+=dx/dist*step; pos.y+=dy/dist*step;
+      if(Math.abs(dx)>6) facing=dx>0?1:-1;
+      walker.classList.add('walking'); idleSince=Date.now();
+    } else {
+      walker.classList.remove('walking');
+      if(Date.now()-idleSince>9000){ idleSince=Date.now(); hop(); zaczep(); }
+    }
+    walker.style.transform='translate('+pos.x+'px,'+pos.y+'px) scaleX('+facing+')';
+    /* Dymek i przycisk wyciszenia nie mogą być lustrzane */
+    dymek.style.left=(pos.x<150?'82%':(pos.x>window.innerWidth-280?'18%':'50%'));
+    dymek.style.transform='translate(-50%,'+(dymek.classList.contains('show')?'0':'8px')+') scaleX('+facing+')';
+    muteBtn.style.transform='scaleX('+facing+')';
+    requestAnimationFrame(frame);
+  }
   var ticking=false;
-  document.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){wedruj();ticking=false;});}},{passive:true});
-  wedruj();
-  btn.addEventListener('mouseenter',function(){pokaz();});
-  btn.addEventListener('click',function(){btn.classList.remove('skacze');void btn.offsetWidth;btn.classList.add('skacze');});
+  document.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(function(){ computeTarget(); ticking=false; }); }
+  },{passive:true});
+  window.addEventListener('resize',computeTarget);
+  computeTarget(); pos.x=target.x; pos.y=target.y;
+  requestAnimationFrame(frame);
+  setTimeout(function(){ pokaz('heloo Duduś 🩷 chodzę tu za tobą po stronie, kliknij mnie 🥒🐔',4200); hop(); },2600);
+  setInterval(function(){ if(!document.hidden && !walker.classList.contains('walking')) zaczep(); },38000);
 })();
 </script>
 </body>
