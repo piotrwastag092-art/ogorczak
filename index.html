@@ -1290,6 +1290,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
 
   var speechTimer = null;
   function say(text, ms) {
+    if (window.__sylSpeakingLock) return; /* animacja sylwestrowa: mówi tylko aktualna postać */
     speech.textContent = text;
     speech.classList.add('show');
     clearTimeout(speechTimer);
@@ -1656,8 +1657,14 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
     ['wspomnienia','zdjęcia! patrz jaki jesteś ładny, Duduś 😘'],
     ['gry','moje gry! droga do Watykanu czeka 🥒']
   ];
-  function pokaz(tekst,ms){
+  /* Ścisła kolejność mówienia w animacji sylwestrowej:
+     sylGuestSpeaking=true -> mówi Topper/Batty, Ogórczak całkowicie milczy.
+     Podczas całej animacji dymki Ogórczaka pokazuje tylko scenariusz (fromSyl). */
+  var sylGuestSpeaking=false;
+  function pokaz(tekst,ms,fromSyl){
     if(muted) return;
+    if(sylGuestSpeaking) return; /* nie przerywaj Topperowi ani Batty'emu */
+    if(typeof ogMode!=='undefined' && ogMode==='sylwester' && !fromSyl) return;
     /* Zawsze tylko jeden dymek naraz: mówiony zastępuje myślowy i przyjaciół. */
     var th=document.getElementById('og-thought'); if(th) th.classList.remove('show');
     document.querySelectorAll('.syl-friend-bubble.show').forEach(function(b){b.classList.remove('show');});
@@ -1703,6 +1710,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
     lastAware=now; pokaz(tekst,4200);
   }
   function knock(tekst){
+    if(sylGuestSpeaking||(typeof ogMode!=='undefined'&&ogMode==='sylwester')) return;
     if(reduced){ if(tekst)pokaz(tekst,4200); return; }
     walker.classList.remove('knocking'); void walker.offsetWidth; walker.classList.add('knocking');
     setTimeout(function(){ walker.classList.remove('knocking'); },720);
@@ -2310,7 +2318,8 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
   }
   var sylSkipBtn=document.getElementById('syl-skip');
   function sylFinish(){
-    sylPhase=''; sylScrollCancel(); sylFriendsHide();
+    sylPhase=''; sylGuestSpeaking=false; window.__sylSpeakingLock=false;
+    sylScrollCancel(); sylFriendsHide();
     sylArmed=false; sylCooldownUntil=Date.now()+8000; sylBottomSince=0;
     walker.classList.remove('syl-wave','syl-pull','syl-look','syl-bye','waving');
     walker.dataset.sylWave='0'; walker.dataset.sylStop=''; walker.dataset.sylFuse='';
@@ -2340,10 +2349,11 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
   var sylLineIdx=0, sylLineAt=0;
   var SYL_LINE_MS=5800; /* każdy tekst długo, żeby Marcin zdążył przeczytać */
   function sylSay(phase,now){
+    if(sylGuestSpeaking) return; /* kolej na Ogórczaka dopiero po gościach */
     var arr=sylLines[phase]; if(!arr) return;
     if(sylLineIdx<arr.length && now-sylLineAt>=SYL_LINE_MS){
       sylLineAt=now;
-      pokaz(arr[sylLineIdx],5400); sylLineIdx++;
+      pokaz(arr[sylLineIdx],5400,true); sylLineIdx++;
     }
   }
   function sylLinesDone(phase,now){
@@ -2383,6 +2393,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
     });
   }
   function sylFriendSay(who,now){
+    sylGuestSpeaking=true; /* Ogórczak milczy, dopóki mówi gość */
     var arr=sylFriendLines[who]; if(!arr||muted) return;
     if(sylFriendLineIdx<arr.length && now-sylFriendLineAt>=SYL_LINE_MS){
       sylFriendLineAt=now;
@@ -2464,11 +2475,12 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
     walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
     clearPerch();
     ogMode='sylwester'; walker.dataset.state='sylwester';
+    window.__sylSpeakingLock=true; sylGuestSpeaking=false; sylHideBubbles();
     if(sylSkipBtn) sylSkipBtn.classList.add('on');
     if(reduced){
       /* Wersja spokojna: sam napis, bez fajerwerek, dźwięku i przewijania */
       sylPhase='text'; sylPhaseAt=Date.now();
-      pokaz('hej Duduś 🩷 mam dla ciebie życzenia na nowy rok, kaczkuuu',4600);
+      pokaz('hej Duduś 🩷 mam dla ciebie życzenia na nowy rok, kaczkuuu',4600,true);
       sylShowText();
       setTimeout(sylFinish,9000); /* frame() w reduced nie woła sylTick */
       return;
@@ -2500,7 +2512,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       if(distC>260 && distC<340 && now-sylPhaseAt>2600 && !walker.dataset.sylStop){
         walker.dataset.sylStop='1'; sylPhase='stop'; sylPhaseAt=now;
         walker.classList.add('syl-look','waving'); walker.dataset.sylWave='1';
-        pokaz('czekaj, Duduś… zaglądam, czy na pewno patrzysz na mnie 👀🩷',5400);
+        pokaz('czekaj, Duduś… zaglądam, czy na pewno patrzysz na mnie 👀🩷',5400,true);
         hearts();
         return false;
       }
@@ -2526,7 +2538,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       target.x=centerX; target.y=floorTop; sylSay('look',now);
       if(sylLinesDone('look',now)){
         /* AKT 2c: Topper spokojnie wychodzi z lewej; Ogórczak milknie */
-        sylPhase='topper-enter'; sylPhaseAt=now;
+        sylPhase='topper-enter'; sylPhaseAt=now; sylGuestSpeaking=true;
         walker.classList.remove('syl-look');
         sylHideBubbles();
         var offT=Math.min(205,window.innerWidth*.30);
@@ -2550,7 +2562,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       sylFriendSay('topper',now);
       if(sylFriendLinesDone('topper',now)){
         /* AKT 2d: Batty nieśmiało przylatuje z drugiej strony ekranu */
-        sylPhase='batty-enter'; sylPhaseAt=now;
+        sylPhase='batty-enter'; sylPhaseAt=now; sylGuestSpeaking=true;
         sylFriends.topper.mode='idle';
         sylHideBubbles();
         var offB=Math.min(205,window.innerWidth*.30);
@@ -2573,7 +2585,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       target.x=centerX; target.y=floorTop;
       sylFriendSay('batty',now);
       if(sylFriendLinesDone('batty',now)){
-        sylPhase='pull'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
+        sylPhase='pull'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0; sylGuestSpeaking=false; sylHideBubbles();
         walker.classList.add('syl-pull'); hop();
       }
       return false;
@@ -2594,7 +2606,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       if(sylLinesDone('pull',now)){
         sylPhase='stepback'; sylPhaseAt=now;
         walker.classList.remove('syl-pull');
-        pokaz('odsuwam się kawałek i patrzę w górę razem z tobą, Duduś 🎆🥺',5400);
+        pokaz('odsuwam się kawałek i patrzę w górę razem z tobą, Duduś 🎆🥺',5400,true);
         ogTempo=1.6; target.x=centerX-Math.min(150,window.innerWidth*.18); target.y=floorTop;
       }
       return false;
@@ -2702,7 +2714,7 @@ html.syl-scrolling section.cv-auto{content-visibility:visible}
       walker.classList.add('walking'); idleSince=Date.now();
     } else {
       walker.classList.remove('walking');
-      if(Date.now()-idleSince>9000){ idleSince=Date.now(); hop(); zaczep(); }
+      if(Date.now()-idleSince>9000){ idleSince=Date.now(); if(ogMode!=='sylwester'){ hop(); zaczep(); } }
     }
     updateLook();
     var peekScale=(walker.dataset.peek==='1'?1.13:1)*(ogMode==='jump'?1.12:1);
