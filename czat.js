@@ -93,7 +93,7 @@ var INTENCJE = [
   'blyyyaaaat 😂 gut, mówisz naszym językiem. ja ciebie też kocham, gupi']},
  {id:'piotr',k:['kim jest piotr','piotr','pipi','chrupeczek','misiek','mis'],o:[
   'Piotr to twój Pipi, chrupeczek 🥨, naleśniczek, ziemniaczek, cyś, grzyb, cwelik, pysiol i kurczak. a przede wszystkim: twój miś, który cię bardzo bardzo mocno kocha {p} 🩷',
-  '„hej misiek” — 5 lipca tak do mnie napisałeś. i tak zostało: ja miś, ty dziunia, książę i kocie 🥺']},
+  '„hej misiek” — 5 lipca tak do mnie napisałeś. i tak zostało: ja miś, ty Duduś, Kotek, Miś 🥺']},
  {id:'marcin',k:['kim jest marcin','marcin','dudus','duduś'],o:[
   'Marcin to Duduś, misiaczek, kotek, myszka, robaczek, byczek, słodziak i moja kaczka 🦆🩷 najlepszy człowiek, koniec',
   'mój {p}. tyle. więcej nie trzeba wiedzieć 😘']},
