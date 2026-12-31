@@ -247,9 +247,6 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 .kronika li{list-style:none;position:relative;margin:0 0 1.1rem;background:rgba(255,255,255,.65);border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .kronika li:before{content:"🥒";position:absolute;left:-1.85rem;top:.7rem;font-size:1rem}
 .kronika time{font-weight:700;color:#3d7a2a;display:block;margin-bottom:.25rem}
-.wyznania{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}
-.wyznania .karta{background:rgba(255,255,255,.7);border-radius:16px;padding:1.1rem;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.wyznania .liczba{font-size:2.2rem;font-weight:800;color:#e75480;display:block}
 .czat-box{max-width:720px;margin:1.5rem auto;background:rgba(255,255,255,.8);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.1);overflow:hidden}
 .czat-log{height:380px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .babelka{max-width:82%;padding:.65rem .95rem;border-radius:18px;line-height:1.45;white-space:pre-wrap}
@@ -267,6 +264,27 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 #plywajacy-dymek{position:fixed;right:96px;bottom:34px;max-width:250px;background:#fff;border-radius:16px;padding:.7rem 1rem;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
 #plywajacy-dymek.show{opacity:1}
 @media (prefers-reduced-motion: reduce){#plywajacy{transition:none}}
+
+/* ---------- Czadowy nowoczesny wygląd + wędrujący Ogórczak ---------- */
+:root{--glass:rgba(255,253,246,.72);--neon:#7ac74f;--pink:#ff5d8f}
+body{background:radial-gradient(900px 500px at 100% -5%,rgba(255,93,143,.14),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(122,199,79,.18),transparent 60%),var(--cream)}
+.nav{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(46,125,67,.16)}
+#postep{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--neon),var(--pink),#f4b942);z-index:80;border-radius:0 4px 4px 0}
+h1{background:linear-gradient(92deg,var(--green-950) 30%,var(--green-700) 65%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .amp{color:var(--pink);-webkit-text-fill-color:var(--pink)}
+.btn-primary{background:linear-gradient(92deg,var(--green-900),var(--green-700));box-shadow:0 14px 32px rgba(23,61,36,.35)}
+.event-card,.fact,.game-card,.photo-card{transition:transform .25s ease,box-shadow .25s ease}
+.event-card:hover,.fact:hover,.game-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 44px rgba(16,40,26,.18)}
+.kicker{display:inline-block;background:rgba(255,93,143,.12);padding:5px 12px;border-radius:999px}
+.og-comb{transform-origin:120px 36px;animation:ogLeaf 3.6s ease-in-out infinite}
+.og-tail{transform-origin:120px 240px;animation:ogSway 3.6s ease-in-out infinite}
+#plywajacy{right:10px;bottom:auto;top:110px;width:92px;height:122px;border-radius:28px;border:2px solid rgba(122,199,79,.55);background:var(--glass);backdrop-filter:blur(10px);padding:4px;transition:none;will-change:transform,top}
+#plywajacy:hover{transform:none}
+#plywajacy.skacze{animation:ogSkok .55s ease}
+@keyframes ogSkok{35%{margin-top:-26px;rotate:-6deg}70%{margin-top:4px;rotate:4deg}}
+#plywajacy-dymek{right:112px;bottom:auto;top:130px;background:var(--green-950);color:#fdf6dd;font-weight:600}
+@media (max-width:700px){#plywajacy{width:64px;height:86px;right:6px}#plywajacy-dymek{right:78px;max-width:190px;font-size:.85rem}}
+@media (prefers-reduced-motion: reduce){#plywajacy{transition:none;animation:none}.og-comb,.og-tail{animation:none}}
 </style>
 </head>
 <body>
@@ -284,18 +302,31 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
     <symbol id="ogorczak-v2" viewBox="0 0 240 320">
       <ellipse cx="120" cy="302" rx="62" ry="12" fill="rgba(16,40,26,.18)"/>
       <g class="og-sway">
-        <path d="M52 176c-22 4-34 18-34 34 0 10 8 16 17 14 13-3 22-16 24-32z" fill="#256b38"/>
-        <g class="og-arm-wave">
-          <path d="M188 160c20-8 30-24 28-40-1-10-11-14-19-9-12 7-17 22-15 38z" fill="#256b38"/>
-          <circle cx="207" cy="116" r="13" fill="#2e7d43"/>
+        <g class="og-tail" fill="#f4b942">
+          <path d="M58 238c-26-6-40-26-38-52 16 8 30 24 36 44z"/>
+          <path d="M182 238c26-6 40-26 38-52-16 8-30 24-36 44z"/>
+          <path d="M66 252c-22 2-38-10-44-30 15 2 30 12 40 26z" fill="#e89b2e"/>
+          <path d="M174 252c22 2 38-10 44-30-15 2-30 12-40 26z" fill="#e89b2e"/>
         </g>
-        <ellipse cx="92" cy="292" rx="24" ry="11" fill="#173d24"/>
-        <ellipse cx="150" cy="292" rx="24" ry="11" fill="#173d24"/>
+        <path class="og-wing" d="M56 168c-26 10-36 34-28 58 4 12 18 16 28 8 14-11 16-38 8-60z" fill="#f4b942"/>
+        <path d="M46 190c8 14 8 30 0 44M60 182c7 16 7 34 0 50" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="og-arm-wave">
+          <path d="M184 168c26-14 34-40 24-62-5-11-20-12-28-2-11 14-10 42 0 62z" fill="#f4b942"/>
+          <path d="M196 150c10-12 14-26 12-40M186 162c12-10 19-24 20-38" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g stroke="#e89b2e" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M96 282v14M96 296l-14 8M96 296v10M96 296l14 8"/>
+          <path d="M146 282v14M146 296l-14 8M146 296v10M146 296l14 8"/>
+        </g>
         <path d="M120 30c34 0 58 26 58 66v150c0 30-24 48-58 48s-58-18-58-48V96c0-40 24-66 58-66z" fill="url(#ogBody)"/>
         <path d="M88 44c-8 60-8 170 0 232M152 44c8 60 8 170 0 232" stroke="rgba(227,239,210,.35)" stroke-width="9" fill="none" stroke-linecap="round"/>
         <g fill="rgba(227,239,210,.5)">
           <circle cx="82" cy="120" r="4"/><circle cx="160" cy="104" r="4"/><circle cx="76" cy="212" r="4"/>
           <circle cx="164" cy="226" r="4"/><circle cx="96" cy="256" r="3.4"/><circle cx="148" cy="262" r="3.4"/>
+        </g>
+        <g class="og-comb" fill="#e23b3b">
+          <circle cx="94" cy="30" r="15"/><circle cx="120" cy="20" r="18"/><circle cx="146" cy="30" r="15"/>
+          <path d="M84 42c10-12 62-12 72 0-8 8-64 8-72 0z"/>
         </g>
         <g class="og-leaf">
           <path d="M120 34c-2-14 4-24 16-30 3 13-3 25-16 30z" fill="#7ac74f"/>
@@ -307,7 +338,10 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <ellipse cx="74" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
         <ellipse cx="166" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
         <path d="M64 122h112a10 10 0 0 1 10 10v14a16 16 0 0 1-16 16H70a16 16 0 0 1-16-16v-14a10 10 0 0 1 10-10z" fill="url(#ogMuzzle)"/>
-        <circle cx="104" cy="138" r="3.4" fill="#a96f27"/><circle cx="136" cy="138" r="3.4" fill="#a96f27"/>
+        <path d="M88 126h64l-32 30z" fill="#f4a62a"/>
+        <path d="M96 128h48l-24 20z" fill="#f7bc4f"/>
+        <ellipse cx="104" cy="162" rx="9" ry="13" fill="#e23b3b"/>
+        <ellipse cx="136" cy="162" rx="9" ry="13" fill="#e23b3b"/>
         <path d="M92 152c10 7 46 7 56 0" stroke="#a96f27" stroke-width="4" fill="none" stroke-linecap="round"/>
         <g class="og-tongue"><path d="M104 160h32v22a16 14 0 0 1-32 0z" fill="#e23b3b"/><path d="M120 164v26" stroke="#b92a2a" stroke-width="4" stroke-linecap="round"/></g>
         <path d="M120 238c-14-12-30-4-30 8 0 12 16 20 30 30 14-10 30-18 30-30 0-12-16-20-30-8z" fill="#d64560"/>
@@ -316,6 +350,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   </defs>
 </svg>
 
+<div id="postep" aria-hidden="true"></div>
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#start" aria-label="Ogórczak i My — strona główna">
@@ -366,7 +401,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <div class="ogorczak-stage">
           <div class="speech" id="speech" role="status" aria-live="polite">💚</div>
           <button class="ogorczak-btn" id="ogorczakBtn" type="button" aria-label="Ogórczak — kliknij mnie, Marcin!" title="Kliknij mnie, Marcin!">
-            <svg role="img" aria-label="Ogórczak w zaktualizowanej wersji — uśmiechnięty ogórek z listkiem, rumieńcami i wystawionym językiem"><use href="#ogorczak-v2"/></svg>
+            <svg role="img" aria-label="Ogórczak, gatunek ogórkus kurczakus — ogórek z grzebieniem, dziobkiem, skrzydełkami i ogonem kurczaka"><use href="#ogorczak-v2"/></svg>
             <span class="burst" id="burst" aria-hidden="true"></span>
           </button>
           <span class="ogorczak-hint">Kliknij Ogórczaka</span>
@@ -477,10 +512,10 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">Rozdział drugi</p>
-        <h2 id="wydarzenia-title">A potem… nasze mieszkanko, kaczka i Sztokholm 🦆</h2>
+        <h2 id="wydarzenia-title">A potem… marzenie o mieszkanku, kaczka i Sztokholm 🦆</h2>
       </div>
       <div class="story-2 reveal">
-        <p>Bo wiesz, Duduś, po Prawilonach nie było żadnego grzecznego „i żyli długo i szczęśliwie”. Było lepiej: było <strong>nasze mieszkanko</strong>, w którym ty jesteś pracownikiem ochrony, a ja dowódcą zmiany — <strong>twój Pipi</strong> 🫡 Był czarny kot, który wracał częściej niż niektórzy ludzie w naszym życiu. Było gotowanie o drugiej w nocy i pytanie, czy gościu, który włamał się do mieszkania i smaży mięso, to zagrożenie, czy już po prostu ty w swoim naturalnym środowisku, misiaczku 😂</p>
+        <p>Bo wiesz, Duduś, po Prawilonach nie było żadnego grzecznego „i żyli długo i szczęśliwie”. Było lepiej: zaczęło się nasze marzenie o wspólnym mieszkanku 🩷 Jeszcze go nie ma, misiaczku, ale taki jest plan — my dwoje, kot z drapakiem i dom, do którego będziemy wracać do siebie. A na razie był czarny kot, który wracał częściej niż niektórzy ludzie w naszym życiu, gotowanie o drugiej w nocy i pytanie, czy gościu, który włamał się do mieszkania i smaży mięso, to zagrożenie, czy już po prostu ty w swoim naturalnym środowisku, misiaczku 😂 Twój Pipi już to mieszkanko widzi oczami wyobraźni, wiesz? 🥺</p>
         <p>Jesteś mój <strong>tygrysku, miśku, słońce i ziemniaczku</strong> w jednym 🩷 Ja dla ciebie to Pipi, chrupeczek i cycuś, a ty jesteś moją kaczką i nie ma z tym dyskusji 🦆 Piszemy do siebie krótko, z emoji, z celowymi literówkami i taką ilością czułości, że normalny człowiek by się udusił. „Całego cię wytule”, „śpij tam sobie słodko”, „ja lubię że cię mam” — i nagle zwykły wtorek robi się ważny, wiesz? 🥺</p>
         <p>A Ogórczak? Ogórczak żyje, Duduś 🥒 Ma własne gry, własne strony i własne plany — od symulatora po drogę do Watykanu. Bo póki jest w nas miłość, to jest z nami Ogórczak, co nie? 🐔🥒</p>
       </div>
@@ -491,12 +526,11 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <article class="event-card reveal"><span class="e-emoji">🌈</span><p class="e-date">Sierpień 2026</p><h3>Selfie, tęcza i ciachooo</h3><p>Nasze bliskie selfie, zdjęcie z tęczą i ciasteczko w kształcie serca 🩷 Ciachooo dalej rządzi w galerii poniżej, Duduś 🍪</p></article>
         <article class="event-card reveal"><span class="e-emoji">🍕</span><p class="e-date">Wrzesień 2026</p><h3>Pizze, chips-serce i Jožin</h3><p>Domowe pizze, chips w kształcie serca i czeskie Brambůrky przy „Jožin z Bažin” 😂 Jadłem kolejne chipsy jak nieprzytomny, czyli standardowy proces degeneracji po intensywnym osiąganiu niczego. Nom, misiaczku.</p></article>
         <article class="event-card reveal"><span class="e-emoji">🐈‍⬛</span><p class="e-date">Cały rok</p><h3>Czarny kot</h3><p>Nasz powracający bohater: na parapecie, w rozmowach i całowany w głowę 🐱 Ktoś tu ma status ważniejszy niż niejedna data w kalendarzu, co nie, Duduś?</p></article>
-        <article class="event-card reveal"><span class="e-emoji">🏠</span><p class="e-date">Nasze mieszkanko</p><h3>Raport ochrony</h3><p>„Pracownik ochrony: Marcin 🏠 / Obiekt: Nasze mieszkanko 🫡 / Dowódca zmiany: Twój Pipi”. Bezpieczeństwo zapewnione, czułość też. Dowódca zmiany czuwa, pracownik ochrony śpi słodko 🫡🩷</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🏠</span><p class="e-date">Nasze marzenie</p><h3>Mieszkanko, które jeszcze na nas czeka</h3><p>Mieszkanka jeszcze nie ma, Duduś, ale to jest nasze marzenie i taki jest plan: wspólny dom, kot z drapakiem i my, wracający do siebie każdego dnia 🩷 Kiedyś, misiaczku. Bardzo bardzo mocno w to wierzę 🥺</p></article>
         <article class="event-card reveal"><span class="e-emoji">🇸🇪</span><p class="e-date">29 listopada 2026</p><h3>Sztokholm po raz pierwszy</h3><p>Sankt Göran och Draken i my dwoje 🐥 „Sverige var fint, men det bästa var att du var med mig” — Szwecja była fajna, ale najlepsze było to, że byłeś ze mną, misiaczku 🩷</p></article>
         <article class="event-card reveal"><span class="e-emoji">🚇</span><p class="e-date">16–17 grudnia 2026</p><h3>Szwecja jest cool</h3><p>Gamla stan nocą, Köpmantorget, stacja Stadion z tęczą na suficie i czapla, która chyba też chciała na zdjęcie 😂 Szwecja jest cool, ale z tobą jest najlepsza, Duduś 🇸🇪🐥</p></article>
       </div>
       <div class="facts">
-        <div class="fact reveal"><span class="f-big">122×</span><p>co najmniej tyle wyznań padło w policzonej części naszej rozmowy, misiaczku. I liczymy dalej, codziennie o północy 🩷</p></div>
         <div class="fact reveal"><span class="f-big">🦆</span><p>„ty jesteś moją kaczką” — przypięte na zawsze, jak my.</p></div>
         <div class="fact reveal"><span class="f-big">🥒</span><p>Ogórczak ma gry, strony i plany podboju Watykanu. Ogórczak żyje.</p></div>
         <div class="fact reveal"><span class="f-big">🩷</span><p>„obiecaj że cię nie stracę” — obiecane, Duduś.</p></div>
@@ -524,7 +558,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 <li><time>5 sierpnia 2026, 21:51</time>Moja przełomowa, długa wiadomość o tęsknocie 🥺 Boję się, że moje gorsze dni wpływają na ciebie, a przy tobie „wszystko na chwilę cichnie” — dajesz mi „oddech”, misiaczku. W tym okresie uraz mojej ręki, a ty byłeś wsparciem 🫶</li>
 <li><time>15 sierpnia 2026</time>Żart-legenda: „rocznica” szlugów z crushu 😂 Uwaga: to NIE rocznica związku, nie mylić!</li>
 <li><time>połowa sierpnia 2026</time>Rozmowa o wakacjach: Marcin lubi ciepłe Morze Czarne 🌊 Zapamiętane, Duduś — kiedyś pojedziemy tam razem, wiesz?</li>
-<li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak „gatunku Dodo” 🥒 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
+<li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak — gatunek ogórkus kurczakus 🥒🐔 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
 <li><time>wrzesień 2026</time>Chips-serce, domowe pizze, Brambůrky i „Jožin z Bažin” 😂 Czarny kot coraz częściej z nami 🐱</li>
 <li><time>początek września 2026</time>Trudniejszy czas w mojej rodzinie. Byłeś obok i wspierałeś, a ja pogadałem z mamą — rozumie. Razem łatwiej, zawsze, Duduś 🫶</li>
 <li><time>wrzesień–początek października 2026</time>Twoja mama zaprasza mnie do domu na jedzonko 🩷 Bywam u ciebie i jestem przyjmowany przez rodzinę — ważny krok, misiaczku. W domu też Lucek i Omi, a Omi miała przygodę z łapką i weterynarzem 🥺</li>
@@ -534,7 +568,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 <li><time>druga połowa października 2026</time>„Ugotuje ci obiad” — i tak gotowanie stało się naszym stałym rytuałem opieki. Jedzonko to miłość, pamiętaj 🍲</li>
 <li><time>koniec października 2026</time>Obiad u twojej babci 🩷 A do tego żarty o Arturze i pustym domu w Atenach — plan czy żart, do dziś niepewne, Duduś 😂</li>
 <li><time>październik 2026</time>Trudniejsze rozmowy i godzenie się 🥺 Moje długie przeprosiny, a ty zapewniasz, że nie zostawisz. „Przepraszam” padło u nas w 141 wiadomościach — i zawsze kończyło się wytuleniem, misiaczku 🫶</li>
-<li><time>połowa listopada 2026</time>OPERACJA: NASZE MIESZKANKO 🫡 Wojskowy rozkaz Piotra o wspólnym mieszkaniu. Plan przyszłości: my, kot i drapak 🐱</li>
+<li><time>połowa listopada 2026</time>OPERACJA: MIESZKANKO 🫡 Mój wojskowy rozkaz o wspólnym mieszkaniu, Duduś. Jeszcze go nie ma — to nasze marzenie i plan na przyszłość: my, kot i drapak 🐱🩷</li>
 <li><time>połowa listopada 2026</time>Mówię ci o „drugim DOMU i RODZINIE” przy tobie 🩷 I jeszcze: „zmopowałem” — woda z mopa wraca jak bumerang, Duduś 😂</li>
 <li><time>listopad–grudzień 2026</time>Dojeżdżam pociągiem Warszawa–wieś 🚆 Pociąg „lepsiejszy o 20 mionut”, czasem „zachidni” — nasz język nawet na dworcu, kaczkuuu 😂</li>
 <li><time>29 listopada i 16–17 grudnia 2026</time>Sztokholm 🐥🇸🇪 Gamla stan, Köpmantorget nocą, stacja Stadion z tęczą i czapla. „Sverige var fint, men det bästa var att du var med mig” 🩷</li>
@@ -544,31 +578,16 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 <li><time>30 grudnia 2026, wieczorem</time>Ty: „kocham cię”. Ja: „Ja ciebie też kocham” 🩷 I tak codziennie, Duduś. Bardzo bardzo mocno 😘</li></ul>
   </div></section>
 
-  <section id="wyznania" aria-labelledby="wyznania-title"><div class="wrap">
-    <div class="section-head center reveal"><p class="kicker">Licznik wyznań</p>
-    <h2 id="wyznania-title">Ile razy padło „kocham cię”? 🩷</h2>
-    <p>Liczyłem uczciwie, Duduś, wariant po wariancie, w ostatniej części naszej rozmowy (ok. 13 tygodni). To pewne minimum — i codziennie o północy liczymy dalej, misiaczku 🩷</p></div>
-    <div class="wyznania">
-      <div class="karta"><span class="liczba" id="w-suma">122</span>wyznania co najmniej</div>
-      <div class="karta"><span class="liczba" id="w-dokladne">64</span>dokładne „kocham cię”</div>
-      <div class="karta"><span class="liczba" id="w-piotr">37</span>razy Piotr</div>
-      <div class="karta"><span class="liczba" id="w-marcin">27</span>razy Marcin</div>
-      <div class="karta"><span class="liczba" id="w-wzajemne">28</span>„ja ciebie też”</div>
-      <div class="karta"><span class="liczba" id="w-odmiany">ok. 30</span>odmiany „cię kocham”</div>
-      <div class="karta"><span class="liczba" id="w-pytania">4</span>pytania „kochasz mnie?”</div>
-    </div>
-    <p style="text-align:center">Aktualizacja licznika: <strong id="w-data">31.12.2026</strong> · następna dziś o północy 🥒</p>
-  </div></section>
 
   <section id="czat" aria-labelledby="czat-title"><div class="wrap">
     <div class="section-head center reveal"><p class="kicker">Aktywny Ogórczak</p>
     <h2 id="czat-title">Popisz z Ogórczakiem 🥒🩷</h2>
-    <p>Ogórczak gada do Marcina tak, jak Piotr do niego pisze. Zapytaj o naszą historię, kaczkę, mieszkanko, kota, Sztokholm — albo po prostu napisz, jak się czujesz, misiaczku 🥺</p></div>
+    <p>Ogórczak gada do Marcina tak, jak Piotr do niego pisze. Zapytaj o naszą historię, kaczkę, marzenie o mieszkanku, kota, Sztokholm — albo po prostu napisz, jak się czujesz, misiaczku 🥺</p></div>
     <div class="szybkie" id="szybkie">
       <button type="button">kochasz mnie?</button><button type="button">jak się poznaliśmy?</button>
-      <button type="button">opowiedz o kaczce 🦆</button><button type="button">nasze mieszkanko</button>
+      <button type="button">opowiedz o kaczce 🦆</button><button type="button">nasze marzenie o mieszkanku</button>
       <button type="button">tęsknię 🥺</button><button type="button">Sztokholm 🇸🇪</button>
-      <button type="button">ile razy padło kocham cię?</button><button type="button">rozśmiesz mnie</button>
+      <button type="button">rozśmiesz mnie</button>
     </div>
     <div class="czat-box">
       <div class="czat-log" id="czatLog" aria-live="polite"></div>
@@ -1014,15 +1033,9 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 <script src="czat.js"></script>
 <script>
 (function(){
-  var L = window.LICZNIK_WYZNAN;
-  if (L) {
-    var m={'w-suma':L.sumaCoNajmniej,'w-dokladne':L.dokladneRazem,'w-piotr':L.dokladnePiotr,'w-marcin':L.dokladneMarcin,'w-wzajemne':L.wzajemnosci,'w-odmiany':'ok. '+L.odmiany,'w-pytania':L.pytania};
-    for (var id in m){var e=document.getElementById(id); if(e) e.textContent=m[id];}
-    var d=document.getElementById('w-data'); if(d&&L.dataAktualizacji){var p=L.dataAktualizacji.split('-'); d.textContent=p[2]+'.'+p[1]+'.'+p[0];}
-  }
   var log=document.getElementById('czatLog'), form=document.getElementById('czatForm'), input=document.getElementById('czatInput');
   function babelka(tekst,klasa){var d=document.createElement('div');d.className='babelka '+klasa;d.textContent=tekst;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-  babelka('heloo Duduś 🩷 to ja, Ogórczak gatunku Dodo 🥒 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, mieszkanko, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
+  babelka('heloo Duduś 🩷 to ja, Ogórczak, gatunek ogórkus kurczakus 🥒🐔 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, marzenie o mieszkanku, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
   function wyslij(tekst){
     if(!tekst.trim())return;
     babelka(tekst,'ty');
@@ -1031,17 +1044,36 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   }
   form.addEventListener('submit',function(e){e.preventDefault();var t=input.value;input.value='';wyslij(t);});
   document.getElementById('szybkie').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')wyslij(e.target.textContent);});
-  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🩷','śpij dobrze i niech ci się śnią kaczki…'];
+  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🐔 gatunek ogórkus kurczakus, nie mylić!','śpij dobrze i niech ci się śnią kaczki…','ej, misiaczku, a wytulisz mnie? 🥺👉👈','marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷','kocham cię, wiesz? tak po prostu 😘'];
   var btn=document.getElementById('plywajacy'), dymek=document.getElementById('plywajacy-dymek'), ti=0, timer=null;
   function pokaz(){ dymek.textContent=teksty[ti++%teksty.length]; dymek.classList.add('show');
     clearTimeout(timer); timer=setTimeout(function(){dymek.classList.remove('show');},3600); }
   btn.addEventListener('click',function(){ pokaz(); document.getElementById('czat').scrollIntoView({behavior:'smooth'}); setTimeout(function(){input.focus();},600); });
   setTimeout(pokaz, 4000); setInterval(pokaz, 45000);
-  document.addEventListener('mousemove',function(e){
+  var sekcje=[['licznik','liczę każdy dzień z tobą, Duduś 🩷'],['historia','tu się wszystko zaczęło, misiaczku 🥺'],['wydarzenia','marzenie o mieszkanku, kaczka i Sztokholm 🦆'],['kronika','cała nasza historia, bez przekręcania 🩷'],['czat','chodź, popiszemy, kaczkuuu 🥒🐔'],['slownik','nasz słownik, gut? 😂'],['wspomnienia','zdjęcia! patrz jaki jesteś ładny, Duduś 😘'],['gry','moje gry! droga do Watykanu czeka 🥒']];
+  var ostatniaSekcja='';
+  function wedruj(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var r=btn.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/window.innerWidth, dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;
-    btn.style.transform='translate('+(dx*8)+'px,'+(dy*8)+'px) rotate('+(dx*10)+'deg)';
-  });
+    var gora=96+p*(window.innerHeight-260);
+    var bok=Math.sin(p*Math.PI*10)*14;
+    btn.style.top=gora+'px';
+    btn.style.transform='translateX('+(-Math.abs(bok))+'px) rotate('+(Math.sin(p*Math.PI*10)*7)+'deg)';
+    dymek.style.top=(gora+18)+'px';
+    var srodek=window.scrollY+window.innerHeight/2, biezaca='';
+    sekcje.forEach(function(x){var el=document.getElementById(x[0]); if(el&&el.offsetTop<=srodek)biezaca=x[0];});
+    if(biezaca&&biezaca!==ostatniaSekcja){ostatniaSekcja=biezaca;
+      var wpis=sekcje.filter(function(x){return x[0]===biezaca;})[0];
+      if(wpis){dymek.textContent=wpis[1];dymek.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){dymek.classList.remove('show');},3400);}
+    }
+  }
+  var ticking=false;
+  document.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){wedruj();ticking=false;});}},{passive:true});
+  wedruj();
+  btn.addEventListener('mouseenter',function(){pokaz();});
+  btn.addEventListener('click',function(){btn.classList.remove('skacze');void btn.offsetWidth;btn.classList.add('skacze');});
 })();
 </script>
 </body>
