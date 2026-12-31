@@ -28,6 +28,17 @@ canvas{display:block}
 #controls button:hover{background:rgba(60,30,70,.85)}
 #startHint{position:fixed;left:18px;bottom:8vh;z-index:10;font-size:15px;opacity:.85;text-shadow:0 2px 10px #000;pointer-events:none}
 #credits{position:fixed;left:0;right:0;bottom:1.2vh;text-align:center;z-index:5;font-size:clamp(11px,1.2vw,17px);opacity:.75;pointer-events:none;font-style:italic}
+#timePanel{position:fixed;left:50%;bottom:7.2vh;transform:translateX(-50%);z-index:11;width:min(1020px,96vw);background:rgba(8,11,26,.78);border:1px solid rgba(255,255,255,.32);border-radius:22px;padding:12px 18px 14px;backdrop-filter:blur(10px);box-shadow:0 18px 60px rgba(0,0,0,.55);transition:opacity .9s,transform .9s}
+#timePanel.hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(24px)}
+#timePanel .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+#timeLabel{font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 10px #000}
+#timeLabel b{color:#ffd7ea}
+#timeSlider{flex:1 1 260px;accent-color:#ff8fc0;height:34px;cursor:pointer;touch-action:pan-x}
+#timePanel button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+#timePanel button:hover{background:rgba(120,50,110,.75)}
+#timePanel button.active{background:rgba(255,120,180,.8);border-color:#ffd7ea}
+#timePanel .sep{width:1px;height:24px;background:rgba(255,255,255,.3)}
+@media(max-width:700px){#timePanel{bottom:6.4vh;padding:10px 12px}#timePanel button{padding:7px 10px;font-size:13.5px}#controls{bottom:auto;top:7.5vh}}
 </style></head><body>
 <div id="scene"></div><div id="vignette"></div>
 <div id="letterboxTop"></div><div id="letterboxBottom"></div>
@@ -36,7 +47,17 @@ canvas{display:block}
 <div id="bubble"><span class="who"></span><span class="txt"></span></div>
 <div id="countdown"></div>
 <div id="newYear"><div class="wish">Szczęśliwego Nowego Roku Kaczuszko! 🦆🩷</div><div class="year"></div></div>
-<div id="startHint">🎬 Film trwa 24 godziny — pora dnia podąża za prawdziwym zegarem</div>
+<div id="startHint">🎬 Film 24 h — przewijaj czas suwakiem u dołu (strzałki ← →), panel chowa się sam</div>
+<div id="timePanel">
+ <div class="row"><span id="timeLabel">🕰️ <b>--:--</b> · …</span>
+ <input id="timeSlider" type="range" min="0" max="1439" step="1" value="720" aria-label="Przewijanie czasu filmu">
+ <button data-speed="1">▶ ×1</button><button data-speed="60">⏩ ×60</button><button data-speed="600">⏭ ×600</button>
+ <button id="pauseBtn">⏸ Pauza</button><button id="realBtn" class="active">🕐 Teraz</button></div>
+ <div class="row" style="margin-top:8px">
+ <button data-jump="360">🌅 Świt 6:00</button><button data-jump="720">☀️ Południe 12:00</button>
+ <button data-jump="1020">🌇 Zachód 17:00</button><button data-jump="1200">💃 Bal 20:00</button>
+ <button data-jump="1439">⏳ Odliczanie 23:59</button><button data-jump="midnight">🎆 Północ</button></div>
+</div>
 <div id="controls"><button id="soundBtn">🔊 Dźwięk</button><button id="fsBtn">⛶ Pełny ekran</button></div>
 <div id="credits">Ogórczak &amp; My — film sylwestrowy dla Marcina, od Piotra 🥒🩷 • silnik Three.js WebGL2, tekstury proceduralne</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -54,10 +75,39 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 'use strict';
 const qs=new URLSearchParams(location.search);
 const TEST_TIME=qs.get('czas'); // np. ?czas=23:59:30
-const testStart=Date.now();
+/* wirtualny zegar filmu: czas rzeczywisty, przewijanie suwakiem, skoki do scen, przyspieszenie */
+let timeMode=TEST_TIME?'virtual':'real'; // 'real' = prawdziwy zegar
+let timeSpeed=1,timePaused=false,timeTween=null,lastRealMs=Date.now();
+let virtualMs=(()=>{const d=new Date();
+  if(TEST_TIME){const p=TEST_TIME.split(':').map(Number);d.setHours(p[0]||0,p[1]||0,p[2]||0,0);}
+  return d.getTime();})();
 function nowDate(){
-  if(TEST_TIME){const p=TEST_TIME.split(':').map(Number);const d=new Date();d.setHours(p[0]||0,p[1]||0,p[2]||0,0);return new Date(d.getTime()+(Date.now()-testStart));}
-  return new Date();
+  const now=Date.now();
+  if(timeMode==='real'){lastRealMs=now;return new Date(now);}
+  if(!timeTween&&!timePaused)virtualMs+=(now-lastRealMs)*timeSpeed;
+  lastRealMs=now;
+  return new Date(virtualMs);
+}
+function setVirtualToMinutes(mins,secs=0){ // ustaw czas filmu na dziś o danej godzinie
+  const d=new Date();d.setHours(Math.floor(mins/60)%24,Math.floor(mins%60),secs,0);
+  virtualMs=d.getTime();timeMode='virtual';lastRealMs=Date.now();
+  if(typeof midnightFiredFor!=='undefined'&&86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())>70){
+    midnightFiredFor=null;countingSpoken=-1;nyEl.style.opacity=0;cdEl.style.opacity=0;}
+}
+function jumpToMinutes(mins,secs=0){ // płynny przejazd czasu do sceny (bez cięć)
+  const cur=nowDate(),curM=cur.getHours()*60+cur.getMinutes()+cur.getSeconds()/60;
+  const diff=Math.abs(mins-curM);
+  timeTween={fromM:curM,toM:mins,secs,t0:performance.now(),
+    dur:Math.min(3200,900+diff*7)}; // dalszy skok = dłuższy, płynny przejazd przez porę dnia
+  timeMode='virtual';timePaused=false;
+}
+function updateTimeTween(nowMs){
+  if(!timeTween)return;
+  const t=Math.min(1,(nowMs-timeTween.t0)/timeTween.dur);
+  const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; // easeInOutCubic
+  const m=timeTween.fromM+(timeTween.toM-timeTween.fromM)*e;
+  setVirtualToMinutes(m,t>=1?timeTween.secs:0);
+  if(t>=1)timeTween=null;
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -922,7 +972,7 @@ let midnightFiredFor=null,countingSpoken=-1;
 function pad(n){return String(n).padStart(2,'0');}
 function checkMidnight(d){
   const secsToMidnight=86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds());
-  const isNYE=(d.getMonth()===11&&d.getDate()===31)||!!TEST_TIME;
+  const isNYE=(d.getMonth()===11&&d.getDate()===31)||timeMode==='virtual';
   if(isNYE&&secsToMidnight<=60&&secsToMidnight>0){
     cdEl.style.opacity=1;
     cdEl.textContent=secsToMidnight;
@@ -934,6 +984,11 @@ function checkMidnight(d){
     }
   }else cdEl.style.opacity=0;
   const key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  if(checkMidnight._prevKey&&checkMidnight._prevKey!==key&&checkMidnight._prevSecs<=120
+     &&midnightFiredFor!==key&&timeMode==='virtual'){
+    midnightFiredFor=key;celebrateMidnight(d); // północ przeskoczona w przyspieszeniu
+  }
+  checkMidnight._prevKey=key;checkMidnight._prevSecs=secsToMidnight;
   if(isNYE&&secsToMidnight<=1&&midnightFiredFor!==key){
     midnightFiredFor=key;celebrateMidnight(d);
   }
@@ -1088,6 +1143,7 @@ function frame(nowMs){
   requestAnimationFrame(frame);
   if(document.hidden){last=nowMs;return;}
   const dt=Math.min(.05,(nowMs-last)/1000);last=nowMs;elapsed+=dt;
+  updateTimeTween(nowMs);
   const d=nowDate(),hourF=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
   clockEl.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
   dateEl.textContent=d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' • do północy '+
@@ -1096,7 +1152,7 @@ function frame(nowMs){
     pad((86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()))%60);
   // zmiana sceny o pełnej godzinie — płynnie, postaci przechodzą same
   const sc=sceneForHour(d.getHours());
-  if(sc!==currentScene)applyScene(sc);
+  if(sc!==currentScene)applyScene(sc,timeSpeed===1&&!timeTween&&!scrubbing);
   sceneBlend=Math.min(1,sceneBlend+dt/14);
   // niebo i światła wg zegara (crossfade)
   const amb=skyAt(hourF);
@@ -1185,6 +1241,7 @@ function frame(nowMs){
   if(nowMs>bubbleUntil){bubble.classList.remove('show');
     if(nowMs>nextLineAt){randomLine();nextLineAt=nowMs+rand(15000,26000);}}
   checkMidnight(d);
+  syncTimePanel(d);
   // kamera filmowa: płynny dolly/orbit między ujęciami, bez cięć
   if(nowMs>camShotAt)nextShot(nowMs);
   const camBase=currentScene.cam;
@@ -1208,6 +1265,72 @@ function frame(nowMs){
     else if(fps>57&&qualityLevel>0)applyQuality(qualityLevel-1);}
 }
 requestAnimationFrame(frame);
+
+/* ---------- panel przewijania czasu ---------- */
+const timePanel=document.getElementById('timePanel'),
+      timeSlider=document.getElementById('timeSlider'),
+      timeLabel=document.getElementById('timeLabel'),
+      pauseBtn=document.getElementById('pauseBtn'),
+      realBtn=document.getElementById('realBtn');
+let scrubbing=false,panelHideAt=performance.now()+7000,lastPanelMinute=-1;
+function fmtMinutes(m){return pad(Math.floor(m/60)%24)+':'+pad(Math.floor(m%60));}
+function showPanel(){timePanel.classList.remove('hidden');
+  panelHideAt=performance.now()+(scrubbing?60000:4500);}
+function refreshTimeButtons(){
+  document.querySelectorAll('#timePanel [data-speed]').forEach(b=>
+    b.classList.toggle('active',timeMode==='virtual'&&!timePaused&&+b.dataset.speed===timeSpeed));
+  pauseBtn.classList.toggle('active',timePaused);
+  pauseBtn.textContent=timePaused?'▶ Wznów':'⏸ Pauza';
+  realBtn.classList.toggle('active',timeMode==='real');
+}
+function syncTimePanel(d){
+  const mins=d.getHours()*60+d.getMinutes();
+  if(!scrubbing&&+timeSlider.value!==mins)timeSlider.value=mins;
+  if(mins!==lastPanelMinute){lastPanelMinute=mins;
+    timeLabel.innerHTML='🕰️ <b>'+fmtMinutes(mins)+'</b> · '+sceneForHour(d.getHours()).t+
+      (timeMode==='real'?' · czas rzeczywisty':timePaused?' · pauza':' · ×'+timeSpeed);
+    refreshTimeButtons();}
+  if(!scrubbing&&performance.now()>panelHideAt)timePanel.classList.add('hidden');
+}
+timeSlider.addEventListener('input',()=>{
+  scrubbing=true;timeTween=null;showPanel();
+  setVirtualToMinutes(+timeSlider.value); // pora dnia, scena i kamera podążają płynnie za suwakiem
+  lastPanelMinute=-1;refreshTimeButtons();
+});
+timeSlider.addEventListener('change',()=>{scrubbing=false;showPanel();
+  const sc=sceneForHour(nowDate().getHours());applyScene(sc);}); // tytuł sceny po puszczeniu suwaka
+timeSlider.addEventListener('pointerdown',()=>{scrubbing=true;showPanel();});
+addEventListener('pointerup',()=>{if(scrubbing){scrubbing=false;showPanel();}});
+document.querySelectorAll('#timePanel [data-jump]').forEach(b=>b.onclick=()=>{
+  showPanel();
+  if(b.dataset.jump==='midnight')jumpToMinutes(1439,50); // 23:59:50 — odliczanie i Big Ben za 10 s
+  else jumpToMinutes(+b.dataset.jump);
+  lastPanelMinute=-1;refreshTimeButtons();
+});
+document.querySelectorAll('#timePanel [data-speed]').forEach(b=>b.onclick=()=>{
+  showPanel();
+  if(timeMode==='real')setVirtualToMinutes(nowDate().getHours()*60+nowDate().getMinutes(),nowDate().getSeconds());
+  timeSpeed=+b.dataset.speed;timePaused=false;timeTween=null;
+  lastPanelMinute=-1;refreshTimeButtons();
+});
+pauseBtn.onclick=()=>{showPanel();
+  if(timeMode==='real')setVirtualToMinutes(nowDate().getHours()*60+nowDate().getMinutes(),nowDate().getSeconds());
+  timePaused=!timePaused;timeTween=null;lastPanelMinute=-1;refreshTimeButtons();};
+realBtn.onclick=()=>{showPanel();timeMode='real';timeTween=null;timePaused=false;
+  lastPanelMinute=-1;refreshTimeButtons();};
+addEventListener('mousemove',showPanel);
+addEventListener('touchstart',showPanel,{passive:true});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();showPanel();timeTween=null;
+    const step=(e.shiftKey?60:10)*(e.key==='ArrowRight'?1:-1);
+    const cur=nowDate();let m=cur.getHours()*60+cur.getMinutes()+step;
+    m=((m%1440)+1440)%1440;setVirtualToMinutes(m,cur.getSeconds());
+    lastPanelMinute=-1;refreshTimeButtons();
+  }else if(e.key==='Home'){realBtn.onclick();}
+  else showPanel();
+});
+refreshTimeButtons();
 // powitanie
 setTimeout(()=>say('Ogórczak','hai :3 Duduś… to nasz 24-godzinny film sylwestrowy. Zostań ze mną cały dzień i całą noc 🥒🩷',8000),2500);
 </script>
