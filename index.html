@@ -483,6 +483,22 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
  .cursor-heart{display:none!important}
 }
 
+/* ===== Ekipa Ogórczaka 3D: morski ogurczak, kaczka, kurczak i miś ===== */
+.ekipa-aktor{position:fixed;left:0;top:0;width:92px;height:112px;z-index:80;pointer-events:none;will-change:transform,opacity}
+.ekipa-btn{position:relative;width:100%;height:100%;border:0;background:transparent;padding:0;pointer-events:auto;cursor:pointer;overflow:visible}
+.ekipa-btn canvas{position:absolute;inset:-8px -9px auto -9px;width:110px;height:130px;pointer-events:none;display:none}
+.ekipa-aktor.has3d .ekipa-btn canvas{display:block}
+.ekipa-fallback{font-size:58px;line-height:112px;display:block;filter:drop-shadow(0 14px 14px rgba(7,23,13,.28))}
+.ekipa-aktor.has3d .ekipa-fallback{visibility:hidden}
+.ekipa-dymek{position:absolute;bottom:calc(100% - 8px);left:50%;transform:translate(-50%,8px) scale(.95);width:max-content;max-width:215px;background:linear-gradient(145deg,rgba(7,23,13,.97),rgba(58,18,48,.96));color:#fdf6dd;font-weight:700;font-size:.86rem;line-height:1.35;border:1px solid rgba(183,243,74,.38);border-radius:16px;padding:.6rem .85rem;box-shadow:0 18px 38px rgba(7,23,13,.34);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:3;text-align:center}
+.ekipa-dymek.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.ekipa-dymek::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:rgba(16,40,26,.96)}
+.ekipa-zzz{position:absolute;right:2px;top:-4px;font-size:20px;opacity:0;pointer-events:none;z-index:3}
+.ekipa-aktor.sleeping .ekipa-zzz{opacity:1;animation:ekipaZzz 2.4s ease-in-out infinite}
+@keyframes ekipaZzz{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(8deg)}}
+@media (max-width:760px){.ekipa-aktor{width:64px;height:80px}.ekipa-btn canvas{width:80px;height:96px;inset:-6px -8px auto -8px}.ekipa-fallback{font-size:42px;line-height:80px}.ekipa-dymek{max-width:165px;font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){.ekipa-aktor.sleeping .ekipa-zzz{animation:none}}
+
 </style>
 </head>
 <body>
@@ -728,6 +744,9 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         <article class="event-card reveal"><span class="e-emoji">🍕</span><p class="e-date">Wrzesień 2026</p><h3>Pizze, chips-serce i Jožin</h3><p>Domowe pizze, chips w kształcie serca i czeskie Brambůrky przy „Jožin z Bažin” 😂 Jadłem kolejne chipsy jak nieprzytomny, czyli standardowy proces degeneracji po intensywnym osiąganiu niczego. Nom, misiaczku.</p></article>
         <article class="event-card reveal"><span class="e-emoji">🐈‍⬛</span><p class="e-date">Cały rok</p><h3>Czarny kot</h3><p>Nasz powracający bohater: na parapecie, w rozmowach i całowany w głowę 🐱 Ktoś tu ma status ważniejszy niż niejedna data w kalendarzu, co nie, Duduś?</p></article>
         <article class="event-card reveal"><span class="e-emoji">🏠</span><p class="e-date">Nasze marzenie</p><h3>Mieszkanko, które jeszcze na nas czeka</h3><p>Mieszkanka jeszcze nie ma, Duduś, ale to jest nasze marzenie i taki jest plan: wspólny dom, kot z drapakiem i my, wracający do siebie każdego dnia 🩷 Kiedyś, misiaczku. Bardzo bardzo mocno w to wierzę 🥺</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🌆</span><p class="e-date">Lato 2026, ok. · Pawilony Nowy Świat, Warszawa</p><h3>Wracamy na Pawilony</h3><p>Pawilony Nowy Świat, Duduś — miejsce, od którego wszystko się zaczęło na naszej pierwszej randce na Prawilonach 🩷 Wracam tam i dalej myślę tylko o tobie, misiaczku 🥺</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🥒</span><p class="e-date">14 sierpnia 2026</p><h3>Narodziny Ogórczaka</h3><p>Nazwałeś mnie „mój ogurczak”, Kotku, i tak narodził się Ogórczak — gatunek ogórkus kurczakus 🥒🐔 Od tego dnia chodzi za nami wszędzie, nawet po tej stronie, wiesz? 😂🩷</p></article>
+        <article class="event-card reveal"><span class="e-emoji">🍗</span><p class="e-date">Ok. października 2026</p><h3>Morski ogurczak</h3><p>Przysłałeś mi morskiego ogurczaka, Duduś — złocisty nuggetsowy stworek z wielkimi oczami i różowymi policzkami 🥺 Taki słodki, że aż chce się go przytulić i zjeść jednocześnie 😂🩷</p></article>
         <article class="event-card reveal"><span class="e-emoji">🇸🇪</span><p class="e-date">29 listopada 2026</p><h3>Sztokholm po raz pierwszy</h3><p>Sankt Göran och Draken i my dwoje 🐥 „Sverige var fint, men det bästa var att du var med mig” — Szwecja była fajna, ale najlepsze było to, że byłeś ze mną, misiaczku 🩷</p></article>
         <article class="event-card reveal"><span class="e-emoji">🚇</span><p class="e-date">16–17 grudnia 2026</p><h3>Szwecja jest cool</h3><p>Gamla stan nocą, Köpmantorget, stacja Stadion z tęczą na suficie i czapla, która chyba też chciała na zdjęcie 😂 Szwecja jest cool, ale z tobą jest najlepsza, Duduś 🇸🇪🐥</p></article>
       </div>
@@ -752,12 +771,20 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 <li><time>11 lipca 2026</time>Oficjalny start naszej historii, Duduś. Od tego dnia liczy licznik wyżej — i ja liczę każdy dzień z tobą 🩷</li>
 <li><time>ok. 16 lipca 2026</time>Najstarsza „Kaczka” 🦆 Potem przypięte: „ty jesteś moją kaczką”. Kaczka i kurczak to główny symbol naszej pary, kaczkuuu 🐔🦆</li>
 <li><time>lato 2026</time>Crush, życie nocne, praca. Popeyes, bubble tea na Chmielnej, czas u ciebie w domu i opalanie na tarasie przy 33°C, ciasteczko-serce i tęcza 🌈</li>
+<li><time>lato 2026, ok. · Pawilony Nowy Świat, Warszawa</time>Wracam na Pawilony Nowy Świat, Duduś 🌆 Tam, gdzie na Prawilonach zaczęła się nasza pierwsza randka. Miejsce to samo, a ja już cały twój, misiaczku 🩷</li>
+<li><time>31 lipca 2026, wieczorem</time>My razem na zewnątrz, wieczór, ulica i chodnik, a ja z ortezą na ręce 🥺 Ręka bolała, ale przy tobie wszystko bolało mniej, Kotku 🩷</li>
+<li><time>3 sierpnia 2026</time>Nowe wspólne zdjęcie, Duduś 🩷 My dwoje w jednym kadrze i od razu wiadomo, kto jest czyj, wiesz? 🥺</li>
+<li><time>6 sierpnia 2026</time>Razem w ciemnym wnętrzu, muzyka gra, a my w swoim świecie 🎶 Gdziekolwiek jesteśmy, Duduś, najlepiej jest mi przy tobie 🩷</li>
+<li><time>7 sierpnia 2026</time>Ciasteczko-serce z napisem „ciacho” w dłoni 🍪 Ciachooo, misiaczku — słodkie jak ty i też w kształcie serca, przypadek? Nie sądzę 😂🩷</li>
+<li><time>10 sierpnia 2026</time>Przytulenie pod budynkiem mieszkalnym 🫶 Zwykłe miejsce, a dla mnie najważniejsze, bo ty byłeś w moich ramionach, Duduś 🥺🩷</li>
 <li><time>5 sierpnia 2026, 21:51</time>Moja przełomowa, długa wiadomość o tęsknocie 🥺 Boję się, że moje gorsze dni wpływają na ciebie, a przy tobie „wszystko na chwilę cichnie” — dajesz mi „oddech”, misiaczku. W tym okresie uraz mojej ręki, a ty byłeś wsparciem 🫶</li>
+<li><time>14 sierpnia 2026</time>Nazwałeś mnie „mój ogurczak”, Duduś 🥒 I tak narodził się Ogórczak, gatunek ogórkus kurczakus 🐔 Twój ogurczak, na zawsze, misiaczku 🩷</li>
 <li><time>15 sierpnia 2026</time>Żart-legenda: „rocznica” szlugów z crushu 😂 Uwaga: to NIE rocznica związku, nie mylić!</li>
 <li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak — gatunek ogórkus kurczakus 🥒🐔 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
 <li><time>wrzesień 2026</time>Chips-serce, domowe pizze, Brambůrky i „Jožin z Bažin” 😂 Czarny kot coraz częściej z nami 🐱</li>
 <li><time>początek września 2026</time>Trudniejszy czas w mojej rodzinie. Byłeś obok i wspierałeś, a ja pogadałem z mamą — rozumie. Razem łatwiej, zawsze, Duduś 🫶</li>
 <li><time>wrzesień–początek października 2026</time>Twoja mama zaprasza mnie do domu na jedzonko 🩷 Bywam u ciebie i jestem przyjmowany przez rodzinę — ważny krok, misiaczku. W domu też Lucek i Omi, a Omi miała przygodę z łapką i weterynarzem 🥺</li>
+<li><time>ok. października 2026</time>„Morski ogurczak” od ciebie, Kotku 🍗 Złocisty nuggetsowy stworek z wielkimi błyszczącymi oczami, różowymi policzkami i rączką uniesioną do machania. Nasz, Duduś. Cały nasz 🥺🩷</li>
 <li><time>druga połowa października 2026</time>„Ugotuje ci obiad” — i tak gotowanie stało się naszym stałym rytuałem opieki. Jedzonko to miłość, pamiętaj 🍲</li>
 <li><time>29 listopada i 16–17 grudnia 2026</time>Sztokholm 🐥🇸🇪 Gamla stan, Köpmantorget nocą, stacja Stadion z tęczą i czapla. „Sverige var fint, men det bästa var att du var med mig” 🩷</li>
 <li><time>grudzień 2026</time>Lęk przed stratą i uspokajanie się nawzajem: „nie mogę cię stracić”, „kocham cię bardzo bardzo mocno” 🥺🩷 Nie stracisz mnie, Duduś. Nigdy.</li>
@@ -829,9 +856,9 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         <p>Małe rzeczy, które znaczą najwięcej, Duduś 🩷 Kliknij zdjęcie, żeby zobaczyć je w powiększeniu, kaczkuuu 🦆</p>
       </div>
       <div class="gallery">
-        <button class="g-card reveal" type="button" data-lightbox="ciastko.jpg" data-caption="Ciachooo od @chipsikk_0 🍪" aria-label="Powiększ zdjęcie: ciastko w kształcie serca od @chipsikk_0">
-          <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho od @chipsikk_0" loading="lazy">
-          <span class="g-caption">Ciachooo od @chipsikk_0<small>kliknij, aby powiększyć</small></span>
+        <button class="g-card reveal" type="button" data-lightbox="ciastko.jpg" data-caption="Ciachooo 🍪" aria-label="Powiększ zdjęcie: ciastko w kształcie serca">
+          <img src="ciastko.jpg" alt="Ciastko w kształcie serca trzymane w dłoniach — ciacho" loading="lazy">
+          <span class="g-caption">Ciachooo<small>kliknij, aby powiększyć</small></span>
         </button>
         <button class="g-card reveal" type="button" data-lightbox="nasze-zdjecie.jpg" data-caption="My 💚 Piotr &amp; Marcin" aria-label="Powiększ zdjęcie: Piotr i Marcin">
           <img src="nasze-zdjecie.jpg" alt="Piotr i Marcin całujący się na tle warszawskiej kamienicy" loading="lazy">
@@ -1256,6 +1283,13 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   <canvas id="og3d" width="300" height="380" aria-hidden="true"></canvas>
   <div class="sea-chickle-label" aria-hidden="true">sea chickle</div>
 </div>
+
+<div id="ekipa" aria-hidden="false">
+  <div class="ekipa-aktor" data-aktor="morski"><div class="ekipa-dymek" role="status" aria-live="polite"></div><span class="ekipa-zzz" aria-hidden="true">💤</span><button class="ekipa-btn" type="button" aria-label="Morski ogurczak — kliknij mnie, Marcin!" title="Morski ogurczak"><span class="ekipa-fallback" aria-hidden="true">🍗</span><canvas width="220" height="260" aria-hidden="true"></canvas></button></div>
+  <div class="ekipa-aktor" data-aktor="kaczka"><div class="ekipa-dymek" role="status" aria-live="polite"></div><span class="ekipa-zzz" aria-hidden="true">💤</span><button class="ekipa-btn" type="button" aria-label="Kaczka — kliknij mnie, Marcin!" title="Kaczka"><span class="ekipa-fallback" aria-hidden="true">🦆</span><canvas width="220" height="260" aria-hidden="true"></canvas></button></div>
+  <div class="ekipa-aktor" data-aktor="kurczak"><div class="ekipa-dymek" role="status" aria-live="polite"></div><span class="ekipa-zzz" aria-hidden="true">💤</span><button class="ekipa-btn" type="button" aria-label="Kurczak — kliknij mnie, Marcin!" title="Kurczak"><span class="ekipa-fallback" aria-hidden="true">🐥</span><canvas width="220" height="260" aria-hidden="true"></canvas></button></div>
+  <div class="ekipa-aktor" data-aktor="mis"><div class="ekipa-dymek" role="status" aria-live="polite"></div><span class="ekipa-zzz" aria-hidden="true">💤</span><button class="ekipa-btn" type="button" aria-label="Miś — kliknij mnie, Marcin!" title="Miś"><span class="ekipa-fallback" aria-hidden="true">🧸</span><canvas width="220" height="260" aria-hidden="true"></canvas></button></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="czat.js"></script>
 <script>
@@ -1321,6 +1355,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   var dymek=document.getElementById('plywajacy-dymek');
   var muteBtn=document.getElementById('og-mute');
   var muted=false, dymekTimer=null, ti=0;
+  window.__ogMuted=false; window.__ogPos={x:window.innerWidth-150,y:window.innerHeight*.62}; window.__ogFlee=null;
   var zaczepki=[
     'widzę cię tam za ekranem, Duduś 👀 nie udawaj, że cię nie ma',
     'ej, Marcin, stukam dziobem w szybę. słyszysz? 🥒🐔',
@@ -1380,7 +1415,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     });
   }
   muteBtn.addEventListener('click',function(e){
-    e.stopPropagation(); muted=!muted;
+    e.stopPropagation(); muted=!muted; window.__ogMuted=muted;
     muteBtn.textContent=muted?'🔔':'🔕';
     muteBtn.setAttribute('aria-label',muted?'Włącz zaczepki Ogórczaka':'Wycisz zaczepki Ogórczaka');
     if(muted){ dymek.classList.remove('show'); }
@@ -1497,8 +1532,10 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     if(reduced){
       var w=walker.offsetWidth||128,h=walker.offsetHeight||158;
       walker.style.transform='translate('+(window.innerWidth-w-14)+'px,'+(window.innerHeight-h-14)+'px)';
+      window.__ogPos={x:window.innerWidth-w-14,y:window.innerHeight-h-14};
       requestAnimationFrame(frame); return;
     }
+    if(window.__ogFlee && Date.now()<window.__ogFlee.until){ target.x=window.__ogFlee.x; target.y=window.__ogFlee.y; }
     var dx=target.x-pos.x, dy=target.y-pos.y;
     var dist=Math.hypot(dx,dy);
     if(dist>2){
@@ -1513,7 +1550,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     updateLook();
     var peekScale=walker.dataset.peek==='1'?1.13:1;
     var leanX=parseFloat(walker.dataset.lookX||'0')*7, leanY=parseFloat(walker.dataset.lookY||'0')*5;
-    walker.style.transform='translate('+(pos.x+leanX)+'px,'+(pos.y+leanY)+'px) scale('+peekScale+')'; walker.dataset.facing=facing; walker.dataset.walking=walker.classList.contains('walking')?'1':'0';
+    walker.style.transform='translate('+(pos.x+leanX)+'px,'+(pos.y+leanY)+'px) scale('+peekScale+')'; window.__ogPos={x:pos.x,y:pos.y}; walker.dataset.facing=facing; walker.dataset.walking=walker.classList.contains('walking')?'1':'0';
     /* Dymek i przycisk wyciszenia nie mogą być lustrzane */
     dymek.style.left=(pos.x<150?'82%':(pos.x>window.innerWidth-280?'18%':'50%'));
     dymek.style.transform='translate(-50%,'+(dymek.classList.contains('show')?'0':'8px')+')';
@@ -1563,6 +1600,275 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
       ],{duration:850,easing:'ease-out'}).onfinish=function(){h.remove();};
     },{passive:true});
   }
+
+  /* ===== Ekipa z naklejek Marcina: morski ogurczak, kaczka, kurczak, miś ===== */
+  (function initEkipa(){
+    var els=[].slice.call(document.querySelectorAll('.ekipa-aktor'));
+    if(!els.length) return;
+    var teksty={
+      morski:['buu! jestem morski ogurczak 🍗','macham do ciebie, Duduś 👋🩷','nie zjedz mnie, misiaczku… chyba że czule 😏','chowam się za kafelkiem, znajdź mnie 👀','ej Kotku, przytul nuggetsa 🥺👉👈'],
+      kaczka:['kwak! ty jesteś moją kaczką 🦆','dreptam za Ogórczakiem, nie ucieknie 😂','widzę cię za ekranem, kaczkuuu 👀🩷','buu zza kafelka! 🦆','chodź tu bliżej, Duduś 😏🩷'],
+      kurczak:['pio pio! gonię Ogórczaka 🐥','NOWY KURCZAK DROPNĄŁ 😂','kliknij mnie, misiaczku 🥺👉👈','schowałem się, a ty mnie i tak widzisz 👀','całego cię wytulę, jak mnie złapiesz 🩷'],
+      mis:['chodź tu, przytulę cię, Duduś 🧸🩷','człapię powoli, ale skutecznie 🥺','śpię za kafelkiem… żartuję, widzę cię 👀','miśku, nie uciekaj mi 🩷','całego cię wytulę i nie wypuszczę 🧸']
+    };
+    var nazwy={morski:'Morski ogurczak',kaczka:'Kaczka',kurczak:'Kurczak',mis:'Miś'};
+    var lastActivity=Date.now(), sleeping=false;
+    ['scroll','pointermove','pointerdown','keydown'].forEach(function(ev){
+      document.addEventListener(ev,function(){ lastActivity=Date.now(); },{passive:true});
+    });
+    function clamp2(v,a,b){ return Math.min(b,Math.max(a,v)); }
+    function visibleCards(){
+      var out=[];
+      document.querySelectorAll('.event-card,.fact,.game-card,.g-card,.kronika li,.dict-card,.czat-box').forEach(function(c){
+        var r=c.getBoundingClientRect();
+        if(r.bottom>150 && r.top<window.innerHeight-80 && r.width>140) out.push(r);
+      });
+      return out;
+    }
+    var actors=els.map(function(el,i){
+      var kind=el.dataset.aktor;
+      var a={el:el,kind:kind,dymek:el.querySelector('.ekipa-dymek'),btn:el.querySelector('.ekipa-btn'),
+        x:60+i*110,y:window.innerHeight-190,tx:60+i*110,ty:window.innerHeight-190,
+        mode:'wander',until:0,hide:0,hideTarget:0,hopT:0,phase:Math.random()*6.28,
+        speed:kind==='mis'?1.15:(kind==='kaczka'?1.9:1.6),ti:Math.floor(Math.random()*5),card:null,side:1,moving:0,facing:1};
+      a.btn.addEventListener('click',function(){ a.hopT=1; a.say(); a.until=0; });
+      a.btn.addEventListener('mouseenter',function(){ if(Math.random()<.55) a.say(); });
+      a.say=function(tekst){
+        if(window.__ogMuted) return;
+        a.dymek.textContent=tekst||teksty[kind][a.ti++%teksty[kind].length];
+        a.dymek.classList.add('show');
+        clearTimeout(a._dt); a._dt=setTimeout(function(){ a.dymek.classList.remove('show'); },3400);
+      };
+      return a;
+    });
+    function pickMode(a,now){
+      var cards=visibleCards();
+      var roll=Math.random();
+      a.hideTarget=0; a.card=null;
+      if(roll<.30){ a.mode='chase'; a.until=now+5200+Math.random()*3800; }
+      else if(roll<.55 && cards.length){ a.mode='hide'; a.card=cards[Math.floor(Math.random()*cards.length)]; a.side=Math.random()<.5?-1:1; a.until=now+4600+Math.random()*3200; }
+      else if(roll<.75 && cards.length){ a.mode='peek'; a.card=cards[Math.floor(Math.random()*cards.length)]; a.side=Math.random()<.5?-1:1; a.until=now+4200+Math.random()*2800; }
+      else if(roll<.88){ a.mode='tease'; a.until=now+4200+Math.random()*2600; if(Math.random()<.7) a.say(); }
+      else { a.mode='wander'; a.until=now+5200+Math.random()*3600;
+        a.tx=20+Math.random()*Math.max(60,window.innerWidth-150);
+        a.ty=window.innerHeight*(.18+Math.random()*.62); }
+    }
+    function frameEkipa(){
+      requestAnimationFrame(frameEkipa);
+      var now=Date.now();
+      var idle=now-lastActivity;
+      var shouldSleep=!reduced && idle>14000;
+      if(shouldSleep!==sleeping){
+        sleeping=shouldSleep;
+        actors.forEach(function(a){ a.el.classList.toggle('sleeping',sleeping); a.until=0; });
+        if(sleeping && !window.__ogMuted) actors[0].say('śpimy za kafelkami, Duduś 💤 obudź nas scrollem');
+        if(!sleeping && !window.__ogMuted) actors[1].say('o! wróciłeś, kaczkuuu 🦆🩷');
+      }
+      var og=window.__ogPos||{x:window.innerWidth-150,y:window.innerHeight*.6};
+      actors.forEach(function(a,i){
+        var w=a.el.offsetWidth||92,h=a.el.offsetHeight||112;
+        if(reduced){
+          a.x=14+i*(w+12); a.y=window.innerHeight-h-12; a.moving=0;
+        } else if(sleeping){
+          a.tx=14+i*(w+10); a.ty=window.innerHeight-h-10; a.hideTarget=.45;
+        } else {
+          if(now>a.until) pickMode(a,now);
+          if(a.mode==='chase'){
+            var off=[[-105,26],[96,44],[-70,-86],[84,-70]][i];
+            a.tx=clamp2(og.x+off[0],4,window.innerWidth-w-4);
+            a.ty=clamp2(og.y+off[1],76,window.innerHeight-h-6);
+            var dOg=Math.hypot(a.x-og.x,a.y-og.y);
+            if(dOg<118 && Math.random()<.012){
+              /* Ogórczak ucieka przed ekipą i chowa się po drugiej stronie */
+              var fx=clamp2(og.x+(og.x<a.x?-260:260),8,window.innerWidth-140);
+              var fy=clamp2(og.y+(Math.random()*220-110),86,window.innerHeight-180);
+              window.__ogFlee={x:fx,y:fy,until:now+2600};
+              if(!window.__ogMuted && Math.random()<.6) pokaz('ej! '+nazwy[a.kind]+' mnie goni, Duduś 😂 chowam się!',3000);
+            }
+          } else if((a.mode==='hide'||a.mode==='peek') && a.card){
+            var r=a.card;
+            if(a.mode==='hide'){
+              a.tx=clamp2(r.left+r.width/2-w/2,4,window.innerWidth-w-4);
+              a.ty=clamp2(r.top-h+34,70,window.innerHeight-h-6);
+              var arrived=Math.hypot(a.tx-a.x,a.ty-a.y)<26;
+              a.hideTarget=arrived?.82:0;
+              if(arrived && !a._popped && now>a.until-900){ a._popped=true; a.hideTarget=0; a.hopT=1; a.say('buu! znalazłeś mnie, Duduś 👀🩷'); }
+            } else {
+              a.tx=clamp2(a.side<0?r.left-w+30:r.right-30,4,window.innerWidth-w-4);
+              a.ty=clamp2(r.top+Math.min(90,r.height/2)-h/2,70,window.innerHeight-h-6);
+              a.hideTarget=.38;
+              if(Math.random()<.004) a.say();
+            }
+          } else if(a.mode==='tease'){
+            a.tx=clamp2(pointer.x+(i%2?130:-190),4,window.innerWidth-w-4);
+            a.ty=clamp2(pointer.y-40,76,window.innerHeight-h-6);
+          }
+          if(a.mode!=='hide') a._popped=false;
+        }
+        var dx=a.tx-a.x, dy=a.ty-a.y, dist=Math.hypot(dx,dy);
+        if(!reduced && dist>3){
+          var step=Math.min(dist,a.speed*(sleeping?.8:1)+dist*.018);
+          a.x+=dx/dist*step; a.y+=dy/dist*step; a.moving=1;
+          if(Math.abs(dx)>4) a.facing=dx>0?1:-1;
+        } else a.moving=0;
+        a.hide+=(a.hideTarget-a.hide)*.07;
+        var hop=a.hopT>0?Math.sin(a.hopT*Math.PI)*34:0;
+        if(a.hopT>0) a.hopT=Math.max(0,a.hopT-.03);
+        var scaleY=1-a.hide*.48, scaleX=1+a.hide*.08;
+        a.el.style.opacity=String(1-a.hide*.42);
+        a.el.style.transform='translate('+a.x+'px,'+(a.y+ a.hide*44 - hop)+'px) scale('+scaleX+','+scaleY+')';
+        a.el.dataset.moving=a.moving?'1':'0'; a.el.dataset.facing=a.facing;
+        a.el.dataset.hide=a.hide.toFixed(2); a.el.dataset.hop=a.hopT.toFixed(2);
+        a.dymek.style.left=(a.x<130?'80%':(a.x>window.innerWidth-240?'20%':'50%'));
+      });
+    }
+    actors.forEach(function(a,i){ a.x=40+i*120; a.y=window.innerHeight-200; pickMode(a,Date.now()+i*900); });
+    requestAnimationFrame(frameEkipa);
+    setTimeout(function(){ if(!window.__ogMuted) actors[0].say('heloo Duduś 🍗 to my, ekipa z twoich naklejek!'); },5200);
+
+    /* --- Modele 3D z naklejek (Three.js), fallback emoji bez WebGL --- */
+    if(!window.THREE) return;
+    function buildModel(kind){
+      var g=new THREE.Group(), parts={group:g,limbs:[],head:null,armWave:null,arms:[]};
+      function M(c){ return new THREE.MeshLambertMaterial({color:c}); }
+      function sph(r,c,x,y,z,sx,sy,sz,parent){
+        var m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),M(c));
+        m.position.set(x,y,z); m.scale.set(sx||1,sy||1,sz||1); (parent||g).add(m); return m;
+      }
+      function box(w,h,d,c,x,y,z,parent){
+        var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));
+        m.position.set(x,y,z); (parent||g).add(m); return m;
+      }
+      function cyl(r,h,c,x,y,z,parent){
+        var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),M(c));
+        m.position.set(x,y,z); (parent||g).add(m); return m;
+      }
+      function eye(x,y,z,r){
+        sph(r,0x14100c,x,y,z,1,1,.55);
+        sph(r*.34,0xffffff,x-r*.3,y+r*.38,z+r*.55,1,1,.4);
+        sph(r*.16,0xffffff,x+r*.34,y-r*.3,z+r*.55,1,1,.4);
+      }
+      function limb(x,y,z,build){
+        var pivot=new THREE.Group(); pivot.position.set(x,y,z); g.add(pivot); build(pivot);
+        parts.limbs.push(pivot); return pivot;
+      }
+      if(kind==='morski'){
+        sph(.78,0xc98a3d,0,1.02,0,1,1.18,.88);               /* nuggetsowy blob */
+        [[-.4,1.5,.55],[.45,1.35,.5],[-.55,.8,.5],[.3,.55,.62],[0,1.72,.45],[-.2,.35,.6],[.58,.95,.42]]
+          .forEach(function(p){ sph(.09,0xa96f2a,p[0],p[1],p[2],1,1,.5); });
+        eye(-.27,1.32,.66,.21); eye(.27,1.32,.66,.21);      /* wielkie błyszczące oczy */
+        sph(.17,0xff9eb8,-.52,1.02,.6,1,.72,.4);             /* różowe policzki */
+        sph(.17,0xff9eb8,.52,1.02,.6,1,.72,.4);
+        var smile=new THREE.Mesh(new THREE.TorusGeometry(.15,.032,8,20,Math.PI),M(0x2a1c10));
+        smile.position.set(0,1.06,.7); smile.rotation.z=Math.PI; g.add(smile);
+        parts.armWave=limb(.72,1.28,0,function(pv){ var arm=cyl(.045,.62,0x241a12,.16,.24,0,pv); arm.rotation.z=-.65; });
+        limb(-.72,1.05,0,function(pv){ var arm=cyl(.045,.55,0x241a12,-.14,-.2,0,pv); arm.rotation.z=.6; });
+      } else if(kind==='kaczka'){
+        sph(.66,0xffd83d,0,.78,0,1.08,.92,.95);
+        parts.head=new THREE.Group(); parts.head.position.set(0,1.42,.08); g.add(parts.head);
+        sph(.46,0xffe45c,0,0,0,1,1,.95,parts.head);
+        box(.58,.17,.42,0xf28c28,0,-.1,.48,parts.head);     /* pomarańczowy dzióbek */
+        box(.5,.11,.36,0xd97316,0,-.22,.44,parts.head);
+        eye(-.2,.14,.4,.085); eye(.2,.14,.4,.085);
+        sph(.34,0xf5c62e,-.62,.86,-.05,.38,.85,1);           /* skrzydełka */
+        sph(.34,0xf5c62e,.62,.86,-.05,.38,.85,1);
+        var tail=new THREE.Mesh(new THREE.ConeGeometry(.26,.55,12),M(0xf5c62e));
+        tail.position.set(0,1.02,-.68); tail.rotation.x=-1.15; g.add(tail);
+        limb(-.26,.3,.08,function(pv){ box(.3,.09,.46,0xf28c28,0,-.26,.1,pv); });
+        limb(.26,.3,.08,function(pv){ box(.3,.09,.46,0xf28c28,0,-.26,.1,pv); });
+      } else if(kind==='kurczak'){
+        sph(.62,0xfff0b3,0,.8,0,1,1.02,.94);
+        parts.head=new THREE.Group(); parts.head.position.set(0,1.5,.05); g.add(parts.head);
+        sph(.44,0xfff6c9,0,0,0,1,1,.95,parts.head);
+        sph(.15,0xe63b3b,-.16,.44,0,1,1.25,1,parts.head);    /* grzebień */
+        sph(.17,0xe63b3b,.02,.5,0,1,1.3,1,parts.head);
+        sph(.14,0xe63b3b,.2,.43,0,1,1.2,1,parts.head);
+        var beak=new THREE.Mesh(new THREE.ConeGeometry(.17,.4,12),M(0xf28c28));
+        beak.position.set(0,-.1,.5); beak.rotation.x=Math.PI/2; parts.head.add(beak);
+        eye(-.19,.13,.39,.08); eye(.19,.13,.39,.08);
+        sph(.13,0xffb3c2,-.34,-.08,.36,1,.75,.4,parts.head);
+        sph(.13,0xffb3c2,.34,-.08,.36,1,.75,.4,parts.head);
+        sph(.32,0xffe89a,-.58,.88,0,.36,.85,1);
+        sph(.32,0xffe89a,.58,.88,0,.36,.85,1);
+        limb(-.24,.3,.05,function(pv){ cyl(.045,.3,0xf28c28,0,-.14,0,pv); box(.26,.07,.36,0xf28c28,0,-.3,.07,pv); });
+        limb(.24,.3,.05,function(pv){ cyl(.045,.3,0xf28c28,0,-.14,0,pv); box(.26,.07,.36,0xf28c28,0,-.3,.07,pv); });
+      } else { /* mis */
+        sph(.68,0x8a5a33,0,.82,0,1,1.05,.92);
+        sph(.44,0xd9b98c,0,.72,.48,.82,1,.42);               /* brzuszek */
+        parts.head=new THREE.Group(); parts.head.position.set(0,1.66,0); g.add(parts.head);
+        sph(.5,0x96653a,0,0,0,1,1,.95,parts.head);
+        sph(.19,0x8a5a33,-.4,.42,0,1,1,.7,parts.head);       /* uszy */
+        sph(.19,0x8a5a33,.4,.42,0,1,1,.7,parts.head);
+        sph(.11,0xd9b98c,-.4,.42,.1,1,1,.5,parts.head);
+        sph(.11,0xd9b98c,.4,.42,.1,1,1,.5,parts.head);
+        sph(.27,0xd9b98c,0,-.16,.4,1.15,.78,.62,parts.head); /* pyszczek */
+        sph(.1,0x2a1c10,0,-.05,.62,1.25,.8,.6,parts.head);
+        eye(-.2,.16,.43,.075); eye(.2,.16,.43,.075);
+        parts.arms[0]=limb(-.66,1.12,.1,function(pv){ var arm=cyl(.15,.62,0x8a5a33,-.1,-.26,0,pv); arm.rotation.z=.35; });
+        parts.arms[1]=limb(.66,1.12,.1,function(pv){ var arm=cyl(.15,.62,0x8a5a33,.1,-.26,0,pv); arm.rotation.z=-.35; });
+        limb(-.3,.32,.12,function(pv){ sph(.24,0x7c4f2a,0,-.2,.12,1,.75,1.3,pv); });
+        limb(.3,.32,.12,function(pv){ sph(.24,0x7c4f2a,0,-.2,.12,1,.75,1.3,pv); });
+      }
+      var shadow=new THREE.Mesh(new THREE.CircleGeometry(.72,24),
+        new THREE.MeshBasicMaterial({color:0x10281a,transparent:true,opacity:.2}));
+      shadow.rotation.x=-Math.PI/2; shadow.position.y=-.04; g.add(shadow);
+      parts.shadow=shadow;
+      return parts;
+    }
+    actors.forEach(function(a){
+      var canvas=a.el.querySelector('canvas');
+      var renderer;
+      try{ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true}); }
+      catch(e){ return; }
+      if(!renderer) return;
+      a.el.classList.add('has3d');
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+      renderer.setSize(110,130,false);
+      var scene=new THREE.Scene();
+      var camera=new THREE.PerspectiveCamera(34,110/130,.1,100);
+      camera.position.set(2.1,2.2,6.4); camera.lookAt(0,1.02,0);
+      scene.add(new THREE.AmbientLight(0xffffff,.85));
+      var sun=new THREE.DirectionalLight(0xfff2d8,.9); sun.position.set(3,6,5); scene.add(sun);
+      var fill=new THREE.DirectionalLight(0xbfe3ff,.32); fill.position.set(-4,2,-3); scene.add(fill);
+      var model=buildModel(a.kind); scene.add(model.group);
+      var t0=performance.now();
+      (function animate(now){
+        requestAnimationFrame(animate);
+        if(document.hidden) return;
+        var t=(now-t0)/1000+a.phase;
+        var moving=a.el.dataset.moving==='1' && !reduced;
+        var facing=parseFloat(a.el.dataset.facing||'1');
+        var hide=parseFloat(a.el.dataset.hide||'0');
+        var hop=parseFloat(a.el.dataset.hop||'0');
+        var g=model.group;
+        var targetRot=reduced?.3:facing*.42+Math.sin(t*1.3)*.07;
+        g.rotation.y+=(targetRot-g.rotation.y)*.09;
+        if(moving){
+          var freq=a.kind==='mis'?6.5:11, sw=Math.sin(t*freq);
+          model.limbs.forEach(function(l,i){ l.rotation.x=(i%2? -sw:sw)*.65; });
+          g.position.y=Math.abs(Math.cos(t*freq))*(a.kind==='mis'?.05:.12);
+          g.rotation.z=sw*(a.kind==='mis'?.045:.07);
+          if(model.head) model.head.position.z=.08+Math.sin(t*freq)*.06; /* dreptanie kaczki/kurczaka */
+        } else {
+          model.limbs.forEach(function(l){ l.rotation.x*=.86; });
+          g.position.y=reduced?0:Math.sin(t*2.1)*.035;
+          g.rotation.z=reduced?0:Math.sin(t*1.5)*.028;
+          if(model.head) model.head.rotation.y=reduced?0:Math.sin(t*.9)*.22;
+        }
+        if(model.armWave && !reduced) model.armWave.rotation.z=Math.sin(t*5.2)*.55-.35; /* machanie morskiego */
+        if(model.arms.length && !reduced){
+          var hug=(Math.sin(t*.8)+1)/2;                  /* miś przytula */
+          model.arms[0].rotation.z=.25+hug*.75; model.arms[1].rotation.z=-.25-hug*.75;
+          model.arms[0].rotation.x=model.arms[1].rotation.x=-hug*.5;
+        }
+        if(hop>0) g.position.y+=Math.sin(hop*Math.PI)*.5;
+        g.position.y-=hide*.34;                            /* chowanie za kafelkiem */
+        g.rotation.x=hide*.22;
+        if(model.shadow) model.shadow.scale.setScalar(1-g.position.y*.2);
+        renderer.render(scene,camera);
+      })(performance.now());
+    });
+  })();
 
   /* ===== Ogórczak 3D: bryła sea chickle (Three.js, fallback 2D) ===== */
   (function init3D(){
