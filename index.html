@@ -654,6 +654,23 @@ img{content-visibility:auto}
 @keyframes sylLook{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(2.5deg)}}
 #og-walker.syl-bye #plywajacy{animation:sylWaveBody .6s ease-in-out 8}
 @media (prefers-reduced-motion:reduce){#syl-overlay .syl-panel{transform:none;transition:opacity .4s}#og-walker.syl-wave #plywajacy{animation:none}}
+/* Przyjaciele tylko na animację sylwestrową: Topper i Batty (3D) */
+.syl-friend{position:absolute;left:0;top:0;width:118px;height:168px;z-index:91;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;will-change:transform,opacity;filter:drop-shadow(0 20px 20px rgba(7,23,13,.28))}
+.syl-friend.on{opacity:1;visibility:visible}
+.syl-friend canvas{position:absolute;inset:-16px -16px auto -16px;width:150px;height:190px;pointer-events:none}
+.syl-friend .syl-friend-fallback{position:absolute;inset:18px 0 auto;text-align:center;font-size:76px;line-height:1}
+.syl-friend.has3d .syl-friend-fallback{display:none}
+.syl-friend .syl-friend-label{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-family:"Courier New",monospace;font-weight:700;font-size:13px;letter-spacing:.04em;color:#142b1a;text-shadow:1px 1px 0 #fff,-1px 0 0 rgba(255,255,255,.7)}
+.syl-friend-bubble{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translate(-50%,10px) scale(.96);width:max-content;max-width:255px;background:linear-gradient(145deg,rgba(7,23,13,.97),rgba(58,18,48,.96));color:#fdf6dd;font-weight:700;line-height:1.4;border:1px solid rgba(183,243,74,.38);border-radius:18px;padding:.72rem 1rem;box-shadow:0 24px 55px rgba(7,23,13,.38);opacity:0;pointer-events:none;transition:opacity .55s ease,transform .55s ease;z-index:5;text-align:center}
+.syl-friend-bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.syl-friend-bubble::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:rgba(16,40,26,.96)}
+@media (max-width:760px){.syl-friend{width:82px;height:128px}.syl-friend canvas{width:112px;height:142px;inset:-10px -15px auto -15px}.syl-friend .syl-friend-fallback{font-size:54px}.syl-friend-bubble{max-width:190px;font-size:.86rem}}
+/* Płynny scroll za fajerwerkami: bez smooth-scroll walki, bez scroll anchoringu
+   i bez content-visibility zmieniającego wysokość strony w trakcie lotu. */
+html.syl-scrolling{scroll-behavior:auto!important;overflow-anchor:none}
+html.syl-scrolling body{overflow-anchor:none}
+html.syl-scrolling section.cv-auto{content-visibility:visible}
+#plywajacy-dymek{transition:opacity .55s ease,transform .55s ease}
 </style>
 </head>
 <body>
@@ -1460,6 +1477,18 @@ img{content-visibility:auto}
   <canvas id="og3d" width="300" height="380" aria-hidden="true"></canvas>
   <div class="sea-chickle-label" aria-hidden="true">sea chickle</div>
 </div>
+<div id="syl-topper" class="syl-friend" aria-hidden="true">
+  <div class="syl-friend-bubble" role="status" aria-live="polite"></div>
+  <div class="syl-friend-fallback">🐧</div>
+  <canvas id="topper3d" width="300" height="380"></canvas>
+  <div class="syl-friend-label">Topper</div>
+</div>
+<div id="syl-batty" class="syl-friend" aria-hidden="true">
+  <div class="syl-friend-bubble" role="status" aria-live="polite"></div>
+  <div class="syl-friend-fallback">🦇</div>
+  <canvas id="batty3d" width="300" height="380"></canvas>
+  <div class="syl-friend-label">Batty</div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="czat.js"></script>
@@ -1629,12 +1658,14 @@ img{content-visibility:auto}
   ];
   function pokaz(tekst,ms){
     if(muted) return;
-    /* Zawsze tylko jeden dymek naraz: mówiony zastępuje myślowy. */
+    /* Zawsze tylko jeden dymek naraz: mówiony zastępuje myślowy i przyjaciół. */
     var th=document.getElementById('og-thought'); if(th) th.classList.remove('show');
+    document.querySelectorAll('.syl-friend-bubble.show').forEach(function(b){b.classList.remove('show');});
+    if(typeof ogMode!=='undefined' && ogMode==='sylwester') ms=Math.max(ms||0,5400); /* Marcin ma czas przeczytać */
     dymek.textContent=tekst;
     dymek.classList.add('show');
     clearTimeout(dymekTimer);
-    dymekTimer=setTimeout(function(){ dymek.classList.remove('show'); }, ms||3600);
+    dymekTimer=setTimeout(function(){ dymek.classList.remove('show'); }, ms||4600);
   }
   function zaczep(){ pokaz(nextZaczepka()); }
   function hop(){
@@ -1657,7 +1688,7 @@ img{content-visibility:auto}
     e.stopPropagation(); muted=!muted; window.__ogMuted=muted;
     muteBtn.textContent=muted?'🔔':'🔕';
     muteBtn.setAttribute('aria-label',muted?'Włącz zaczepki Ogórczaka':'Wycisz zaczepki Ogórczaka');
-    if(muted){ dymek.classList.remove('show'); var th2=document.getElementById('og-thought'); if(th2) th2.classList.remove('show'); }
+    if(muted){ dymek.classList.remove('show'); var th2=document.getElementById('og-thought'); if(th2) th2.classList.remove('show'); document.querySelectorAll('.syl-friend-bubble.show').forEach(function(x){x.classList.remove('show');}); }
     else { pokaz('wróciłem, Duduś 🩷 tęskniłem, wiesz?'); }
   });
 
@@ -1666,6 +1697,7 @@ img{content-visibility:auto}
   var lastAware=0,lastScrollY=window.scrollY,lastScrollT=Date.now(),wasAway=false;
   walker.dataset.lookX='0'; walker.dataset.lookY='0'; walker.dataset.peek='0';
   function aware(tekst,cooldown){
+    if(typeof ogMode!=='undefined' && ogMode==='sylwester') return;
     var now=Date.now();
     if(muted || document.hidden || now-lastAware<(cooldown||9000)) return;
     lastAware=now; pokaz(tekst,4200);
@@ -1746,6 +1778,7 @@ img{content-visibility:auto}
     var max=document.documentElement.scrollHeight-window.innerHeight;
     var p=max>0?clamp(window.scrollY/max,0,1):0;
     var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
+    if(typeof ogMode!=='undefined' && ogMode==='sylwester') return; /* bez konfliktów w trakcie sceny */
     /* Ogórczak NIE przesuwa się z ekranem: zostaje tam, gdzie był na stronie.
        Czasem sam podchodzi z tamtej strony, gdzie został (z góry albo z dołu dokumentu). */
     var h=ogH, w=ogW;
@@ -1789,7 +1822,7 @@ img{content-visibility:auto}
     return thoughtBags[key]();
   }
   function showThought(tekst){
-    if(muted||!thoughtEl) return;
+    if(muted||!thoughtEl||(typeof ogMode!=='undefined'&&ogMode==='sylwester')) return;
     /* Zawsze tylko jeden dymek naraz: myślowy zastępuje mówiony. */
     dymek.classList.remove('show'); clearTimeout(dymekTimer);
     thoughtEl.textContent=tekst; thoughtEl.classList.add('show');
@@ -2128,10 +2161,10 @@ img{content-visibility:auto}
     if(muted||reduced||!sylAudio||sylAudio.state!=='running') return;
     var t=sylAudio.currentTime, osc=sylAudio.createOscillator(), g=sylAudio.createGain();
     osc.type='sine'; osc.frequency.setValueAtTime(700,t);
-    osc.frequency.exponentialRampToValueAtTime(2100,t+.85);
+    osc.frequency.exponentialRampToValueAtTime(2100,t+1.7);
     g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.15);
-    g.gain.exponentialRampToValueAtTime(.0001,t+.95);
-    osc.connect(g); g.connect(sylAudio.destination); osc.start(t); osc.stop(t+1);
+    g.gain.exponentialRampToValueAtTime(.0001,t+1.9);
+    osc.connect(g); g.connect(sylAudio.destination); osc.start(t); osc.stop(t+2);
   }
   /* Fajerwerki na canvasie: rakiety w górę + kolorowe wybuchy */
   var sylParts=[], sylRockets=[], sylFwRaf=0, sylFwUntil=0;
@@ -2143,8 +2176,8 @@ img{content-visibility:auto}
     sylFwResize(); sylCanvas.classList.add('on');
     for(var i=0;i<n;i++){
       sylRockets.push({x:window.innerWidth*(.14+Math.random()*.72),y:window.innerHeight+12,
-        vy:-(window.innerHeight*.0105+Math.random()*3.6),vx:(Math.random()-.5)*1.8,
-        targetY:window.innerHeight*(.12+Math.random()*.36),delay:Date.now()+i*340+Math.random()*220,
+        vy:-(window.innerHeight*.0062+Math.random()*1.7),vx:(Math.random()-.5)*1.1,
+        targetY:window.innerHeight*(.12+Math.random()*.36),delay:Date.now()+i*620+Math.random()*380,
         shape:shape||sylShapes[Math.floor(Math.random()*sylShapes.length)],
         color:sylColors[Math.floor(Math.random()*sylColors.length)]});
     }
@@ -2214,7 +2247,7 @@ img{content-visibility:auto}
     ctx.globalCompositeOperation='lighter';
     sylRockets=sylRockets.filter(function(r){
       if(now<r.delay) return true;
-      r.x+=r.vx; r.y+=r.vy; r.vy+=.052;
+      r.x+=r.vx; r.y+=r.vy; r.vy+=.026;
       /* smuga rakiety */
       for(var s2=0;s2<2;s2++) sylPush(r.x+(Math.random()-.5)*4,r.y+8,(Math.random()-.5)*.8,1.6+Math.random(),
         .8,.03,1.8,'#ffd9a0',{});
@@ -2277,7 +2310,7 @@ img{content-visibility:auto}
   }
   var sylSkipBtn=document.getElementById('syl-skip');
   function sylFinish(){
-    sylPhase=''; sylScrollTween=null;
+    sylPhase=''; sylScrollCancel(); sylFriendsHide();
     sylArmed=false; sylCooldownUntil=Date.now()+8000; sylBottomSince=0;
     walker.classList.remove('syl-wave','syl-pull','syl-look','syl-bye','waving');
     walker.dataset.sylWave='0'; walker.dataset.sylStop=''; walker.dataset.sylFuse='';
@@ -2305,12 +2338,120 @@ img{content-visibility:auto}
          'zostań ze mną na cały nowy rok, Duduś… kocham cię 🥒😘']
   };
   var sylLineIdx=0, sylLineAt=0;
+  var SYL_LINE_MS=5800; /* każdy tekst długo, żeby Marcin zdążył przeczytać */
   function sylSay(phase,now){
     var arr=sylLines[phase]; if(!arr) return;
-    if(now-sylLineAt>3400){
+    if(sylLineIdx<arr.length && now-sylLineAt>=SYL_LINE_MS){
       sylLineAt=now;
-      pokaz(arr[sylLineIdx%arr.length],3600); sylLineIdx++;
+      pokaz(arr[sylLineIdx],5400); sylLineIdx++;
     }
+  }
+  function sylLinesDone(phase,now){
+    var arr=sylLines[phase]; if(!arr) return true;
+    return sylLineIdx>=arr.length && now-sylLineAt>=SYL_LINE_MS;
+  }
+  /* ===== Topper i Batty: tylko na animację sylwestrową =====
+     Pozycje w koordynatach dokumentu (jak Ogórczak), jeden dymek naraz,
+     te same ciemne pola tekstowe, mówią powoli do Marvvinka. */
+  var sylFriends={
+    topper:{el:document.getElementById('syl-topper'),x:-220,y:0,tx:-220,ty:0,speed:105,mode:'hidden',facing:1},
+    batty:{el:document.getElementById('syl-batty'),x:0,y:0,tx:0,ty:0,speed:150,mode:'hidden',facing:-1}
+  };
+  window.__sylFriends=sylFriends;
+  var sylFriendLast=0, sylFriendLineIdx=0, sylFriendLineAt=0;
+  var sylFriendLines={
+    topper:['Cześć Marvvinekk 🐧🩷',
+      'To ja, Topper!',
+      'Twój lubiący zimno, dobrze ubrany jegomość z Minecrafta ❄️🐧',
+      'Przyszedłem z dalekiego lodu, bo usłyszałem, że jest tu ktoś wyjątkowy… i to prawda, Marvvinekk 🥺🩷',
+      'Bardzo się cieszę, że cię widzę. Niech nowy rok będzie dla ciebie ciepły, nawet jeśli ja lubię zimno 🐧✨'],
+    batty:['Czeeść, a mnie pamiętasz? 🦇🥺',
+      'To ja, Batty… twój wampirzy nietoperz 🌙🦇',
+      'Czasem gryzę, ale ciebie nie ugryzę, przyjacielu. Obiecuję 🩷',
+      'Miło cię widzieć, Marvvinekk. Naprawdę miło… aż mi skrzydełka drżą 🥺🩷',
+      'Zostań jeszcze chwilę, dobrze? Noc jest piękniejsza, kiedy jesteś po drugiej stronie ekranu ✨🦇']
+  };
+  function sylHideBubbles(){
+    dymek.classList.remove('show'); clearTimeout(dymekTimer);
+    var th=document.getElementById('og-thought'); if(th) th.classList.remove('show');
+    ['topper','batty'].forEach(function(k){
+      var b=sylFriends[k].el&&sylFriends[k].el.querySelector('.syl-friend-bubble');
+      if(b) b.classList.remove('show');
+    });
+  }
+  function sylFriendSay(who,now){
+    var arr=sylFriendLines[who]; if(!arr||muted) return;
+    if(sylFriendLineIdx<arr.length && now-sylFriendLineAt>=SYL_LINE_MS){
+      sylFriendLineAt=now;
+      sylHideBubbles(); /* Ogórczak milknie, mówi tylko jedna postać */
+      var b=sylFriends[who].el.querySelector('.syl-friend-bubble');
+      b.textContent=arr[sylFriendLineIdx]; b.classList.add('show');
+      sylFriendLineIdx++;
+    }
+  }
+  function sylFriendLinesDone(who,now){
+    return sylFriendLineIdx>=sylFriendLines[who].length && now-sylFriendLineAt>=SYL_LINE_MS;
+  }
+  function sylFriendShow(who,x,y,tx,ty,mode){
+    var f=sylFriends[who]; if(!f.el) return;
+    f.x=x; f.y=y; f.tx=tx; f.ty=ty; f.mode=mode;
+    f.el.classList.add('on'); f.el.setAttribute('aria-hidden','false');
+    sylFriendPlace(f,Date.now());
+  }
+  function sylFriendPlace(f,now){
+    if(!f.el) return;
+    var bob=f.mode==='hover'||f.mode==='fly'||f.mode==='flyaway' ? Math.sin(now/430)*9 : 0;
+    f.el.style.transform='translate3d('+f.x.toFixed(1)+'px,'+(f.y+bob).toFixed(1)+'px,0)';
+    f.el.dataset.mode=f.mode; f.el.dataset.facing=f.facing;
+  }
+  function sylFriendsTick(now){
+    var dt=Math.min(50,Math.max(1,now-(sylFriendLast||now))); sylFriendLast=now;
+    ['topper','batty'].forEach(function(k){
+      var f=sylFriends[k]; if(!f.el||f.mode==='hidden') return;
+      var dx=f.tx-f.x, dy=f.ty-f.y, dist=Math.hypot(dx,dy);
+      if(dist>2){
+        var step=Math.min(dist,f.speed*dt/1000);
+        f.x+=dx/dist*step; f.y+=dy/dist*step;
+        if(Math.abs(dx)>8) f.facing=dx>0?1:-1;
+        if(k==='batty'&&f.mode==='flyaway') f.speed=Math.min(620,f.speed+dt*.55);
+      } else if(k==='batty'&&f.mode==='fly'){ f.mode='hover'; }
+      sylFriendPlace(f,now);
+      if(k==='batty'&&f.mode==='flyaway'&&(f.y<window.scrollY-320||f.x<-260||f.x>window.innerWidth+260)){
+        f.mode='hidden'; f.el.classList.remove('on'); f.el.setAttribute('aria-hidden','true');
+      }
+    });
+  }
+  function sylFriendsHide(){
+    ['topper','batty'].forEach(function(k){
+      var f=sylFriends[k]; f.mode='hidden';
+      if(f.el){ f.el.classList.remove('on'); f.el.setAttribute('aria-hidden','true'); }
+    });
+    sylHideBubbles();
+  }
+  /* Płynny, wolny scroll za fajerwerkami: jeden tween rAF, easing,
+     scroll-behavior wyłączony na czas lotu (to on szarpał góra-dół). */
+  var sylScrollRaf=0;
+  function sylScrollToTitle(now){
+    var hero=document.querySelector('.hero');
+    var destY=hero?Math.max(0,hero.offsetTop-70):0;
+    document.documentElement.classList.add('syl-scrolling');
+    void document.documentElement.scrollHeight; /* jedna wymuszona stabilizacja layoutu przed lotem */
+    var from=window.scrollY, start=performance.now()+1500, dur=10500;
+    sylScrollTween={from:from,to:destY};
+    function step(t){
+      if(!sylScrollTween){ document.documentElement.classList.remove('syl-scrolling'); return; }
+      var p=Math.min(1,Math.max(0,(t-start)/dur));
+      var e=p*p*p*(p*(p*6-15)+10); /* smootherstep: miękki start i lądowanie */
+      window.scrollTo(0,from+(destY-from)*e);
+      if(p<1) sylScrollRaf=requestAnimationFrame(step);
+      else { sylScrollTween=null; sylScrollRaf=0; document.documentElement.classList.remove('syl-scrolling'); }
+    }
+    if(sylScrollRaf) cancelAnimationFrame(sylScrollRaf);
+    sylScrollRaf=requestAnimationFrame(step);
+  }
+  function sylScrollCancel(){
+    if(sylScrollTween){ sylScrollTween=null; if(sylScrollRaf)cancelAnimationFrame(sylScrollRaf); sylScrollRaf=0;
+      document.documentElement.classList.remove('syl-scrolling'); }
   }
   function sylStart(){
     if(sylPhase||!sylArmed||Date.now()<sylCooldownUntil||!sylIsActiveNow()) return;
@@ -2336,12 +2477,13 @@ img{content-visibility:auto}
   }
   function sylTick(now){
     if(ogMode!=='sylwester') return false;
+    sylFriendsTick(now);
     var footer=document.querySelector('footer');
     var floorY=footer?footer.offsetTop:document.documentElement.scrollHeight-220;
     var centerX=window.innerWidth/2-ogW/2, floorTop=floorY-ogH+16;
     if(sylPhase==='wave'){ /* AKT 1 */
       target.x=pos.x; target.y=pos.y; sylSay('wave',now);
-      if(now-sylPhaseAt>7600){
+      if(sylLinesDone('wave',now)){
         sylPhase='walk'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
         walker.classList.remove('syl-wave','waving'); walker.dataset.sylWave='0';
         ogTempo=1.15; /* wolne, uroczyste podchodzenie po podłodze */
@@ -2355,7 +2497,7 @@ img{content-visibility:auto}
       if(distC>260 && distC<340 && now-sylPhaseAt>2600 && !walker.dataset.sylStop){
         walker.dataset.sylStop='1'; sylPhase='stop'; sylPhaseAt=now;
         walker.classList.add('syl-look','waving'); walker.dataset.sylWave='1';
-        pokaz('czekaj, Duduś… zaglądam, czy na pewno patrzysz na mnie 👀🩷',3400);
+        pokaz('czekaj, Duduś… zaglądam, czy na pewno patrzysz na mnie 👀🩷',5400);
         hearts();
         return false;
       }
@@ -2370,7 +2512,7 @@ img{content-visibility:auto}
     }
     if(sylPhase==='stop'){
       target.x=pos.x; target.y=pos.y;
-      if(now-sylPhaseAt>3600){
+      if(now-sylPhaseAt>6000){
         sylPhase='walk'; sylPhaseAt=now;
         walker.classList.remove('syl-look','waving'); walker.dataset.sylWave='0';
         ogTempo=1.3;
@@ -2379,16 +2521,63 @@ img{content-visibility:auto}
     }
     if(sylPhase==='look'){ /* AKT 2b: stoi na środku i patrzy na Marcina */
       target.x=centerX; target.y=floorTop; sylSay('look',now);
-      if(now-sylPhaseAt>7800){
+      if(sylLinesDone('look',now)){
+        /* AKT 2c: Topper spokojnie wychodzi z lewej; Ogórczak milknie */
+        sylPhase='topper-enter'; sylPhaseAt=now;
+        walker.classList.remove('syl-look');
+        sylHideBubbles();
+        var offT=Math.min(205,window.innerWidth*.30);
+        sylFriendShow('topper',-190,floorTop,centerX-offT,floorTop,'walk');
+        sylFriends.topper.speed=105;
+      }
+      return false;
+    }
+    if(sylPhase==='topper-enter'){
+      target.x=centerX; target.y=floorTop; /* Ogórczak czeka w ciszy */
+      var tf=sylFriends.topper;
+      if(Math.hypot(tf.tx-tf.x,tf.ty-tf.y)<12||now-sylPhaseAt>16000){
+        tf.mode='wave'; sylPhase='topper-talk'; sylPhaseAt=now;
+        sylFriendLineIdx=0; sylFriendLineAt=now-SYL_LINE_MS;
+        hearts();
+      }
+      return false;
+    }
+    if(sylPhase==='topper-talk'){
+      target.x=centerX; target.y=floorTop;
+      sylFriendSay('topper',now);
+      if(sylFriendLinesDone('topper',now)){
+        /* AKT 2d: Batty nieśmiało przylatuje z drugiej strony ekranu */
+        sylPhase='batty-enter'; sylPhaseAt=now;
+        sylFriends.topper.mode='idle';
+        sylHideBubbles();
+        var offB=Math.min(205,window.innerWidth*.30);
+        sylFriendShow('batty',window.innerWidth+190,floorTop-330,centerX+offB,floorTop-78,'fly');
+        sylFriends.batty.speed=155;
+      }
+      return false;
+    }
+    if(sylPhase==='batty-enter'){
+      target.x=centerX; target.y=floorTop;
+      var bf=sylFriends.batty;
+      if(bf.mode==='hover'||now-sylPhaseAt>16000){
+        bf.mode='hover'; sylPhase='batty-talk'; sylPhaseAt=now;
+        sylFriendLineIdx=0; sylFriendLineAt=now-SYL_LINE_MS;
+        hearts();
+      }
+      return false;
+    }
+    if(sylPhase==='batty-talk'){
+      target.x=centerX; target.y=floorTop;
+      sylFriendSay('batty',now);
+      if(sylFriendLinesDone('batty',now)){
         sylPhase='pull'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
-        walker.classList.remove('syl-look'); walker.classList.add('syl-pull');
-        hop();
+        walker.classList.add('syl-pull'); hop();
       }
       return false;
     }
     if(sylPhase==='pull'){ /* AKT 3: fajerwerki zza pleców, ustawianie, lont */
       target.x=centerX; target.y=floorTop; sylSay('pull',now);
-      if(now-sylPhaseAt>4200 && !walker.dataset.sylFuse){
+      if(now-sylPhaseAt>6600 && !walker.dataset.sylFuse){
         walker.dataset.sylFuse='1';
         /* iskry lontu przy Ogórczaku (canvas w koordynatach ekranu) */
         sylFwResize(); sylCanvas.classList.add('on'); sylFwUntil=now+2600;
@@ -2399,56 +2588,58 @@ img{content-visibility:auto}
         if(!sylFwRaf) sylFwFrame();
         sylWhistle();
       }
-      if(now-sylPhaseAt>7600){
+      if(sylLinesDone('pull',now)){
         sylPhase='stepback'; sylPhaseAt=now;
         walker.classList.remove('syl-pull');
-        pokaz('odsuwam się kawałek i patrzę w górę razem z tobą, Duduś 🎆🥺',3600);
+        pokaz('odsuwam się kawałek i patrzę w górę razem z tobą, Duduś 🎆🥺',5400);
         ogTempo=1.6; target.x=centerX-Math.min(150,window.innerWidth*.18); target.y=floorTop;
       }
       return false;
     }
     if(sylPhase==='stepback'){
-      if(Math.hypot(target.x-pos.x,target.y-pos.y)<16||now-sylPhaseAt>4200){
+      if((Math.hypot(target.x-pos.x,target.y-pos.y)<16&&now-sylPhaseAt>5800)||now-sylPhaseAt>9000){
         sylPhase='launch'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
         walker.classList.add('syl-look');
-        sylFwUntil=now+16000;
+        sylFwUntil=now+26000;
         sylDuckMusic(true); /* muzyka przycicha, świst fajerwerek na wierzchu */
-        /* AKT 4+5: salwy o różnych kształtach */
+        /* Batty leci w górę razem z fajerwerką i znika gdzieś dalej */
+        var bf2=sylFriends.batty;
+        if(bf2.mode!=='hidden'){
+          bf2.mode='flyaway'; bf2.speed=250;
+          bf2.tx=bf2.x+Math.min(460,window.innerWidth*.42);
+          bf2.ty=Math.max(-420,(document.querySelector('.hero')?document.querySelector('.hero').offsetTop:0)-560);
+          sylLaunch(1,'heart');
+        }
+        sylFriends.topper.mode='wave';
+        /* AKT 4+5: salwy o różnych kształtach, wolniej i z oddechem */
         sylLaunch(3,'heart');
-        setTimeout(function(){ sylLaunch(3,'duck'); },1500);
-        setTimeout(function(){ sylLaunch(3,'cucumber'); },3000);
-        /* Strona płynnie przewija się za fajerwerkami do części tytułowej */
-        var hero=document.querySelector('.hero');
-        var destY=hero?Math.max(0,hero.offsetTop-70):0;
-        sylScrollTween={from:window.scrollY,to:destY,start:now+900,dur:5200};
+        setTimeout(function(){ sylLaunch(3,'duck'); },2600);
+        setTimeout(function(){ sylLaunch(3,'cucumber'); },5200);
+        setTimeout(function(){ sylLaunch(3,'ring'); },8000);
+        /* Strona płynnie i wolno przewija się za fajerwerkami do tytułu */
+        sylScrollToTitle(now);
       }
       return false;
     }
     if(sylPhase==='launch'){
       target.x=pos.x; target.y=pos.y; sylSay('launch',now);
-      if(sylScrollTween&&now>=sylScrollTween.start){
-        var t=clamp((now-sylScrollTween.start)/sylScrollTween.dur,0,1);
-        var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-        window.scrollTo(0,sylScrollTween.from+(sylScrollTween.to-sylScrollTween.from)*e);
-        if(t>=1) sylScrollTween=null;
-      }
-      if(now-sylPhaseAt>6800){
+      if(now-sylPhaseAt>15000){
         sylPhase='text'; sylPhaseAt=now; /* AKT 6: napis i lata */
         sylShowText();
         sylLaunch(3,'ring');
-        setTimeout(function(){ sylLaunch(3,'willow'); },1400);
-        setTimeout(function(){ sylLaunch(4,'glitter'); },2900);
+        setTimeout(function(){ sylLaunch(3,'willow'); },2200);
+        setTimeout(function(){ sylLaunch(4,'glitter'); },4600);
       }
       return false;
     }
     if(sylPhase==='text'){
       target.x=pos.x; target.y=pos.y;
-      if(now-sylPhaseAt>7600){
+      if(now-sylPhaseAt>10500){
         sylPhase='finale'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
         sylHideText();
         /* AKT 7: finałowa salwa i opadające iskry/serca */
         sylLaunch(5,'heart'); sylLaunch(4,'peony');
-        setTimeout(function(){ sylLaunch(4,'ring'); sylSnow(90); },1300);
+        setTimeout(function(){ sylLaunch(4,'ring'); sylSnow(90); },2200);
         walker.classList.remove('syl-look');
         walker.classList.add('syl-bye','waving'); walker.dataset.sylWave='1';
       }
@@ -2456,7 +2647,7 @@ img{content-visibility:auto}
     }
     if(sylPhase==='finale'){
       target.x=pos.x; target.y=pos.y; sylSay('bye',now);
-      if(now-sylPhaseAt>8200) sylFinish();
+      if(sylLinesDone('bye',now)) sylFinish();
       return false;
     }
     return false;
@@ -2486,8 +2677,8 @@ img{content-visibility:auto}
       sylWasAtBottom=atBottom;
     },250);
     /* Marcin przejmuje przewijanie = koniec tweenu, animacja toczy się dalej */
-    document.addEventListener('wheel',function(){ sylScrollTween=null; },{passive:true});
-    document.addEventListener('touchmove',function(){ sylScrollTween=null; },{passive:true});
+    document.addEventListener('wheel',function(){ sylScrollCancel(); },{passive:true});
+    document.addEventListener('touchmove',function(){ sylScrollCancel(); },{passive:true});
   }
 
   function frame(){
@@ -2528,7 +2719,7 @@ img{content-visibility:auto}
   computeTarget(); pos.x=target.x; pos.y=target.y;
   requestAnimationFrame(frame);
   setTimeout(function(){ knock('heloo Duduś 🩷 widzę cię za ekranem 👀 chodzę tu za tobą, kliknij mnie 🥒🐔'); hop(); },2600);
-  setInterval(function(){ if(!document.hidden && !walker.classList.contains('walking')) zaczep(); },38000);
+  setInterval(function(){ if(!document.hidden && ogMode!=='sylwester' && !walker.classList.contains('walking')) zaczep(); },38000);
 
 
   /* WOW: parallax hero, magnetyczne przyciski i delikatny ślad serc */
@@ -2691,6 +2882,146 @@ img{content-visibility:auto}
     }
     requestAnimationFrame(animate);
   })();
+  /* ===== Topper i Batty 3D: tylko na animację sylwestrową ===== */
+  (function initFriends3D(){
+    if(!window.THREE) return; /* fallback: emoji */
+    function makeScene(canvasId){
+      var canvas=document.getElementById(canvasId); if(!canvas) return null;
+      var renderer;
+      try{ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true,powerPreference:'high-performance'}); }
+      catch(e){ return null; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.setSize(150,190,false);
+      var scene=new THREE.Scene();
+      var camera=new THREE.PerspectiveCamera(34,150/190,.1,100);
+      camera.position.set(2.4,2.4,7.6); camera.lookAt(0,1.35,0);
+      scene.add(new THREE.AmbientLight(0xffffff,.85));
+      var sun=new THREE.DirectionalLight(0xfff2d8,.95); sun.position.set(3,6,5); scene.add(sun);
+      var fill=new THREE.DirectionalLight(0xbfe3ff,.4); fill.position.set(-4,2,-3); scene.add(fill);
+      return {canvas:canvas,renderer:renderer,scene:scene,camera:camera};
+    }
+    function bx(parent,w,h,d,color,x,y,z){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:color}));
+      m.position.set(x,y,z); parent.add(m); return m;
+    }
+    function sph(parent,r,color,x,y,z,sx,sy,sz){
+      var m=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),new THREE.MeshLambertMaterial({color:color}));
+      m.position.set(x,y,z); m.scale.set(sx||1,sy||1,sz||1); parent.add(m); return m;
+    }
+    /* --- Topper: pingwin z obrazu (biało-żółty brzuszek, ciemne uniesione
+       skrzydła, pomarańczowy dziób i stopy, niebieskie akcenty, lód) --- */
+    var top=makeScene('topper3d'), topG=null, topWingL=null, topWingR=null, topLegL=null, topLegR=null;
+    if(top){
+      document.getElementById('syl-topper').classList.add('has3d');
+      topG=new THREE.Group(); top.scene.add(topG);
+      /* kra lodowa */
+      var ice=new THREE.Mesh(new THREE.CylinderGeometry(1.05,.82,.24,9),
+        new THREE.MeshLambertMaterial({color:0xbfe6ff}));
+      ice.position.y=.02; ice.scale.z=.72; topG.add(ice);
+      bx(topG,.7,.1,.5,0xe8f7ff,-.25,.16,.12); bx(topG,.55,.1,.42,0x9fd4f5,.38,.16,-.08);
+      /* ciało: ciemny grzbiet + jasny brzuszek z żółtymi bokami */
+      sph(topG,.78,0x232946,0,1.42,-.10,.82,1.28,.78);
+      sph(topG,.70,0xf7fbe8,0,1.34,.22,.72,1.18,.62);
+      bx(topG,.14,1.15,.5,0xf2d13d,-.52,1.28,.18); bx(topG,.14,1.15,.5,0xf2d13d,.52,1.28,.18);
+      bx(topG,.12,.5,.42,0x53a8d8,-.55,.78,.2); bx(topG,.12,.5,.42,0x53a8d8,.55,.78,.2);
+      /* żółte kropeczki na brzuszku jak na obrazie */
+      bx(topG,.13,.13,.06,0xf2d13d,-.18,1.72,.72); bx(topG,.13,.13,.06,0xf2d13d,.05,1.62,.74);
+      bx(topG,.13,.13,.06,0xf2d13d,.26,1.74,.7);
+      /* głowa, oczy z niebieskimi akcentami, pomarańczowy dziób */
+      sph(topG,.46,0x232946,0,2.42,0,.92,.88,.86);
+      sph(topG,.38,0xf7fbe8,0,2.36,.20,.82,.78,.66);
+      bx(topG,.17,.24,.08,0xffffff,-.22,2.58,.48); bx(topG,.17,.24,.08,0xffffff,.22,2.58,.48);
+      bx(topG,.10,.20,.09,0x2b6cb0,-.20,2.58,.52); bx(topG,.10,.20,.09,0x2b6cb0,.24,2.58,.52);
+      bx(topG,.46,.17,.34,0xf07d1a,0,2.38,.58); bx(topG,.42,.12,.30,0xd95f16,0,2.24,.56);
+      /* ciemne skrzydła uniesione jak na obrazie, z pivotami */
+      function topWing(side){
+        var pivot=new THREE.Group(); pivot.position.set(side*.58,1.95,-.05); topG.add(pivot);
+        var w=bx(pivot,.30,1.35,.16,0x1d2142,side*.30,.48,-.05); w.rotation.z=side*-.38;
+        var tip=bx(pivot,.24,.62,.14,0x2b2f55,side*.58,1.12,-.05); tip.rotation.z=side*-.55;
+        pivot.rotation.z=side*.22; return pivot;
+      }
+      topWingL=topWing(-1); topWingR=topWing(1);
+      /* pomarańczowe stopy */
+      function topLeg(x){ var pivot=new THREE.Group(); pivot.position.set(x,.52,.08); topG.add(pivot);
+        bx(pivot,.15,.34,.15,0xd95f16,0,-.16,0); bx(pivot,.36,.10,.52,0xf07d1a,0,-.36,.14); return pivot; }
+      topLegL=topLeg(-.26); topLegR=topLeg(.26);
+    }
+    /* --- Batty: nietoperz z obrazu (ciemnoszary, wielkie uszy z jasnymi
+       wnętrzami, wielkie oczy, jasny brzuszek, skrzydła, małe kły) --- */
+    var bat=makeScene('batty3d'), batG=null, batWingL=null, batWingR=null, batEarL=null, batEarR=null;
+    if(bat){
+      document.getElementById('syl-batty').classList.add('has3d');
+      batG=new THREE.Group(); bat.scene.add(batG);
+      /* ciało i jasny brzuszek */
+      sph(batG,.62,0x3c465e,0,1.28,0,.9,1.12,.82);
+      sph(batG,.44,0xe6f2df,0,1.18,.34,.78,.95,.55);
+      /* głowa */
+      sph(batG,.55,0x46536e,0,2.18,.05,1.02,.88,.86);
+      /* wielkie uszy z jasnymi wnętrzami */
+      function batEar(side){
+        var pivot=new THREE.Group(); pivot.position.set(side*.34,2.58,0); batG.add(pivot);
+        var outer=bx(pivot,.34,.95,.16,0x333d55,side*.30,.38,0); outer.rotation.z=side*-.52;
+        var inner=bx(pivot,.22,.66,.08,0xdff0dc,side*.34,.34,.10); inner.rotation.z=side*-.52;
+        return pivot;
+      }
+      batEarL=batEar(-1); batEarR=batEar(1);
+      /* wielkie oczy z błyskiem, nosek i małe kły */
+      sph(batG,.17,0x10131f,-.24,2.24,.46,1,1.15,.55); sph(batG,.17,0x10131f,.24,2.24,.46,1,1.15,.55);
+      bx(batG,.07,.07,.05,0xffffff,-.20,2.32,.58); bx(batG,.07,.07,.05,0xffffff,.28,2.32,.58);
+      bx(batG,.24,.13,.12,0x1d2333,0,1.98,.52);
+      bx(batG,.09,.20,.06,0xffffff,-.14,1.80,.52); bx(batG,.09,.20,.06,0xffffff,.14,1.80,.52);
+      /* skrzydła z błoną i palcami, pivot w ramieniu */
+      function batWing(side){
+        var pivot=new THREE.Group(); pivot.position.set(side*.48,1.72,-.02); batG.add(pivot);
+        var arm=bx(pivot,.95,.14,.14,0x8fa3b8,side*.48,.18,0); arm.rotation.z=side*.18;
+        var mem=bx(pivot,.92,1.05,.07,0x2e3750,side*.52,-.38,-.06); mem.rotation.z=side*.10;
+        bx(pivot,.80,.16,.08,0x66788f,side*.50,-.92,-.04);
+        bx(pivot,.13,.72,.08,0x66788f,side*.88,-.55,-.03);
+        bx(pivot,.12,.58,.08,0x55677d,side*.42,-.62,-.03);
+        pivot.rotation.z=side*-.12; return pivot;
+      }
+      batWingL=batWing(-1); batWingR=batWing(1);
+      /* małe łapki */
+      bx(batG,.16,.30,.16,0x2e3750,-.24,.48,.08); bx(batG,.16,.30,.16,0x2e3750,.24,.48,.08);
+    }
+    var t0=performance.now(), lastNow=0, acc=0, STEP=1000/60;
+    function animateFriends(now){
+      requestAnimationFrame(animateFriends);
+      if(document.hidden) { lastNow=now; return; }
+      var fr=window.__sylFriends||{};
+      var anyOn=(fr.topper&&fr.topper.mode!=='hidden')||(fr.batty&&fr.batty.mode!=='hidden');
+      if(!anyOn){ lastNow=now; return; } /* render tylko w animacji sylwestrowej */
+      if(!lastNow) lastNow=now;
+      acc+=Math.min(now-lastNow,100); lastNow=now;
+      if(acc<STEP) return; acc=acc%STEP;
+      var t=(now-t0)/1000;
+      if(top&&topG&&fr.topper&&fr.topper.mode!=='hidden'){
+        var tm=fr.topper.mode, walking=tm==='walk';
+        topG.rotation.y=(fr.topper.facing>0?.38:-.38)+Math.sin(t*1.3)*.06;
+        topG.position.y=walking?Math.abs(Math.sin(t*7))*.10:Math.sin(t*2)*.03;
+        topG.rotation.z=walking?Math.sin(t*7)*.07:Math.sin(t*1.6)*.025;
+        var flap=tm==='wave'?Math.sin(t*8)*.5:(walking?Math.sin(t*7)*.22:Math.sin(t*2.2)*.10);
+        if(topWingL)topWingL.rotation.z=-.22-flap;
+        if(topWingR)topWingR.rotation.z=.22+flap;
+        if(topLegL)topLegL.rotation.x=walking?Math.sin(t*7)*.65:0;
+        if(topLegR)topLegR.rotation.x=walking?-Math.sin(t*7)*.65:0;
+        top.renderer.render(top.scene,top.camera);
+      }
+      if(bat&&batG&&fr.batty&&fr.batty.mode!=='hidden'){
+        var bm=fr.batty.mode, flying=bm==='fly'||bm==='hover'||bm==='flyaway';
+        batG.rotation.y=(fr.batty.facing>0?.34:-.34)+Math.sin(t*1.7)*.07;
+        batG.position.y=flying?Math.sin(t*5.2)*.12:Math.sin(t*2)*.03;
+        batG.rotation.x=bm==='flyaway'?-.28:(bm==='fly'?-.16:0);
+        var bf=Math.sin(t*(bm==='flyaway'?15:11))*(flying?.72:.14);
+        if(batWingL)batWingL.rotation.z=.12+bf;
+        if(batWingR)batWingR.rotation.z=-.12-bf;
+        if(batEarL)batEarL.rotation.z=Math.sin(t*3.1)*.06;
+        if(batEarR)batEarR.rotation.z=-Math.sin(t*3.1)*.06;
+        bat.renderer.render(bat.scene,bat.camera);
+      }
+    }
+    requestAnimationFrame(animateFriends);
+  })();
 })();
 </script>
 
@@ -2734,6 +3065,7 @@ img{content-visibility:auto}
     planes.forEach(function(p){ var r=p.el.getBoundingClientRect(); p.docY=r.top+sy; p.h=r.height; });
   }
   function frame(){
+    if(document.documentElement.classList.contains('syl-scrolling')){ ticking=false; return; }
     var cy=window.scrollY+window.innerHeight/2, vh=window.innerHeight, moving=false;
     lx+=(mx-lx)*.20; ly+=(my-ly)*.20;
     root.style.setProperty('--light-x',lx.toFixed(1)+'px');
