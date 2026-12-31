@@ -2088,12 +2088,31 @@ img{content-visibility:auto}
       ss.connect(sf); sf.connect(sg); sg.connect(sylAudio.destination); ss.start(st);
     }
   }
+
+  /* Ducking: muzyka w tle przycicha na czas lotu i wybuchów fajerwerek,
+     żeby świst był wyraźny; potem płynnie wraca do poprzedniej głośności. */
+  var sylDuckPrev=null, sylDuckRaf=0;
+  function sylDuckMusic(on){
+    var bg=document.getElementById('bgMusic'); if(!bg) return;
+    if(on && sylDuckPrev===null) sylDuckPrev=bg.volume;
+    var from=bg.volume, to=on?Math.min(from,.16):(sylDuckPrev===null?from:sylDuckPrev);
+    var start=Date.now(), dur=on?850:1700;
+    if(sylDuckRaf) cancelAnimationFrame(sylDuckRaf);
+    function step(){
+      var t=Math.min(1,(Date.now()-start)/dur);
+      var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      try{ bg.volume=Math.max(0,Math.min(1,from+(to-from)*e)); }catch(err){}
+      if(t<1) sylDuckRaf=requestAnimationFrame(step);
+      else { sylDuckRaf=0; if(!on) sylDuckPrev=null; }
+    }
+    step();
+  }
   function sylWhistle(){
     if(muted||reduced||!sylAudio||sylAudio.state!=='running') return;
     var t=sylAudio.currentTime, osc=sylAudio.createOscillator(), g=sylAudio.createGain();
     osc.type='sine'; osc.frequency.setValueAtTime(700,t);
     osc.frequency.exponentialRampToValueAtTime(2100,t+.85);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.06,t+.15);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.15);
     g.gain.exponentialRampToValueAtTime(.0001,t+.95);
     osc.connect(g); g.connect(sylAudio.destination); osc.start(t); osc.stop(t+1);
   }
@@ -2172,6 +2191,7 @@ img{content-visibility:auto}
     try{ sessionStorage.setItem('og-sylwester-'+sylFromYear,'1'); }catch(e){}
     walker.classList.remove('syl-wave','syl-pull','waving');
     walker.dataset.sylWave='0';
+    sylDuckMusic(false); /* płynny powrót muzyki do poprzedniej głośności */
     sylHideText();
     ogMode='follow'; walker.dataset.state='follow'; ogNextAct=Date.now()+9000;
   }
@@ -2231,6 +2251,7 @@ img{content-visibility:auto}
         walker.classList.remove('syl-pull');
         pokaz('odpalam! lecą do ciebie, Duduś 🎆🩷',3400);
         sylFwUntil=now+9500;
+        sylDuckMusic(true); /* muzyka przycicha, świst fajerwerek na wierzchu */
         sylLaunch(6);
         /* Strona płynnie przewija się za fajerwerkami do części tytułowej */
         var hero=document.querySelector('.hero');
