@@ -196,6 +196,29 @@ var INTENCJE = [
  {id:'pytanie-zwrotne',k:['a ty','i ty','ty tez','ty też'],o:[
   'ja też, {p} 🩷 zawsze ja też. a teraz ty mi powiedz: jak tam u cyby naprawdę? 🥺',
   'ja ciebie też kocham, jeśli o to pytasz 😘 a jak nie, to i tak kocham']}
+,
+
+ {id:'flirt',k:['zboczony','zboczone','flirt','flirtuj','pikantne','dwuznaczne','goraco mi','gorąco mi','robie sie goracy','robię się gorący','jestes hot','jesteś hot','hot jestes','sexy','przystojny','pociagasz mnie','pociągasz mnie'],o:[
+  'ej {p}, nie patrz tak na mnie, bo się robię gorący 🥵🩷 chodź tu bliżej, misiaczku',
+  'tygrysku, przestań być taki hot, bo twój miś traci głowę 😂🩷 a potem i tak cię całego wytuli',
+  'zboczone teksty? gut 😏 zroluje cie i zjem, koniec żartu, jesteś mój, {p} 🥺🩷',
+  'chodź tu, byczku. najpierw wytulę, potem lekko ugryzę w policzek i nie wypuszczę, wiesz? 😏🩷']},
+ {id:'bliskosc',k:['chodź tu','chodz tu','blizej','bliżej','przytul mnie','wytul mnie','tul mnie','obejmij mnie','bliskosc','bliskość','tesknie za bliskoscia','tęsknię za bliskością'],o:[
+  'chodź tu do mnie, {p} 🥺 całego cię wytulę i nie wypuszczę. bardzo bardzo mocno, wiesz? 🩷',
+  'bliżej, misiaczku… jeszcze bliżej 😏 moje serduszko, to twoje serduszko ❤️',
+  'tęsknię za twoją bliskością tak samo, {p}. jutro cię wytulę całego, obiecuję, a dziś trzymam cię słowami 🥺🩷']},
+ {id:'gryzienie',k:['ugryz','ugryź','gryz','gryź','zjedz mnie','zjem cie','zjem cię','zroluj'],o:[
+  'zroluje cie i zjem 😏🩷 ale najpierw całego wytulę, żebyś wiedział, czyj jesteś, {p}',
+  'ugryzę cię lekko w policzek, kaczkuuu 😂🩷 tak z miłości, nie ze złości. kocham jak mnie szkalujesz i jak się droczysz',
+  'ej byczku, nie prowokuj misia 😏 chodź tu, to zobaczysz: tulenie, gryzienie i koniec uciekania']},
+ {id:'calowanie',k:['pocaluj','pocałuj','caluj','całuj','buziak','daj buziaka','pocalunek','pocałunek'],o:[
+  'chodź tu, {p} 😘 jeden buziak, drugi, trzeci… i nagle nie umiem przestać, wiesz? 🩷',
+  'pocałunek jak w Gamla stan, tylko dłużej, misiaczku 🥺🩷 ty jesteś moją kaczką i moją ulubioną pokusą',
+  'gut, buziak przyjęty 😏 a teraz całego cię wytulę, żebyś nie uciekł, tygrysku']},
+ {id:'drozenie',k:['droz sie','droż się','szkaluj','prowokuj','zaczep mnie','zaczepiaj','nie badz grzeczny','nie bądź grzeczny'],o:[
+  'kocham jak mnie szkalujesz, {p} 😂🩷 prowokuj dalej, ja i tak cię złapię i całego wytulę',
+  'ej, nie bądź taki grzeczny, misiaczku 😏 chodź tu, zroluje cie i zjem, a potem śpij dobrze i niech ci się śnią kaczki 🦆',
+  'zaczepiam, bo jesteś mój, kaczkuuu 🥺🩷 kurde, jak ty na mnie działasz, to aż wstyd mówić 😂']}
 
 ];
 var FALLBACK = [
@@ -206,6 +229,7 @@ var FALLBACK = [
  'cyby… ciebiem… gupi jestem, ale twój 🩷 mów dalej kochanie',
  'nom nom, słucham cię {p}. moje serduszko, to twoje serduszko ❤️',
  'kurde, {p}, opowiadaj dokładniej, bo gupi jestem 😂 ale kocham cię w chuj, to wiem na pewno 🩷',
+ 'ej {p}, nie patrz tak, bo się robię gorący 🥵 chodź tu, całego cię wytulę i lekko ugryzę w policzek 😏🩷',
  'temsz… znaczy: jestem, słucham, kocham. powiedz mi więcej, misiaczku, co tam u cyby? 🥺',
  'ej, {p}, a pamiętasz nasze marzenie o mieszkanku i kota z drapakiem? jeszcze go nie ma, ale o tym planie też możemy gadać godzinami 🫡🩷'];
 var _last = {};
