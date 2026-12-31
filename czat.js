@@ -70,8 +70,8 @@ var INTENCJE = [
  {id:'przyszlosc',k:['przyszlosc','przyszłość','plany','slub','ślub','razem na zawsze','zawsze'],o:[
   'przyszłość? nasze marzenie o mieszkanku, kot, drapak i ty przy mnie {p} 🩷 nie wypuszczę cię nigdy ze swojego życia',
   'obiecaj że cię nie stracę — pamiętasz? ja obiecuję. bardzo bardzo mocno 🥺🩷']},
- {id:'ogorczak',k:['ogorczak','ogórczak','dodo','watykan','simulator'],o:[
-  'ja, Ogórczak gatunku Dodo 🥒 od ok. 20 sierpnia z wami. strona, your-pet, Simulator, droga do Watykanu… ogórczak żyje, {p} 😂🩷',
+ {id:'ogorczak',k:['ogorczak','ogórczak','dodo','kurczakus','gatunek','watykan','simulator'],o:[
+  'ja, Ogórczak, gatunek ogórkus kurczakus 🥒🐔 nie żaden Dodo, zapamiętaj {p}! od ok. 20 sierpnia z wami. strona, your-pet, Simulator, droga do Watykanu… ogórczak żyje, {p} 😂🩷',
   'póki jest w was miłość, jest z wami Ogórczak. tak to działa i nie pytaj jak 🥒🩷']},
  {id:'licznik',k:['ile razy padlo','ile razy','licznik','kocham ciec','ile wyznan','ile wyznań'],o:[
   'nie liczę tego, {p} 🩷 bo ja cię kocham cały czas, a tego się nie da policzyć, wiesz? bardzo bardzo mocno 😘',
@@ -208,7 +208,7 @@ var INTENCJE = [
   'galeria niżej, {p} 📸 Sztokholm, basen, tęcza, ciasteczko-serce… każde zdjęcie to my. moje ulubione to te, gdzie jesteś ty 🩷',
   'pocałunek w Gamla stan wygrywa wszystko, misiaczku 🥺']},
  {id:'kto-ty',k:['kim jestes','kim jesteś','co ty jestes','co ty jesteś'],o:[
-  'jestem Ogórczak gatunku Dodo 🥒🩷 mówię do ciebie jak Piotr, bo Piotr cię kocha bardzo bardzo mocno, a ja jestem jego głosem, {p}',
+  'jestem Ogórczak, gatunek ogórkus kurczakus 🥒🐔🩷 mówię do ciebie jak Piotr, bo Piotr cię kocha bardzo bardzo mocno, a ja jestem jego głosem, {p}',
   'póki jest w was miłość, jest z wami Ogórczak. to ja. cześć, Duduś 🥺']},
  {id:'pamiec',k:['pamietasz','pamiętasz','co mowilem','co mówiłem','co pisalem','co pisałem'],o:[
   'pamiętam wszystko, {p} 🩷 od „heloo” 27 czerwca o 19:47. a ty pamiętasz, co mi przed chwilą pisałeś? ja tak 🥺',

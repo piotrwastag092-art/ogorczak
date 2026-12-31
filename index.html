@@ -264,6 +264,27 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 #plywajacy-dymek{position:fixed;right:96px;bottom:34px;max-width:250px;background:#fff;border-radius:16px;padding:.7rem 1rem;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
 #plywajacy-dymek.show{opacity:1}
 @media (prefers-reduced-motion: reduce){#plywajacy{transition:none}}
+
+/* ---------- Czadowy nowoczesny wygląd + wędrujący Ogórczak ---------- */
+:root{--glass:rgba(255,253,246,.72);--neon:#7ac74f;--pink:#ff5d8f}
+body{background:radial-gradient(900px 500px at 100% -5%,rgba(255,93,143,.14),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(122,199,79,.18),transparent 60%),var(--cream)}
+.nav{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(46,125,67,.16)}
+#postep{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--neon),var(--pink),#f4b942);z-index:80;border-radius:0 4px 4px 0}
+h1{background:linear-gradient(92deg,var(--green-950) 30%,var(--green-700) 65%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .amp{color:var(--pink);-webkit-text-fill-color:var(--pink)}
+.btn-primary{background:linear-gradient(92deg,var(--green-900),var(--green-700));box-shadow:0 14px 32px rgba(23,61,36,.35)}
+.event-card,.fact,.game-card,.photo-card{transition:transform .25s ease,box-shadow .25s ease}
+.event-card:hover,.fact:hover,.game-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 44px rgba(16,40,26,.18)}
+.kicker{display:inline-block;background:rgba(255,93,143,.12);padding:5px 12px;border-radius:999px}
+.og-comb{transform-origin:120px 36px;animation:ogLeaf 3.6s ease-in-out infinite}
+.og-tail{transform-origin:120px 240px;animation:ogSway 3.6s ease-in-out infinite}
+#plywajacy{right:10px;bottom:auto;top:110px;width:92px;height:122px;border-radius:28px;border:2px solid rgba(122,199,79,.55);background:var(--glass);backdrop-filter:blur(10px);padding:4px;transition:none;will-change:transform,top}
+#plywajacy:hover{transform:none}
+#plywajacy.skacze{animation:ogSkok .55s ease}
+@keyframes ogSkok{35%{margin-top:-26px;rotate:-6deg}70%{margin-top:4px;rotate:4deg}}
+#plywajacy-dymek{right:112px;bottom:auto;top:130px;background:var(--green-950);color:#fdf6dd;font-weight:600}
+@media (max-width:700px){#plywajacy{width:64px;height:86px;right:6px}#plywajacy-dymek{right:78px;max-width:190px;font-size:.85rem}}
+@media (prefers-reduced-motion: reduce){#plywajacy{transition:none;animation:none}.og-comb,.og-tail{animation:none}}
 </style>
 </head>
 <body>
@@ -281,18 +302,31 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
     <symbol id="ogorczak-v2" viewBox="0 0 240 320">
       <ellipse cx="120" cy="302" rx="62" ry="12" fill="rgba(16,40,26,.18)"/>
       <g class="og-sway">
-        <path d="M52 176c-22 4-34 18-34 34 0 10 8 16 17 14 13-3 22-16 24-32z" fill="#256b38"/>
-        <g class="og-arm-wave">
-          <path d="M188 160c20-8 30-24 28-40-1-10-11-14-19-9-12 7-17 22-15 38z" fill="#256b38"/>
-          <circle cx="207" cy="116" r="13" fill="#2e7d43"/>
+        <g class="og-tail" fill="#f4b942">
+          <path d="M58 238c-26-6-40-26-38-52 16 8 30 24 36 44z"/>
+          <path d="M182 238c26-6 40-26 38-52-16 8-30 24-36 44z"/>
+          <path d="M66 252c-22 2-38-10-44-30 15 2 30 12 40 26z" fill="#e89b2e"/>
+          <path d="M174 252c22 2 38-10 44-30-15 2-30 12-40 26z" fill="#e89b2e"/>
         </g>
-        <ellipse cx="92" cy="292" rx="24" ry="11" fill="#173d24"/>
-        <ellipse cx="150" cy="292" rx="24" ry="11" fill="#173d24"/>
+        <path class="og-wing" d="M56 168c-26 10-36 34-28 58 4 12 18 16 28 8 14-11 16-38 8-60z" fill="#f4b942"/>
+        <path d="M46 190c8 14 8 30 0 44M60 182c7 16 7 34 0 50" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="og-arm-wave">
+          <path d="M184 168c26-14 34-40 24-62-5-11-20-12-28-2-11 14-10 42 0 62z" fill="#f4b942"/>
+          <path d="M196 150c10-12 14-26 12-40M186 162c12-10 19-24 20-38" stroke="#d98a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g stroke="#e89b2e" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M96 282v14M96 296l-14 8M96 296v10M96 296l14 8"/>
+          <path d="M146 282v14M146 296l-14 8M146 296v10M146 296l14 8"/>
+        </g>
         <path d="M120 30c34 0 58 26 58 66v150c0 30-24 48-58 48s-58-18-58-48V96c0-40 24-66 58-66z" fill="url(#ogBody)"/>
         <path d="M88 44c-8 60-8 170 0 232M152 44c8 60 8 170 0 232" stroke="rgba(227,239,210,.35)" stroke-width="9" fill="none" stroke-linecap="round"/>
         <g fill="rgba(227,239,210,.5)">
           <circle cx="82" cy="120" r="4"/><circle cx="160" cy="104" r="4"/><circle cx="76" cy="212" r="4"/>
           <circle cx="164" cy="226" r="4"/><circle cx="96" cy="256" r="3.4"/><circle cx="148" cy="262" r="3.4"/>
+        </g>
+        <g class="og-comb" fill="#e23b3b">
+          <circle cx="94" cy="30" r="15"/><circle cx="120" cy="20" r="18"/><circle cx="146" cy="30" r="15"/>
+          <path d="M84 42c10-12 62-12 72 0-8 8-64 8-72 0z"/>
         </g>
         <g class="og-leaf">
           <path d="M120 34c-2-14 4-24 16-30 3 13-3 25-16 30z" fill="#7ac74f"/>
@@ -304,7 +338,10 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <ellipse cx="74" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
         <ellipse cx="166" cy="132" rx="13" ry="8" fill="#f2a0a8" opacity=".75"/>
         <path d="M64 122h112a10 10 0 0 1 10 10v14a16 16 0 0 1-16 16H70a16 16 0 0 1-16-16v-14a10 10 0 0 1 10-10z" fill="url(#ogMuzzle)"/>
-        <circle cx="104" cy="138" r="3.4" fill="#a96f27"/><circle cx="136" cy="138" r="3.4" fill="#a96f27"/>
+        <path d="M88 126h64l-32 30z" fill="#f4a62a"/>
+        <path d="M96 128h48l-24 20z" fill="#f7bc4f"/>
+        <ellipse cx="104" cy="162" rx="9" ry="13" fill="#e23b3b"/>
+        <ellipse cx="136" cy="162" rx="9" ry="13" fill="#e23b3b"/>
         <path d="M92 152c10 7 46 7 56 0" stroke="#a96f27" stroke-width="4" fill="none" stroke-linecap="round"/>
         <g class="og-tongue"><path d="M104 160h32v22a16 14 0 0 1-32 0z" fill="#e23b3b"/><path d="M120 164v26" stroke="#b92a2a" stroke-width="4" stroke-linecap="round"/></g>
         <path d="M120 238c-14-12-30-4-30 8 0 12 16 20 30 30 14-10 30-18 30-30 0-12-16-20-30-8z" fill="#d64560"/>
@@ -313,6 +350,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   </defs>
 </svg>
 
+<div id="postep" aria-hidden="true"></div>
 <header class="nav">
   <div class="nav-inner">
     <a class="brand" href="#start" aria-label="Ogórczak i My — strona główna">
@@ -363,7 +401,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
         <div class="ogorczak-stage">
           <div class="speech" id="speech" role="status" aria-live="polite">💚</div>
           <button class="ogorczak-btn" id="ogorczakBtn" type="button" aria-label="Ogórczak — kliknij mnie, Marcin!" title="Kliknij mnie, Marcin!">
-            <svg role="img" aria-label="Ogórczak w zaktualizowanej wersji — uśmiechnięty ogórek z listkiem, rumieńcami i wystawionym językiem"><use href="#ogorczak-v2"/></svg>
+            <svg role="img" aria-label="Ogórczak, gatunek ogórkus kurczakus — ogórek z grzebieniem, dziobkiem, skrzydełkami i ogonem kurczaka"><use href="#ogorczak-v2"/></svg>
             <span class="burst" id="burst" aria-hidden="true"></span>
           </button>
           <span class="ogorczak-hint">Kliknij Ogórczaka</span>
@@ -520,7 +558,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 <li><time>5 sierpnia 2026, 21:51</time>Moja przełomowa, długa wiadomość o tęsknocie 🥺 Boję się, że moje gorsze dni wpływają na ciebie, a przy tobie „wszystko na chwilę cichnie” — dajesz mi „oddech”, misiaczku. W tym okresie uraz mojej ręki, a ty byłeś wsparciem 🫶</li>
 <li><time>15 sierpnia 2026</time>Żart-legenda: „rocznica” szlugów z crushu 😂 Uwaga: to NIE rocznica związku, nie mylić!</li>
 <li><time>połowa sierpnia 2026</time>Rozmowa o wakacjach: Marcin lubi ciepłe Morze Czarne 🌊 Zapamiętane, Duduś — kiedyś pojedziemy tam razem, wiesz?</li>
-<li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak „gatunku Dodo” 🥒 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
+<li><time>ok. 20 sierpnia 2026</time>Najstarszy Ogórczak — gatunek ogórkus kurczakus 🥒🐔 Potem strona, your-pet, Simulator i droga do Watykanu. Ogórczak żyje!</li>
 <li><time>wrzesień 2026</time>Chips-serce, domowe pizze, Brambůrky i „Jožin z Bažin” 😂 Czarny kot coraz częściej z nami 🐱</li>
 <li><time>początek września 2026</time>Trudniejszy czas w mojej rodzinie. Byłeś obok i wspierałeś, a ja pogadałem z mamą — rozumie. Razem łatwiej, zawsze, Duduś 🫶</li>
 <li><time>wrzesień–początek października 2026</time>Twoja mama zaprasza mnie do domu na jedzonko 🩷 Bywam u ciebie i jestem przyjmowany przez rodzinę — ważny krok, misiaczku. W domu też Lucek i Omi, a Omi miała przygodę z łapką i weterynarzem 🥺</li>
@@ -997,7 +1035,7 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
 (function(){
   var log=document.getElementById('czatLog'), form=document.getElementById('czatForm'), input=document.getElementById('czatInput');
   function babelka(tekst,klasa){var d=document.createElement('div');d.className='babelka '+klasa;d.textContent=tekst;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-  babelka('heloo Duduś 🩷 to ja, Ogórczak gatunku Dodo 🥒 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, marzenie o mieszkanku, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
+  babelka('heloo Duduś 🩷 to ja, Ogórczak, gatunek ogórkus kurczakus 🥒🐔 gadam jak twój Pipi, więc pytaj o wszystko: naszą historię, kaczkę, marzenie o mieszkanku, kota… albo po prostu napisz „kochasz mnie?” 🥺','og');
   function wyslij(tekst){
     if(!tekst.trim())return;
     babelka(tekst,'ty');
@@ -1006,17 +1044,36 @@ footer .mode{margin-top:14px;font-size:.76rem;font-weight:800;letter-spacing:.22
   }
   form.addEventListener('submit',function(e){e.preventDefault();var t=input.value;input.value='';wyslij(t);});
   document.getElementById('szybkie').addEventListener('click',function(e){if(e.target.tagName==='BUTTON')wyslij(e.target.textContent);});
-  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🩷','śpij dobrze i niech ci się śnią kaczki…'];
+  var teksty=['hej Duduś 🩷 kliknij mnie, popiszemy','ty jesteś moją kaczką 🦆','pamiętaj: bardzo bardzo mocno 🥺','jedzonko? ja stawiam, znaczy Piotr stawia 😂','ogórczak żyje 🥒🐔 gatunek ogórkus kurczakus, nie mylić!','śpij dobrze i niech ci się śnią kaczki…','ej, misiaczku, a wytulisz mnie? 🥺👉👈','marzenie o mieszkanku samo się nie spełni, ale my je spełnimy 🩷','kocham cię, wiesz? tak po prostu 😘'];
   var btn=document.getElementById('plywajacy'), dymek=document.getElementById('plywajacy-dymek'), ti=0, timer=null;
   function pokaz(){ dymek.textContent=teksty[ti++%teksty.length]; dymek.classList.add('show');
     clearTimeout(timer); timer=setTimeout(function(){dymek.classList.remove('show');},3600); }
   btn.addEventListener('click',function(){ pokaz(); document.getElementById('czat').scrollIntoView({behavior:'smooth'}); setTimeout(function(){input.focus();},600); });
   setTimeout(pokaz, 4000); setInterval(pokaz, 45000);
-  document.addEventListener('mousemove',function(e){
+  var sekcje=[['licznik','liczę każdy dzień z tobą, Duduś 🩷'],['historia','tu się wszystko zaczęło, misiaczku 🥺'],['wydarzenia','marzenie o mieszkanku, kaczka i Sztokholm 🦆'],['kronika','cała nasza historia, bez przekręcania 🩷'],['czat','chodź, popiszemy, kaczkuuu 🥒🐔'],['slownik','nasz słownik, gut? 😂'],['wspomnienia','zdjęcia! patrz jaki jesteś ładny, Duduś 😘'],['gry','moje gry! droga do Watykanu czeka 🥒']];
+  var ostatniaSekcja='';
+  function wedruj(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var r=btn.getBoundingClientRect(), dx=(e.clientX-(r.left+r.width/2))/window.innerWidth, dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;
-    btn.style.transform='translate('+(dx*8)+'px,'+(dy*8)+'px) rotate('+(dx*10)+'deg)';
-  });
+    var gora=96+p*(window.innerHeight-260);
+    var bok=Math.sin(p*Math.PI*10)*14;
+    btn.style.top=gora+'px';
+    btn.style.transform='translateX('+(-Math.abs(bok))+'px) rotate('+(Math.sin(p*Math.PI*10)*7)+'deg)';
+    dymek.style.top=(gora+18)+'px';
+    var srodek=window.scrollY+window.innerHeight/2, biezaca='';
+    sekcje.forEach(function(x){var el=document.getElementById(x[0]); if(el&&el.offsetTop<=srodek)biezaca=x[0];});
+    if(biezaca&&biezaca!==ostatniaSekcja){ostatniaSekcja=biezaca;
+      var wpis=sekcje.filter(function(x){return x[0]===biezaca;})[0];
+      if(wpis){dymek.textContent=wpis[1];dymek.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){dymek.classList.remove('show');},3400);}
+    }
+  }
+  var ticking=false;
+  document.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){wedruj();ticking=false;});}},{passive:true});
+  wedruj();
+  btn.addEventListener('mouseenter',function(){pokaz();});
+  btn.addEventListener('click',function(){btn.classList.remove('skacze');void btn.offsetWidth;btn.classList.add('skacze');});
 })();
 </script>
 </body>
