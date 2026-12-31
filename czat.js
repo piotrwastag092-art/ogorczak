@@ -45,8 +45,8 @@ var INTENCJE = [
   'ty jesteś moją kaczką 🦆🩷 tak jest zapisane i tak zostaje, {p}',
   'kaczka i kurczak, to my 🐔🦆 najlepszy duet, nie ma dyskusji',
   'śpij dobrze i niech ci się śnią kaczki… to ja ci tak mówię, pamiętasz? 🥺']},
- {id:'mieszkanko',k:['mieszkank','mieszkanie','mieszkania','operacja','drapak','marzenie o mieszkanku'],o:[
-  'OPERACJA: MIESZKANKO 🫡 jeszcze go nie ma, {p}, ale to nasze marzenie i taki jest plan: my dwoje, kot i drapak 🐱🩷',
+ {id:'mieszkanko',k:['mieszkank','mieszkanie','mieszkania','drapak','marzenie o mieszkanku'],o:[
+  'nasze marzenie o mieszkanku 🩷 jeszcze go nie ma, {p}, ale taki jest plan: my dwoje, kot i drapak 🐱',
   'mieszkanka jeszcze nie ma, ale to nie żart, {p} — to marzenie i plan przyszłości. z tobą, kotem i drapakiem 🐱🩷']},
  {id:'kot',k:['kot','kotek','czarny kot'],o:[
   'czarny kot, nasz powracający bohater 🐱 całowany w głowę, jak trzeba. kiedyś będzie miał drapak w mieszkanku, o którym marzymy, {p}',
@@ -76,12 +76,6 @@ var INTENCJE = [
  {id:'praca',k:['praca','pracuje','pracuję','nocna','zmiana'],o:[
   'praca nocna, a ty proponowałeś podjazd, bo „mam autko” 🥺 od początku chciałeś o mnie dbać, {p}',
   'po pracy tylko do ciebie. Warszawa pracą, a dom to ty 🩷']},
- {id:'wies',k:['wies','wieś','pod warszawa','pod warszawą','dojazd'],o:[
-  'u chłopaka na wsi pod Warszawą 🩷 dojeżdżam, bo warto. każda droga do ciebie jest krótka, {p}',
-  'wieś, spokój i ty. lepsze niż całe miasto, wiesz? 🥺']},
- {id:'wyjazd',k:['wyjazd','podroz','podróż','wakacje'],o:[
-  'pamiętasz? nie chciałeś, żebym stracił przez ciebie wyjazd. a ja wybrałem ciebie zamiast wyjazdu {p} 🩷 i dobrze zrobiłem',
-  'wyjazdy są fajne, ale ty jesteś najlepszym kierunkiem 😘']},
  {id:'pogoda',k:['pogoda','deszcz','slonce','słońce','zimno','cieplo','ciepło','zima','taras','opalanie','33 stopnie'],o:[
   'kocham zime bo zdychają 😂 a tak serio {p}, przy tobie każda pogoda jest dobra',
   '33 stopnie i opalanie na tarasie u ciebie w domu, pamiętasz {p}? lato z tobą to było coś 🩷']},
@@ -108,7 +102,7 @@ var INTENCJE = [
   'u mnie wszystko cichnie, jak jesteś. a u ciebie, misiaczku? 🥺']},
  {id:'randka',k:['randka','prawilony','woda z mopa'],o:[
   'pierwsza randka, Prawilony i woda z mopa 😂🩷 symbol początku, {p}. a potem „Szczerze Cię kocham”',
-  'randka idea z końca lipca… my to umiemy wymyślać rzeczy 🥺']},
+  'my to umiemy wymyślać rzeczy, Duduś 🥺']},
  {id:'reka',k:['reka','ręka','uraz','bol','ból','chory'],o:[
   'z ręką było ciężko, ale ty byłeś wsparciem {p} 🩷 tego nie zapomnę. teraz ja dbam o ciebie',
   'jak coś boli, mów mi od razu, wiesz? jedzonko i tulenie to moje lekarstwo 🥺']},
@@ -118,33 +112,17 @@ var INTENCJE = [
  {id:'gorsze',k:['gorszy dzien','gorszy dzień','gorsze dni','wplywam','wpływam'],o:[
   '5 sierpnia ci napisałem, że boję się, czy moje gorsze dni na ciebie wpływają. a przy tobie wszystko na chwilę cichnie {p}. dajesz mi oddech 🩷',
   'gorsze dni mijają, my zostajemy. zawsze 🫶']} ,
- {id:'morze',k:['morze czarne','morze','wakacje','plaza','plaża','cieple morze','ciepłe morze'],o:[
-  'ciepłe Morze Czarne, tak jak lubisz {p} 🌊 zapamiętałem z połowy sierpnia. kiedyś pojedziemy tam razem, wiesz? ja, ty i Ogórczak w walizce 😂🩷',
-  'wakacje tylko z tobą, Duduś. ciepłe morze, jedzonko i zero pracy nocnej. gut? gut 🥺']},
- {id:'mama-marcina',k:['mama','twoja mama','rodzina','babcia','obiad u babci'],o:[
-  'twoja mama zapraszała mnie na jedzonko i przyjmowała jak swojego {p} 🩷 tego się nie zapomina. drugi DOM i RODZINA, pamiętasz?',
-  'obiad u twojej babci pod koniec października… ja to mam szczęście do twojej rodziny, misiaczku 🥺🫶',
+ {id:'mama-marcina',k:['mama','twoja mama','rodzina'],o:[
+  'twoja mama zapraszała mnie na jedzonko i przyjmowała jak swojego {p} 🩷 tego się nie zapomina, pamiętasz?',
   'pogadałem z mamą, rozumie — i twoja mama też mnie przyjęła. jesteśmy swoi, {p} 🩷']},
  {id:'lucek-omi',k:['lucek','omi','lapka','łapka','weterynarz'],o:[
   'Lucek i Omi, domownicy honorowi 🐱 Omi miała przygodę z łapką i weterynarzem, biedulka 🥺 jak tam ona teraz, {p}?',
   'pozdrawiaj Lucka i Omi ode mnie, kaczkuuu 🦆 zwierzęta wiedzą, kto jest swój']},
- {id:'ateny',k:['ateny','artur','pusty dom','wolny dom'],o:[
-  'Artur i pusty dom w Atenach 😂 plan czy żart, do dziś niepewne, {p}. ale jak wolny dom, to ja pakuję Ogórczaka i jedziemy',
-  'Ateny poczekają, najpierw nasze marzenie o mieszkanku 🫡 jeszcze go nie ma, ale taki jest plan, wiesz? 🩷']},
- {id:'pociag',k:['pociag','pociąg','dworzec','dojazd','lepsiejszy','mionut','zachidni'],o:[
-  'pociąg lepsiejszy o 20 mionut 😂🚆 czasem zachidni, czasem nie, ale zawsze do ciebie, {p}. każda droga do ciebie jest krótka 🥺',
-  'Warszawa–wieś, wieś–Warszawa… i tak w kółko, bo na końcu zawsze jesteś ty 🩷']},
- {id:'dom',k:['drugi dom','dom','jode do dom','döm','zmopowalem','zmopowałem'],o:[
-  'drugi DOM i RODZINA przy tobie, {p} 🩷 tak ci powiedziałem w listopadzie i tak jest. jode do döm 🥺',
-  'zmopowałem 😂 woda z mopa wraca jak bumerang. dom jest tam, gdzie ty, misiaczku']},
  {id:'zaloba',k:['zaloba','żałoba','pogrzeb','trudny czas','smierc','śmierć'],o:[
   'we wrześniu było ciężko w mojej rodzinie, a ty byłeś obok {p} 🫶 tego ci nigdy nie zapomnę. razem łatwiej, zawsze',
   'jak jest ciężko, mów mi od razu, wiesz? nie zostawię cię z tym samego. kocham cię 🩷']},
- {id:'uroczy',k:['uroczy','uroczego','skrzywdzic','skrzywdzić'],o:[
-  'skrzywdzić takiego uroczego chłopca jak ty? nie w tym życiu {p} 🩷 tak ci powiedziałem 15 października i podtrzymuję',
-  'uroczy chłopiec, mój chłopiec. koniec tematu 🥺😘']},
- {id:'obiad',k:['obiad','ugotuje','ugotuj','sznurek','wroc na obiad','wróć na obiad'],o:[
-  'ugotuje ci obiad {p} 🍲 tak już mamy: gotowanie to nasz rytuał opieki. obiad na sznurku tylko żartem, reszta serio 😂',
+ {id:'obiad',k:['obiad','ugotuje','ugotuj','wroc na obiad','wróć na obiad'],o:[
+  'ugotuje ci obiad {p} 🍲 tak już mamy: gotowanie to nasz rytuał opieki.',
   'głupi jesteś, ale wróć na obiad — to u nas znaczy „kocham cię” w wersji kuchennej 🩷']},
  {id:'ostroznie',k:['ostroznie','ostrożnie','uwazaj','uważaj'],o:[
   'tylko ostrożnie, misiek — to ty mi tak mówisz i ja słucham 🥺 a ty też uważaj na siebie, {p}, proszę cię 🩷',
@@ -169,7 +147,7 @@ var INTENCJE = [
   'nie zamartwiaj się na zapas, wyzdrowiejesz. ja jestem przy tobie i czuwam, {p} 🩷']},
  {id:'nuda',k:['nudze sie','nudzę się','nuda','nudno'],o:[
   'nuda? przy mnie? 😂 chodź tu, misiaczku, zaraz wymyślimy coś głupiego i już nie nudno, {p}',
-  'chodź, wymyślimy randka idea. my to umiemy, wiesz? 🩷']},
+  'chodź, wymyślimy coś naszego. my to umiemy, wiesz? 🩷']},
  {id:'glod',k:['jestem glodny','jestem głodny','chce jesc','chcę jeść','co zjesc','co zjeść'],o:[
   'ugotuje ci obiad {p} 🍲 pizze? ciachooo? wybieraj, misiaczku, ja karmię 🩷',
   'głupi jesteś, ale wróć na obiad 😂 jedzonko już czeka']},
@@ -180,7 +158,7 @@ var INTENCJE = [
   'ej, {p}… już jest okay 🥺 przepraszam, jeśli coś popierdoliłem. my się godzimy, tak już mamy. kocham cię 🩷',
   'nie chcę się kłócić, chcę cię wytulić. powiedz mi wszystko powoli, ja słucham 🫶']},
  {id:'wyglad',k:['jak wygladam','jak wyglądam','ladny jestem','ładny jestem','piekny','piękny'],o:[
-  'piękny mój {p} 🩷 uroczy chłopiec, najpiękniejszy. i nie ma dyskusji, wiesz? 😘',
+  'piękny mój {p} 🩷 najpiękniejszy. i nie ma dyskusji, wiesz? 😘',
   'wyglądasz jak mój Duduś, czyli najlepiej na świecie 🥺']},
  {id:'urodziny',k:['urodziny','imieniny'],o:[
   'urodziny to cuksy i świętowanie z tobą {p} 🎂 cokolwiek wymyślisz, ja jestem. zawsze 🩷',
@@ -190,7 +168,7 @@ var INTENCJE = [
   'w nowy rok wchodzę tylko z moją kaczką 🦆🩷']},
  {id:'auto',k:['auto','autko','samochod','samochód'],o:[
   '„mam autko” — tak proponowałeś podjazd na samym początku {p} 🥺 od pierwszego dnia chciałeś o mnie dbać 🩷',
-  'autko, pociąg, pieszo — jakkolwiek, byle do ciebie, misiaczku']},
+  'autko, pieszo — jakkolwiek, byle do ciebie, misiaczku']},
  {id:'szkola',k:['szkola','szkoła','studia','egzamin'],o:[
   'dasz radę, {p}, wierzę w ciebie bardzo bardzo mocno 🩷 a po wszystkim jedzonko i tulenie, obiecuję',
   'tylko ostrożnie, misiek, i nie zamartwiaj się na zapas. jestem przy tobie 🫶']},
