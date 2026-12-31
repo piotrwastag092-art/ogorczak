@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ogórczak &amp; My — Film Sylwestrowy 24 h 🎆</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#050914;font-family:Georgia,'Times New Roman',serif;color:#fff}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,10,.55) 100%);z-index:3}
+#letterboxTop,#letterboxBottom{position:fixed;left:0;right:0;height:6vh;background:#000;z-index:4;pointer-events:none}
+#letterboxTop{top:0}#letterboxBottom{bottom:0}
+#hud{position:fixed;top:7.5vh;left:0;right:0;text-align:center;z-index:5;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+#clock{font-size:clamp(28px,4.5vw,64px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+#dateLine{font-size:clamp(14px,1.6vw,24px);opacity:.92;font-style:italic}
+#sceneTitle{position:fixed;top:16vh;left:0;right:0;text-align:center;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#sceneTitle .big{font-size:clamp(30px,5vw,76px);text-shadow:0 3px 30px rgba(0,0,0,.9),0 0 60px rgba(255,120,180,.45)}
+#sceneTitle .small{font-size:clamp(15px,2vw,28px);font-style:italic;opacity:.95;text-shadow:0 2px 16px #000}
+#bubble{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%) translateY(20px);max-width:min(860px,88vw);background:rgba(8,10,22,.86);border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:20px 34px;font-size:clamp(20px,2.6vw,38px);line-height:1.35;text-align:center;z-index:6;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#bubble .who{display:block;font-size:.55em;letter-spacing:.25em;text-transform:uppercase;color:#ffd7ea;margin-bottom:6px}
+#countdown{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:7;pointer-events:none;font-size:clamp(120px,26vw,420px);font-weight:bold;text-shadow:0 0 80px rgba(255,180,80,.9),0 6px 40px #000;opacity:0}
+#newYear{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:7;pointer-events:none;opacity:0;transition:opacity 2.5s;text-align:center}
+#newYear .wish{font-size:clamp(36px,6.5vw,110px);background:linear-gradient(90deg,#ffe9a8,#ffb3d9,#a8e6ff,#c3ffb3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 26px rgba(0,0,0,.9))}
+#newYear .year{font-size:clamp(70px,14vw,230px);letter-spacing:.08em;text-shadow:0 0 70px rgba(255,200,90,.85),0 6px 40px #000}
+#controls{position:fixed;right:18px;bottom:8vh;z-index:10;display:flex;gap:10px}
+#controls button{background:rgba(10,14,30,.75);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:12px 20px;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
+#controls button:hover{background:rgba(60,30,70,.85)}
+#startHint{position:fixed;left:18px;bottom:8vh;z-index:10;font-size:15px;opacity:.85;text-shadow:0 2px 10px #000;pointer-events:none}
+#credits{position:fixed;left:0;right:0;bottom:1.2vh;text-align:center;z-index:5;font-size:clamp(11px,1.2vw,17px);opacity:.75;pointer-events:none;font-style:italic}
+</style></head><body>
+<div id="scene"></div><div id="vignette"></div>
+<div id="letterboxTop"></div><div id="letterboxBottom"></div>
+<div id="hud"><div id="clock">--:--:--</div><div id="dateLine"></div></div>
+<div id="sceneTitle"><div class="big"></div><div class="small"></div></div>
+<div id="bubble"><span class="who"></span><span class="txt"></span></div>
+<div id="countdown"></div>
+<div id="newYear"><div class="wish">Szczęśliwego Nowego Roku Kaczuszko! 🦆🩷</div><div class="year"></div></div>
+<div id="startHint">🎬 Film trwa 24 godziny — pora dnia podąża za prawdziwym zegarem</div>
+<div id="controls"><button id="soundBtn">🔊 Dźwięk</button><button id="fsBtn">⛶ Pełny ekran</button></div>
+<div id="credits">Ogórczak &amp; My — film sylwestrowy dla Marcina, od Piotra 🥒🩷</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+const qs=new URLSearchParams(location.search);
+const TEST_TIME=qs.get('czas'); // np. ?czas=23:59:30
+const testStart=Date.now();
+function nowDate(){
+  if(TEST_TIME){const p=TEST_TIME.split(':').map(Number);const d=new Date();d.setHours(p[0]||0,p[1]||0,p[2]||0,0);return new Date(d.getTime()+(Date.now()-testStart));}
+  return new Date();
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- renderer / scena ---------- */
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+document.getElementById('scene').appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x0a1230,60,220);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,500);
+camera.position.set(0,9,34);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+const hemi=new THREE.HemisphereLight(0xbdd7ff,0x33402a,.55);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,1);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;
+scene.add(sun);scene.add(sun.target);
+const moonLight=new THREE.DirectionalLight(0x9db8ff,.35);moonLight.position.set(-30,40,-20);scene.add(moonLight);
+const warm=new THREE.PointLight(0xffb36b,1.1,60);warm.position.set(0,7,8);scene.add(warm);
+
+function mat(c,r=.75,m=0){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});}
+function box(w,h,d,c,x=0,y=0,z=0,r){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,r));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o;}
+function sph(r,c,x=0,y=0,z=0,sx=1,sy=1,sz=1){const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),mat(c,.65));o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;return o;}
+function cyl(rt,rb,h,c,x=0,y=0,z=0,seg=18){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat(c,.7));o.position.set(x,y,z);o.castShadow=true;return o;}
+function cone(r,h,c,x=0,y=0,z=0){const o=new THREE.Mesh(new THREE.ConeGeometry(r,h,20),mat(c,.8));o.position.set(x,y,z);o.castShadow=true;return o;}
+
+/* ---------- świat: zimowa Warszawa ---------- */
+const world=new THREE.Group();scene.add(world);
+// ziemia / śnieg
+const ground=new THREE.Mesh(new THREE.CircleGeometry(120,48),mat(0xeef4ff,.95));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;world.add(ground);
+// Wisła (lustro)
+const river=new THREE.Mesh(new THREE.PlaneGeometry(240,26),new THREE.MeshStandardMaterial({color:0x1d4e7a,roughness:.12,metalness:.75}));
+river.rotation.x=-Math.PI/2;river.position.set(0,.06,-34);world.add(river);
+// most
+const bridge=new THREE.Group();
+bridge.add(box(90,.7,5,0x8a93a6,0,3.4,-34));
+for(let i=-4;i<=4;i++){bridge.add(cyl(.22,.22,7,0xdfe8ff,i*10,6.5,-36.2));bridge.add(cyl(.22,.22,7,0xdfe8ff,i*10,6.5,-31.8));}
+const cableMat=new THREE.LineBasicMaterial({color:0xcfe0ff});
+for(const zz of[-36.2,-31.8]){const pts=[];for(let x=-45;x<=45;x+=3)pts.push(new THREE.Vector3(x,9.6-Math.cos(x/45*Math.PI/2)*4.6,zz));
+  bridge.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),cableMat));}
+world.add(bridge);
+// Pałac Kultury
+const palace=new THREE.Group();
+palace.add(box(13,26,13,0xd8c9a8,0,13,0));palace.add(box(17,7,17,0xcbb894,0,3.5,0));palace.add(box(9,8,9,0xe2d4b2,0,30,0));palace.add(cone(3.4,11,0x9fb6a8,0,39.5,0));palace.add(cyl(.12,.12,7,0xffe9a8,0,48,0));palace.position.set(-34,0,-52);
+world.add(palace);
+
+// kamienice z oknami
+const windowMats=[];
+function building(x,z,w,h,d,color,ry=0){
+  const g=new THREE.Group();g.add(box(w,h,d,color,0,h/2,0));
+  g.add(box(w+.7,.7,d+.7,0xf4f8ff,0,h+.3,0)); // śnieg na dachu
+  const cols=Math.max(2,Math.floor(w/1.7)),rows=Math.max(2,Math.floor(h/2.2));
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const wm=new THREE.MeshStandardMaterial({color:0x2a3550,emissive:0xffc978,emissiveIntensity:0});
+    windowMats.push(wm);
+    const win=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.15),wm);
+    win.position.set(-w/2+ (i+.5)*(w/cols),1.6+j*(h-2.4)/rows,d/2+.03);g.add(win);
+  }
+  g.position.set(x,0,z);g.rotation.y=ry;world.add(g);return g;
+}
+const palette=[0xe8d8c0,0xd9b8a6,0xc9d4e2,0xe6c9c9,0xd6e2c9,0xf0e2b8];
+for(let i=0;i<9;i++)building(-52+i*13,-58,rand(8,11),rand(13,24),9,pick(palette));
+for(let i=0;i<5;i++){building(-58,-30+i*15,9,rand(11,19),9,pick(palette),Math.PI/2);building(58,-30+i*15,9,rand(11,19),9,pick(palette),-Math.PI/2);}
+building(30,-50,11,20,10,0xe8d8c0);building(44,-46,9,15,9,0xc9d4e2);
+// latarnie
+const lampLights=[],lampBulbs=[];
+function lamp(x,z){
+  const g=new THREE.Group();g.add(cyl(.09,.13,4.6,0x2c3345,0,2.3,0));
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),new THREE.MeshStandardMaterial({color:0xfff2cc,emissive:0xffc978,emissiveIntensity:0}));
+  bulb.position.y=4.8;g.add(bulb);lampBulbs.push(bulb.material);
+  const pl=new THREE.PointLight(0xffc978,0,17);pl.position.y=4.8;g.add(pl);lampLights.push(pl);
+  g.position.set(x,0,z);world.add(g);
+}
+for(let i=-3;i<=3;i++){lamp(i*11,-18);lamp(i*11,16);}
+lamp(-20,2);lamp(20,2);lamp(-14,-8);lamp(14,-8);
+// wielka choinka
+const tree=new THREE.Group();
+tree.add(cyl(.5,.8,2.4,0x6b4a2f,0,1.2,0));
+[[4.6,6,4.6],[3.7,5.4,7.6],[2.8,4.8,10.4],[1.9,4.2,13]].forEach(([r,h,y])=>tree.add(cone(r,h,0x1e6b3c,0,y,0)));
+const baubleColors=[0xff5a7a,0xffd166,0x6be0ff,0xb18cff,0x7dff9a,0xff9a5a];
+const baubles=[];
+for(let i=0;i<130;i++){
+  const t=Math.random(),y=2.6+t*12.4,r=4.7*(1-t*.72),a=Math.random()*Math.PI*2;
+  const b=new THREE.Mesh(new THREE.SphereGeometry(rand(.14,.24),10,8),
+    new THREE.MeshStandardMaterial({color:pick(baubleColors),emissive:pick(baubleColors),emissiveIntensity:.9,roughness:.25}));
+  b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);tree.add(b);baubles.push(b.material);
+}
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.85),new THREE.MeshStandardMaterial({color:0xffe27a,emissive:0xffc93c,emissiveIntensity:2.2}));
+star.position.y=16.1;tree.add(star);
+const treeLight=new THREE.PointLight(0xffd9a0,1.2,34);treeLight.position.y=9;tree.add(treeLight);
+tree.position.set(0,0,-14);world.add(tree);
+// lodowisko
+const ice=new THREE.Mesh(new THREE.CircleGeometry(11,40),new THREE.MeshStandardMaterial({color:0xbfe6ff,roughness:.08,metalness:.55}));
+ice.rotation.x=-Math.PI/2;ice.position.set(-24,.05,8);ice.receiveShadow=true;world.add(ice);
+const iceRing=new THREE.Mesh(new THREE.TorusGeometry(11,.22,10,48),mat(0xffffff,.9));
+iceRing.rotation.x=Math.PI/2;iceRing.position.set(-24,.22,8);world.add(iceRing);
+// kawiarnia
+const cafe=new THREE.Group();
+cafe.add(box(12,5.5,8,0xf3e3cf,0,2.75,0));cafe.add(box(13,.6,9,0xb5524a,0,5.8,0));
+const cafeWin=new THREE.Mesh(new THREE.PlaneGeometry(9,3),new THREE.MeshStandardMaterial({color:0xffe0ae,emissive:0xffb36b,emissiveIntensity:.8}));
+cafeWin.position.set(0,2.6,4.05);cafe.add(cafeWin);windowMats.push(cafeWin.material);
+for(let i=-1;i<=1;i++){cafe.add(cyl(.08,.08,1.1,0x444444,i*3.4,.55,6));cafe.add(cyl(1.05,1.05,.12,0xffffff,i*3.4,1.15,6));}
+cafe.position.set(26,0,4);cafe.rotation.y=-.35;world.add(cafe);
+// karuzela
+const carousel=new THREE.Group();
+carousel.add(cyl(5.4,5.8,.5,0x8a5aa8,0,.25,0,28));
+carousel.add(cyl(.35,.35,6.4,0xffd166,0,3.4,0));
+carousel.add(cone(6.4,2.6,0xd94f7a,0,7.6,0));
+const carouselHorses=[];
+for(let i=0;i<8;i++){
+  const a=i/8*Math.PI*2,h=new THREE.Group();
+  h.add(box(1.5,.75,.55,pick([0xffffff,0xffd9ec,0xd9ecff,0xfff3c9]),0,0,0));
+  h.add(box(.55,.6,.45,0xffffff,.85,.45,0));h.add(cone(.22,.8,0xff8fb3,-.85,.35,0));
+  h.position.set(Math.cos(a)*4.2,2.2,Math.sin(a)*4.2);h.rotation.y=-a;
+  carousel.add(h);carouselHorses.push(h);
+  carousel.add(cyl(.05,.05,4.6,0xcccccc,Math.cos(a)*4.2,4.2,Math.sin(a)*4.2));
+}
+carousel.position.set(24,0,-16);world.add(carousel);
+// bałwan, wzgórze, sanki
+const snowman=new THREE.Group();
+snowman.add(sph(1.15,0xffffff,0,1,0));snowman.add(sph(.8,0xffffff,0,2.45,0));snowman.add(sph(.55,0xffffff,0,3.55,0));
+snowman.add(cone(.16,.8,0xff8c3a,0,3.5,.65)).children;
+snowman.children[snowman.children.length-1].rotation.x=Math.PI/2;
+snowman.add(sph(.09,0x222222,-.2,3.75,.48));snowman.add(sph(.09,0x222222,.2,3.75,.48));
+snowman.add(cyl(.62,.62,.14,0x333a4d,0,4.05,0));snowman.add(cyl(.42,.42,.7,0x333a4d,0,4.45,0));
+snowman.position.set(13,0,12);world.add(snowman);
+const hill=new THREE.Mesh(new THREE.SphereGeometry(17,32,18),mat(0xeaf2ff,.95));
+hill.scale.set(1,.34,1);hill.position.set(-38,-1.2,20);hill.receiveShadow=true;world.add(hill);
+// drzewa iglaste
+for(let i=0;i<26;i++){
+  const a=rand(0,Math.PI*2),r=rand(38,72),x=Math.cos(a)*r,z=Math.sin(a)*r*.8-6;
+  if(Math.abs(x)<16&&z>-24&&z<22)continue;
+  const t=new THREE.Group(),s=rand(.8,1.7);
+  t.add(cyl(.22,.3,1.4,0x6b4a2f,0,.7,0));
+  t.add(cone(1.7,3.6,0x1c5c36,0,3,0));t.add(cone(1.25,3,0x227040,0,4.8,0));t.add(cone(.85,2.4,0x2a7d4a,0,6.4,0));
+  t.add(cone(.9,.7,0xffffff,0,7.2,0));
+  t.position.set(x,0,z);t.scale.setScalar(s);world.add(t);
+}
+// niebo: gwiazdy, księżyc, słońce, zorza, konstelacja serca
+const starGeo=new THREE.BufferGeometry();const starPos=[];
+for(let i=0;i<1600;i++){const a=rand(0,Math.PI*2),e=rand(.06,1.45),r=210;
+  starPos.push(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r);}
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:1.5,sizeAttenuation:false,transparent:true,opacity:0}));
+scene.add(stars);
+const moon=sph(6,0xf4f7ff,-95,78,-150);moon.material=new THREE.MeshBasicMaterial({color:0xf4f7ff});scene.add(moon);
+const sunBall=sph(8,0xffdf8a,0,0,-170);sunBall.material=new THREE.MeshBasicMaterial({color:0xffdf8a});scene.add(sunBall);
+const auroraMat=new THREE.MeshBasicMaterial({color:0x4dffb8,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
+const aurora=new THREE.Mesh(new THREE.PlaneGeometry(260,34,60,1),auroraMat);
+aurora.position.set(0,86,-165);scene.add(aurora);
+const auroraBase=aurora.geometry.attributes.position.array.slice();
+// konstelacja serca
+const heartPts=[];for(let i=0;i<42;i++){const t=i/42*Math.PI*2;
+  heartPts.push(new THREE.Vector3(16*Math.pow(Math.sin(t),3)*.9,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.9+58,-168));}
+const heartConst=new THREE.Points(new THREE.BufferGeometry().setFromPoints(heartPts),
+  new THREE.PointsMaterial({color:0xffb3d9,size:3.4,sizeAttenuation:false,transparent:true,opacity:0}));
+scene.add(heartConst);
+// śnieg (fizyka: grawitacja + wiatr + opór)
+const SNOW=2600,snowGeo=new THREE.BufferGeometry(),snowPos=new Float32Array(SNOW*3),snowVel=new Float32Array(SNOW*3);
+for(let i=0;i<SNOW;i++){snowPos[i*3]=rand(-75,75);snowPos[i*3+1]=rand(0,55);snowPos[i*3+2]=rand(-65,45);
+  snowVel[i*3]=rand(-.4,.4);snowVel[i*3+1]=rand(-2.4,-1.1);snowVel[i*3+2]=rand(-.3,.3);}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.34,transparent:true,opacity:.92}));
+scene.add(snow);
+// spadające gwiazdy z życzeniami
+const meteors=[];
+function spawnMeteor(){
+  const g=new THREE.Group();
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.4,10,8),new THREE.MeshBasicMaterial({color:0xfff6cc}));
+  g.add(head);
+  const tail=new THREE.Mesh(new THREE.ConeGeometry(.32,9,8),new THREE.MeshBasicMaterial({color:0xa8e6ff,transparent:true,opacity:.55}));
+  tail.rotation.z=Math.PI/2.6;tail.position.set(3.6,2.2,0);g.add(tail);
+  g.position.set(rand(-90,40),rand(62,95),-150);
+  scene.add(g);meteors.push({g,vx:rand(26,40),vy:rand(-15,-10),life:0});
+}
+
+/* ---------- postaci 3D ---------- */
+function eye(x,y,z,r=.11){
+  const g=new THREE.Group();
+  const w=sph(r*1.25,0xffffff,0,0,0);w.material=mat(0xffffff,.25);g.add(w);
+  g.add(sph(r*.62,0x2a1c12,0,0,r*.95));
+  const hi=sph(r*.3,0xffffff,r*.35,r*.4,r*1.25);hi.material=new THREE.MeshBasicMaterial({color:0xffffff});g.add(hi);
+  g.position.set(x,y,z);return g;
+}
+// Ogórczak sea chickle
+function makeOgorczak(){
+  const g=new THREE.Group();
+  const greens=[0x5d8a2e,0x6f9c36,0x4d7426,0x7fae42];
+  for(let y=0;y<7;y++)for(let x=0;x<3;x++)for(let z=0;z<2;z++)
+    g.add(box(.42,.42,.42,pick(greens),(x-1)*.42,.55+y*.42,(z-.5)*.42,.9));
+  const beak=box(1.15,.34,.85,0xd9a84e,0,2.62,.72);g.add(beak);
+  g.add(box(1.0,.2,.7,0xb98436,0,2.38,.66));
+  g.add(box(.52,.72,.18,0xe8232a,0,1.82,.5)); // dzwonek
+  g.add(box(.3,.3,.1,0x111111,-.34,3.12,.46));g.add(box(.3,.3,.1,0x111111,.34,3.12,.46));
+  const flame=new THREE.Group();
+  flame.add(box(.3,.5,.3,0xd8ffe9,0,.25,0));flame.add(box(.2,.42,.2,0xffffff,.08,.68,0));
+  flame.children.forEach(c=>c.material=new THREE.MeshStandardMaterial({color:0xd8ffe9,emissive:0x9dffd0,emissiveIntensity:1.4}));
+  flame.position.set(0,3.55,0);g.add(flame);g.userData.flame=flame;
+  const armL=new THREE.Group(),armR=new THREE.Group();
+  armL.add(box(.2,.85,.2,0x6f9c36,0,-.4,0));armR.add(box(.2,.85,.2,0x6f9c36,0,-.4,0));
+  armL.position.set(-.78,2.5,0);armR.position.set(.78,2.5,0);g.add(armL,armR);
+  const legL=box(.22,.55,.3,0xd9a84e,-.3,.25,.08),legR=box(.22,.55,.3,0xd9a84e,.3,.25,.08);
+  g.add(legL,legR);
+  g.userData.parts={armL,armR,legL,legR,flame};
+  g.scale.setScalar(.92);return g;
+}
+// Topper pingwin
+function makeTopper(){
+  const g=new THREE.Group();
+  const body=sph(1.05,0x2b3550,0,1.55,0,1,1.28,.92);g.add(body);
+  g.add(sph(.86,0xfff7e0,0,1.42,.42,.82,1.12,.62)); // brzuszek
+  for(let i=0;i<7;i++)g.add(sph(.07,0xf2c94c,rand(-.35,.35),rand(1.5,2.2),1.0));
+  g.add(sph(.62,0x2b3550,0,3.05,0));
+  g.add(sph(.5,0xfff7e0,0,2.92,.3,.9,.85,.7));
+  const beak=cone(.24,.62,0xff8c3a,0,2.92,.78);beak.rotation.x=Math.PI/2;g.add(beak);
+  g.add(eye(-.26,3.22,.5,.13));g.add(eye(.26,3.22,.5,.13));
+  g.add(sph(.16,0xffb3c9,-.48,2.95,.42));g.add(sph(.16,0xffb3c9,.48,2.95,.42));
+  const wingL=new THREE.Group(),wingR=new THREE.Group();
+  const wl=sph(.62,0x232c44,0,-.62,0,.38,1.25,.7);wingL.add(wl);
+  const wr=sph(.62,0x232c44,0,-.62,0,.38,1.25,.7);wingR.add(wr);
+  wingL.position.set(-1.02,2.35,0);wingR.position.set(1.02,2.35,0);
+  wingL.rotation.z=.5;wingR.rotation.z=-.5;g.add(wingL,wingR);
+  const footL=box(.55,.18,.85,0xff8c3a,-.42,.12,.25),footR=box(.55,.18,.85,0xff8c3a,.42,.12,.25);
+  g.add(footL,footR);
+  const iceFloe=cyl(1.7,1.95,.42,0xcfeaff,0,-.18,0,9);g.add(iceFloe);
+  g.userData.parts={armL:wingL,armR:wingR,legL:footL,legR:footR};
+  g.scale.setScalar(.95);return g;
+}
+// Batty nietoperz
+function makeBatty(){
+  const g=new THREE.Group();
+  g.add(sph(.78,0x4a5064,0,1.5,0,1,1.12,.9));
+  g.add(sph(.55,0xe8f2e4,0,1.32,.42,.8,1,.6));
+  g.add(sph(.58,0x565e74,0,2.55,0));
+  for(const s of[-1,1]){
+    const ear=cone(.3,1.05,0x4a5064,s*.42,3.35,0);ear.rotation.z=-s*.35;g.add(ear);
+    const inner=cone(.17,.7,0xd8ecd8,s*.46,3.3,.14);inner.rotation.z=-s*.35;g.add(inner);
+  }
+  g.add(eye(-.24,2.68,.5,.17));g.add(eye(.24,2.68,.5,.17));
+  g.add(sph(.14,0x333a4d,0,2.42,.56));
+  g.add(cone(.07,.3,0xffffff,-.16,2.14,.5)).children;
+  g.children[g.children.length-1].rotation.x=Math.PI;
+  const fang2=cone(.07,.3,0xffffff,.16,2.14,.5);fang2.rotation.x=Math.PI;g.add(fang2);
+  function wing(side){
+    const w=new THREE.Group();
+    const shape=new THREE.Shape();
+    shape.moveTo(0,0);shape.quadraticCurveTo(side*1.7,.75,side*2.9,.45);
+    shape.quadraticCurveTo(side*2.4,-.35,side*2.05,-.15);
+    shape.quadraticCurveTo(side*1.65,-.85,side*1.25,-.3);
+    shape.quadraticCurveTo(side*.8,-1.0,0,-.55);shape.lineTo(0,0);
+    const mem=new THREE.Mesh(new THREE.ShapeGeometry(shape),
+      new THREE.MeshStandardMaterial({color:0x3c4358,roughness:.55,side:THREE.DoubleSide,transparent:true,opacity:.94}));
+    mem.castShadow=true;w.add(mem);
+    for(let i=0;i<4;i++){const bone=cyl(.045,.045,2.5-i*.35,0x6b7690,side*(1.1),.18-i*.16,.02);
+      bone.rotation.z=Math.PI/2-side*(.18-i*.14);w.add(bone);}
+    w.position.set(side*.62,2.05,-.08);return w;
+  }
+  const wingL=wing(-1),wingR=wing(1);g.add(wingL,wingR);
+  const legL=box(.2,.45,.3,0x4a5064,-.3,.55,.1),legR=box(.2,.45,.3,0x4a5064,.3,.55,.1);
+  g.add(legL,legR);
+  g.userData.parts={armL:wingL,armR:wingR,legL,legR};
+  return g;
+}
+// człowiek (Piotr / Marcin / Nadia)
+function makeHuman(o){
+  const g=new THREE.Group();
+  const skin=o.skin||0xf2c49b;
+  // nogi
+  const legL=new THREE.Group(),legR=new THREE.Group();
+  legL.add(box(.34,1.55,.38,o.pants,0,-.78,0));legR.add(box(.34,1.55,.38,o.pants,0,-.78,0));
+  legL.add(box(.36,.2,.62,o.shoes||0xffffff,0,-1.62,.12));legR.add(box(.36,.2,.62,o.shoes||0xffffff,0,-1.62,.12));
+  legL.position.set(-.26,1.72,0);legR.position.set(.26,1.72,0);g.add(legL,legR);
+  // tułów
+  const torso=box(.95,1.35,.55,o.top,0,2.42,0);g.add(torso);
+  if(o.topText){ // „09” Nadii
+    const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d');
+    cx.fillStyle='#2e9e57';cx.fillRect(0,0,128,128);cx.fillStyle='#fff';cx.font='bold 64px Arial';
+    cx.textAlign='center';cx.fillText('09',64,86);
+    const tex=new THREE.CanvasTexture(cv);
+    const front=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.1),new THREE.MeshStandardMaterial({map:tex,roughness:.8}));
+    front.position.set(0,2.42,.29);g.add(front);
+  }
+  if(o.tie)g.add(box(.2,.95,.06,0xc62828,0,2.45,.31));
+  if(o.scarf){const sc=new THREE.Mesh(new THREE.TorusGeometry(.34,.15,10,20),mat(o.scarf,.95));
+    sc.rotation.x=Math.PI/2;sc.position.y=3.12;sc.castShadow=true;g.add(sc);
+    g.add(box(.3,.85,.1,o.scarf,.3,2.65,.3));}
+  // ręce
+  const armL=new THREE.Group(),armR=new THREE.Group();
+  armL.add(box(.28,1.25,.32,o.sleeves||o.top,0,-.55,0));armR.add(box(.28,1.25,.32,o.sleeves||o.top,0,-.55,0));
+  armL.add(sph(.17,skin,0,-1.28,0));armR.add(sph(.17,skin,0,-1.28,0));
+  armL.position.set(-.64,3.0,0);armR.position.set(.64,3.0,0);
+  armL.rotation.z=.14;armR.rotation.z=-.14;g.add(armL,armR);
+  // głowa i włosy
+  const head=new THREE.Group();
+  head.add(sph(.46,skin,0,0,0,.92,1.05,.95));
+  head.add(eye(-.17,.06,.42,.075));head.add(eye(.17,.06,.42,.075));
+  head.add(sph(.11,0xffb3c9,-.3,-.14,.36));head.add(sph(.11,0xffb3c9,.3,-.14,.36));
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(.15,.035,8,16,Math.PI),mat(0x9c4a4a,.6));
+  smile.position.set(0,-.14,.42);smile.rotation.z=Math.PI;head.add(smile);
+  const hair=sph(.5,o.hair,0,.16,-.07,1,.92,1);head.add(hair);
+  if(o.longHair){ // Nadia: długie ciemne włosy z rudawym odcieniem
+    head.add(box(.95,1.9,.34,o.hair,0,-.85,-.34));
+    head.add(box(.3,1.5,.3,0x7a3b26,-.52,-.7,.05));head.add(box(.3,1.5,.3,0x7a3b26,.52,-.7,.05));
+  }
+  if(o.hat){head.add(cyl(.5,.54,.34,o.hat,0,.42,0));head.add(sph(.17,0xffffff,0,.66,0));}
+  head.position.y=3.62;g.add(head);
+  g.userData.parts={armL,armR,legL,legR,head};
+  return g;
+}
+const ogorczak=makeOgorczak(),topper=makeTopper(),batty=makeBatty();
+const piotr=makeHuman({top:0x2c3e6b,pants:0x232a3d,hair:0x3a2a1c,tie:true,scarf:0xd94f7a,hat:0x2c3e6b});
+const marcin=makeHuman({top:0x7a4a8c,pants:0x2e3448,hair:0x1e1a24,scarf:0x3aa6a0,hat:0x7a4a8c});
+const nadia=makeHuman({top:0x2e9e57,pants:0x17181c,hair:0x2e1a16,longHair:true,topText:true,shoes:0xff5a7a});
+const cast=[
+ {name:'Ogórczak',g:ogorczak,x:4,z:6,y:0,vx:0,vz:0,vy:0,tx:4,tz:6,speed:2.6,phase:rand(0,9),fly:false,scale:.92},
+ {name:'Topper',g:topper,x:-24,z:8,y:0,vx:0,vz:0,vy:0,tx:-24,tz:8,speed:2.2,phase:rand(0,9),fly:false,scale:.95},
+ {name:'Batty',g:batty,x:16,z:-6,y:7,vx:0,vz:0,vy:0,tx:16,tz:-6,speed:4.2,phase:rand(0,9),fly:true,scale:1},
+ {name:'Piotrek',g:piotr,x:-2.2,z:10,y:0,vx:0,vz:0,vy:0,tx:-2.2,tz:10,speed:2.4,phase:rand(0,9),fly:false,scale:1},
+ {name:'Marcin',g:marcin,x:2.2,z:10,y:0,vx:0,vz:0,vy:0,tx:2.2,tz:10,speed:2.4,phase:rand(0,9),fly:false,scale:1},
+ {name:'Nadia',g:nadia,x:18,z:14,y:0,vx:0,vz:0,vy:0,tx:18,tz:14,speed:2.8,phase:rand(0,9),fly:false,scale:1},
+];
+cast.forEach(c=>{c.g.position.set(c.x,c.y,c.z);scene.add(c.g);});
+const byName=n=>cast.find(c=>c.name===n);
+// serduszka nad parą
+const heartShape=new THREE.Shape();
+heartShape.moveTo(0,.32);heartShape.bezierCurveTo(.5,.75,1.05,.15,0,-.62);heartShape.bezierCurveTo(-1.05,.15,-.5,.75,0,.32);
+const coupleHeart=new THREE.Mesh(new THREE.ExtrudeGeometry(heartShape,{depth:.22,bevelEnabled:true,bevelSize:.06,bevelThickness:.06}),
+  new THREE.MeshStandardMaterial({color:0xff5a8c,emissive:0xd92b63,emissiveIntensity:.85,roughness:.3}));
+coupleHeart.scale.setScalar(.85);scene.add(coupleHeart);
+
+/* ---------- harmonogram 24 h ---------- */
+// każda scena: godzina startu, tytuł, podtytuł, cele postaci [x,z], aktywność, ujęcie kamery
+const SCENES=[
+ {h:0, t:'Noworoczna noc', s:'fajerwerki, przytulenia i życzenia', cam:[0,10,38],
+  pos:{Ogórczak:[0,2],Topper:[-6,4],Batty:[10,-4],Piotrek:[-2.2,8],Marcin:[2.2,8],Nadia:[8,10]},act:'celebrate'},
+ {h:1, t:'Cicha noc po północy', s:'kakao pod choinką i ciepłe słowa', cam:[-8,7,30],
+  pos:{Ogórczak:[3,4],Topper:[-4,2],Batty:[12,2],Piotrek:[-2,7],Marcin:[2,7],Nadia:[14,10]},act:'cocoa'},
+ {h:2, t:'Nocne czuwanie', s:'Batty pilnuje nieba, reszta drzemie', cam:[14,9,34],
+  pos:{Ogórczak:[5,9],Topper:[-20,8],Batty:[0,-10],Piotrek:[-2,11],Marcin:[2,11],Nadia:[20,13]},act:'sleep'},
+ {h:4, t:'Głęboka noc', s:'śnieg, cisza i zorza polarna', cam:[0,14,46],
+  pos:{Ogórczak:[6,10],Topper:[-24,8],Batty:[-12,-14],Piotrek:[-2,12],Marcin:[2,12],Nadia:[22,14]},act:'sleep'},
+ {h:6, t:'Świt nad Wisłą', s:'pierwsze światło i gorąca herbata', cam:[-20,8,36],
+  pos:{Ogórczak:[-6,-6],Topper:[-24,6],Batty:[18,-8],Piotrek:[-3,-2],Marcin:[1,-2],Nadia:[12,4]},act:'walk'},
+ {h:7, t:'Noworoczne śniadanie', s:'kawiarnia, naleśniki i śmiech', cam:[20,7,30],
+  pos:{Ogórczak:[20,10],Topper:[16,12],Batty:[28,0],Piotrek:[23,11],Marcin:[27,11],Nadia:[31,13]},act:'cocoa'},
+ {h:9, t:'Poranny spacer', s:'Warszawa budzi się w śniegu', cam:[0,9,40],
+  pos:{Ogórczak:[-10,4],Topper:[-16,2],Batty:[8,-12],Piotrek:[-4,8],Marcin:[0,8],Nadia:[10,12]},act:'walk'},
+ {h:11, t:'Lodowisko', s:'Topper uczy wszystkich ślizgać się', cam:[-24,8,32],
+  pos:{Ogórczak:[-20,6],Topper:[-24,8],Batty:[-14,-2],Piotrek:[-27,11],Marcin:[-21,11],Nadia:[-24,3]},act:'skate'},
+ {h:13, t:'Lepimy bałwana', s:'marchewka, szalik i wspólne dzieło', cam:[13,7,30],
+  pos:{Ogórczak:[10,10],Topper:[16,13],Batty:[20,4],Piotrek:[11,14],Marcin:[15,14],Nadia:[18,10]},act:'snowman'},
+ {h:15, t:'Karuzela i kakao', s:'Nadia tańczy hip-hop, wszyscy klaszczą', cam:[24,9,34],
+  pos:{Ogórczak:[18,-8],Topper:[20,-12],Batty:[30,-10],Piotrek:[15,-4],Marcin:[19,-4],Nadia:[24,-6]},act:'dance'},
+ {h:17, t:'Zachód słońca', s:'złota godzina nad mostem', cam:[-14,10,42],
+  pos:{Ogórczak:[-4,-8],Topper:[-10,-6],Batty:[6,-14],Piotrek:[-2,-4],Marcin:[2,-4],Nadia:[9,-2]},act:'walk'},
+ {h:18, t:'Przygotowania do balu', s:'światełka, balony i pociąg z prezentami', cam:[8,8,34],
+  pos:{Ogórczak:[0,-4],Topper:[-8,0],Batty:[12,-8],Piotrek:[-3,4],Marcin:[1,4],Nadia:[10,6]},act:'prepare'},
+ {h:20, t:'Sylwestrowy bal', s:'taniec pod choinką, Nadia prowadzi pokaz', cam:[0,9,36],
+  pos:{Ogórczak:[-6,2],Topper:[6,2],Batty:[0,-8],Piotrek:[-2.4,8],Marcin:[2.4,8],Nadia:[0,12]},act:'dance'},
+ {h:22, t:'Wieczór życzeń', s:'spadające gwiazdy i ciche marzenia', cam:[-10,11,40],
+  pos:{Ogórczak:[4,0],Topper:[-6,-2],Batty:[-16,-10],Piotrek:[-2,6],Marcin:[2,6],Nadia:[12,8]},act:'wish'},
+ {h:23, t:'Ostatnia godzina roku', s:'wszyscy razem, coraz bliżej północy', cam:[0,9,34],
+  pos:{Ogórczak:[-5,3],Topper:[5,3],Batty:[0,-6],Piotrek:[-2.2,8],Marcin:[2.2,8],Nadia:[9,9]},act:'celebrate'},
+];
+function sceneForHour(h){let cur=SCENES[0];for(const s of SCENES)if(h>=s.h)cur=s;return cur;}
+let currentScene=null,sceneBlend=1;
+const titleEl=document.getElementById('sceneTitle');
+function applyScene(sc,announce=true){
+  currentScene=sc;sceneBlend=0;
+  for(const name in sc.pos){const c=byName(name);c.tx=sc.pos[name][0];c.tz=sc.pos[name][1];}
+  if(announce){
+    titleEl.querySelector('.big').textContent=sc.t;
+    titleEl.querySelector('.small').textContent=sc.s;
+    titleEl.style.opacity=1;
+    clearTimeout(applyScene._t);applyScene._t=setTimeout(()=>titleEl.style.opacity=0,9000);
+  }
+}
+/* ---------- dialogi: jeden dymek, powoli, pierwsza osoba do Marcina ---------- */
+const LINES={
+ Ogórczak:['widzę cię za ekranem, Duduś 👀 cały film jest dla ciebie 🥒🩷','nie uciekaj mi, kaczkuuu… zostań ze mną do północy 🥺','kocham cię bardzo bardzo mocno, Duduś 😘','ty jesteś moją kaczką 🦆 pamiętasz?','całego cię wytulę, jak tylko wybije północ 🫶','zroluje cie i zjem, misiaczku 😏🩷','patrz, Duduś, śnieg pada tylko dla nas ❄️'],
+ Topper:['Cześć Marvvinekk 🐧🩷','To ja, Topper!','Twój lubiący zimno, dobrze ubrany jegomość z Minecrafta ❄️🐧','przyszedłem z dalekiego lodu, bo chciałem zobaczyć twój uśmiech 🥺','życzę ci ciepłego nowego roku, Marvvinekk, nawet na moim lodzie 🩷','ślizgaj się ze mną, tylko trzymaj się mocno! 🐧'],
+ Batty:['Czeeść, a mnie pamiętasz? 🦇🥺','To ja, Batty… twój wampirzy nietoperz 🌙🦇','Czasem gryzę, ale ciebie nie ugryzę, przyjacielu. Obiecuję 🩷','Bardzo się cieszę, że cię widzę, Marvvinekk… bardzo tęskniłem 🦇🩷','Tęskniłem za twoim uśmiechem po drugiej stronie ekranu… dobrze, że jesteś 🥺✨','polecę z fajerwerką, ale wrócę do ciebie, Marvvinekk 🌙'],
+ Piotrek:['Duduś, ten film jest dla ciebie. Całe 24 godziny, tylko my 🩷','kocham cię, Kotek. Bardzo, bardzo mocno 😘','zostań ze mną do północy i jeszcze dłużej, Miś 🥺','nasze mieszkanko jeszcze na nas czeka — to nasze marzenie i plan 🩷','Szczęśliwego nowego roku, moja kaczuszko 🦆'],
+ Marcin:['Pipi, widzę cię… i nie chcę, żeby ten film się kończył 🩷','kocham cię, chrupeczku 🥨😘','trzymaj mnie za rękę do północy, dobrze? 🥺','z tobą każdy rok jest najpiękniejszy 🩷'],
+ Nadia:['hej! Nadia z Artia — dziś tańczymy dla Marcina! 💃','rytm miasta, rytm serc — raz, dwa, trzy, północ! 🎶','Piotrek i Marcin, ten pokaz jest wasz! 🩷','hip-hop, śnieg i fajerwerki — najlepszy sylwester! ✨'],
+};
+const bubble=document.getElementById('bubble');
+let bubbleUntil=0,nextLineAt=performance.now()+6000,lineQueue=[];
+const usedLines={};
+function say(name,text,hold=6500){
+  bubble.querySelector('.who').textContent=name;
+  bubble.querySelector('.txt').textContent=text;
+  bubble.classList.add('show');
+  bubbleUntil=performance.now()+hold;
+}
+function randomLine(){
+  const names=Object.keys(LINES),name=pick(names);
+  usedLines[name]=usedLines[name]||[];
+  let pool=LINES[name].filter(l=>!usedLines[name].includes(l));
+  if(!pool.length){usedLines[name]=[];pool=LINES[name];}
+  const line=pick(pool);usedLines[name].push(line);
+  if(usedLines[name].length>4)usedLines[name].shift();
+  say(name,line);
+}
+/* ---------- dźwięk WebAudio ---------- */
+let AC=null,master=null,musicGain=null,soundOn=false;
+function initAudio(){
+  if(AC)return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+  musicGain=AC.createGain();musicGain.gain.value=.5;musicGain.connect(master);
+  startAmbient();startMusic();
+}
+function noiseBuffer(){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
+let NB=null;
+function startAmbient(){ // wiatr
+  NB=noiseBuffer();
+  const src=AC.createBufferSource();src.buffer=NB;src.loop=true;
+  const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;
+  const g=AC.createGain();g.gain.value=.035;
+  const lfo=AC.createOscillator();lfo.frequency.value=.07;
+  const lg=AC.createGain();lg.gain.value=.02;lfo.connect(lg);lg.connect(g.gain);
+  src.connect(f);f.connect(g);g.connect(master);src.start();lfo.start();
+}
+const CHORDS=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
+let chordIdx=0;
+function startMusic(){ // delikatna muzyka filmowa: akordy + dzwonki
+  function playChord(){
+    if(!AC)return;
+    const notes=CHORDS[chordIdx%CHORDS.length];chordIdx++;
+    notes.forEach((fr,i)=>{
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=fr;
+      g.gain.setValueAtTime(0,AC.currentTime);
+      g.gain.linearRampToValueAtTime(.055,AC.currentTime+1.6);
+      g.gain.linearRampToValueAtTime(0,AC.currentTime+7.5);
+      o.connect(g);g.connect(musicGain);o.start();o.stop(AC.currentTime+7.6);
+      const bell=AC.createOscillator(),bg=AC.createGain();
+      bell.type='sine';bell.frequency.value=fr*4;
+      bg.gain.setValueAtTime(.018,AC.currentTime+i*.9);
+      bg.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+i*.9+2.4);
+      bell.connect(bg);bg.connect(musicGain);bell.start(AC.currentTime+i*.9);bell.stop(AC.currentTime+i*.9+2.5);
+    });
+    setTimeout(playChord,7000);
+  }
+  playChord();
+}
+function duckMusic(down=true){
+  if(!AC)return;
+  musicGain.gain.cancelScheduledValues(AC.currentTime);
+  musicGain.gain.linearRampToValueAtTime(down?.08:.5,AC.currentTime+1.2);
+}
+function bigBen(times=12){
+  if(!AC||!soundOn)return;
+  for(let i=0;i<times;i++){
+    const t0=AC.currentTime+i*1.55;
+    [164.8,329.6,494,659].forEach((fr,j)=>{
+      const o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=fr*(j===0?1:1.003);
+      g.gain.setValueAtTime(j===0?.5:.16/(j+1),t0);
+      g.gain.exponentialRampToValueAtTime(.0001,t0+2.6);
+      o.connect(g);g.connect(master);o.start(t0);o.stop(t0+2.7);
+    });
+    const src=AC.createBufferSource();src.buffer=NB;
+    const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;
+    const g=AC.createGain();g.gain.setValueAtTime(.12,t0);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+.35);
+    src.connect(f);f.connect(g);g.connect(master);src.start(t0);src.stop(t0+.4);
+  }
+}
+function fwSound(kind){
+  if(!AC||!soundOn)return;
+  const t0=AC.currentTime;
+  if(kind==='whistle'){
+    const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type='sine';o.frequency.setValueAtTime(900,t0);
+    o.frequency.exponentialRampToValueAtTime(2400,t0+1.5);
+    f.type='bandpass';f.frequency.value=1800;
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.07,t0+.25);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);
+    o.connect(f);f.connect(g);g.connect(master);o.start(t0);o.stop(t0+1.7);
+  }else{
+    const src=AC.createBufferSource();src.buffer=NB;
+    const f=AC.createBiquadFilter();f.type='lowpass';
+    f.frequency.setValueAtTime(900,t0);f.frequency.exponentialRampToValueAtTime(90,t0+1.1);
+    const g=AC.createGain();g.gain.setValueAtTime(.55,t0);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+1.4);
+    src.connect(f);f.connect(g);g.connect(master);src.start(t0);src.stop(t0+1.5);
+    for(let i=0;i<14;i++){ // trzaski iskier
+      const s2=AC.createBufferSource();s2.buffer=NB;
+      const f2=AC.createBiquadFilter();f2.type='highpass';f2.frequency.value=3800;
+      const g2=AC.createGain(),tt=t0+.25+Math.random()*1.5;
+      g2.gain.setValueAtTime(.05,tt);g2.gain.exponentialRampToValueAtTime(.0001,tt+.07);
+      s2.connect(f2);f2.connect(g2);g2.connect(master);s2.start(tt);s2.stop(tt+.09);
+    }
+  }
+}
+document.getElementById('soundBtn').onclick=e=>{
+  initAudio();AC.resume();soundOn=!soundOn;
+  master.gain.value=soundOn?.9:0;
+  e.target.textContent=soundOn?'🔇 Wycisz':'🔊 Dźwięk';
+};
+document.getElementById('fsBtn').onclick=()=>{
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(()=>{});
+};
+
+/* ---------- fajerwerki (fizyka cząsteczek) ---------- */
+const FW_MAX=9000;
+const fwGeo=new THREE.BufferGeometry();
+const fwPos=new Float32Array(FW_MAX*3),fwCol=new Float32Array(FW_MAX*3);
+const fwVel=new Float32Array(FW_MAX*3),fwLife=new Float32Array(FW_MAX),fwDrag=new Float32Array(FW_MAX);
+fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3));
+fwGeo.setAttribute('color',new THREE.BufferAttribute(fwCol,3));
+const fwPoints=new THREE.Points(fwGeo,new THREE.PointsMaterial({size:.55,vertexColors:true,transparent:true,opacity:.96,blending:THREE.AdditiveBlending,depthWrite:false}));
+fwPoints.frustumCulled=false;scene.add(fwPoints);
+let fwHead=0;
+const FW_COLORS=[[1,.35,.55],[1,.82,.35],[.45,.9,1],[.65,.5,1],[.5,1,.6],[1,.6,.35],[1,1,1]];
+function fwSpawn(x,y,z,vx,vy,vz,life,col,drag=.12){
+  const i=fwHead;fwHead=(fwHead+1)%FW_MAX;
+  fwPos.set([x,y,z],i*3);fwVel.set([vx,vy,vz],i*3);fwCol.set(col,i*3);
+  fwLife[i]=life;fwDrag[i]=drag;
+}
+const rockets=[];
+function launchRocket(x,z,shape){
+  rockets.push({x,y:1,z,vx:rand(-1.5,1.5),vy:rand(26,33),vz:rand(-1,1),shape:shape||pick(['heart','duck','cucumber','ring','willow','brocade','peony']),
+    col:pick(FW_COLORS),t:0});
+  fwSound('whistle');
+}
+function explode(r){
+  fwSound('boom');
+  const n=r.shape==='brocade'?420:300;
+  for(let i=0;i<n;i++){
+    let vx,vy,vz;const sp=rand(7,15);
+    if(r.shape==='heart'){
+      const t=Math.random()*Math.PI*2,s=rand(.55,1);
+      vx=16*Math.pow(Math.sin(t),3)*s*.62;vy=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s*.62;vz=rand(-1.6,1.6);
+    }else if(r.shape==='ring'){
+      const t=Math.random()*Math.PI*2;vx=Math.cos(t)*sp;vy=Math.sin(t)*sp;vz=rand(-.7,.7);
+    }else if(r.shape==='duck'||r.shape==='cucumber'){
+      const t=Math.random()*Math.PI*2,s=rand(.5,1);
+      vx=Math.cos(t)*sp*.8*s;vy=Math.sin(t)*sp*(r.shape==='duck'?.72:1.25)*s;vz=rand(-1.2,1.2);
+    }else{
+      const th=rand(0,Math.PI*2),ph=Math.acos(rand(-1,1));
+      vx=Math.sin(ph)*Math.cos(th)*sp;vy=Math.cos(ph)*sp;vz=Math.sin(ph)*Math.sin(th)*sp;
+      if(r.shape==='willow'){vx*=.55;vy*=.55;vz*=.55;}
+    }
+    const col=Math.random()<.25?[1,1,1]:r.col;
+    fwSpawn(r.x,r.y,r.z,vx,vy,vz,rand(1.8,r.shape==='willow'?4.6:3.2),col,r.shape==='willow'?.32:.13);
+  }
+  // błysk + odbicie w Wiśle (iskry nisko nad wodą)
+  const flash=new THREE.PointLight(new THREE.Color(r.col[0],r.col[1],r.col[2]),2.6,90);
+  flash.position.set(r.x,r.y,r.z);scene.add(flash);
+  setTimeout(()=>scene.remove(flash),420);
+  for(let i=0;i<60;i++)fwSpawn(r.x+rand(-9,9),.4,-34+rand(-8,8),rand(-.6,.6),rand(.4,1.4),rand(-.6,.6),rand(.8,1.8),r.col,.4);
+}
+let fwShowUntil=0,fwNextLaunch=0;
+function startFireworkShow(seconds=75){
+  fwShowUntil=performance.now()+seconds*1000;fwNextLaunch=0;duckMusic(true);
+  setTimeout(()=>duckMusic(false),seconds*1000);
+}
+/* balony z napisami + pociąg z prezentami */
+const balloons=[];
+for(let i=0;i<14;i++){
+  const b=new THREE.Group();
+  b.add(sph(.85,pick(baubleColors),0,0,0,.9,1.1,.9));
+  b.add(cyl(.02,.02,1.6,0xffffff,0,-1.5,0));
+  b.position.set(rand(-42,42),rand(10,26),rand(-30,10));
+  b.userData={ph:rand(0,9),sp:rand(.25,.6)};
+  scene.add(b);balloons.push(b);
+}
+const train=new THREE.Group();
+train.add(box(6,2.6,2.6,0xc62828,0,1.9,0));train.add(box(2,2.2,2.4,0x37474f,3.6,2.6,0));
+train.add(cyl(.5,.7,1.8,0x263238,2.2,4,0));
+for(let i=0;i<4;i++){const w=box(5,2.2,2.5,pick([0x2e7d6b,0x6a4a9c,0xd98a2b,0x2b6cb0]),-6-i*5.6,1.7,0);train.add(w);
+  train.add(box(1.1,1.1,1.1,pick(baubleColors),-6-i*5.6,3.4,0));}
+for(let i=0;i<12;i++){const wh=cyl(.55,.55,.3,0x222222,4-i*2.3,.55,1.25);wh.rotation.x=Math.PI/2;train.add(wh);}
+train.position.set(-90,0,-24);scene.add(train);
+/* ---------- pora dnia wg zegara ---------- */
+const SKY=[
+ {h:0, sky:0x070d24,fog:0x0a1230,hemi:.34,sun:0,amb:.5},
+ {h:5, sky:0x0a1230,fog:0x101a3d,hemi:.36,sun:0,amb:.55},
+ {h:7, sky:0xf2b183,fog:0xe8b48f,hemi:.62,sun:.55,amb:.75},
+ {h:9, sky:0xa8d4f5,fog:0xc4def2,hemi:.9,sun:1.15,amb:1},
+ {h:15,sky:0x9fcdf2,fog:0xbfd9ee,hemi:.88,sun:1.05,amb:1},
+ {h:17,sky:0xf59a6b,fog:0xe0a37e,hemi:.6,sun:.5,amb:.8},
+ {h:19,sky:0x2a2a5e,fog:0x23234d,hemi:.42,sun:.05,amb:.6},
+ {h:21,sky:0x070d24,fog:0x0a1230,hemi:.34,sun:0,amb:.5},
+ {h:24,sky:0x070d24,fog:0x0a1230,hemi:.34,sun:0,amb:.5},
+];
+const cA=new THREE.Color(),cB=new THREE.Color();
+function skyAt(hourF){
+  let a=SKY[0],b=SKY[SKY.length-1];
+  for(let i=0;i<SKY.length-1;i++)if(hourF>=SKY[i].h&&hourF<SKY[i+1].h){a=SKY[i];b=SKY[i+1];break;}
+  const t=(hourF-a.h)/Math.max(.001,(b.h-a.h));
+  cA.setHex(a.sky);cB.setHex(b.sky);scene.background=cA.lerp(cB,t).clone();
+  cA.setHex(a.fog);cB.setHex(b.fog);scene.fog.color.copy(cA.lerp(cB,t));
+  hemi.intensity=lerp(a.hemi,b.hemi,t);
+  sun.intensity=lerp(a.sun,b.sun,t);
+  return lerp(a.amb,b.amb,t);
+}
+/* ---------- odliczanie i północ ---------- */
+const clockEl=document.getElementById('clock'),dateEl=document.getElementById('dateLine');
+const cdEl=document.getElementById('countdown'),nyEl=document.getElementById('newYear');
+const MONTHS=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+let midnightFiredFor=null,countingSpoken=-1;
+function pad(n){return String(n).padStart(2,'0');}
+function checkMidnight(d){
+  const secsToMidnight=86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds());
+  const isNYE=(d.getMonth()===11&&d.getDate()===31)||!!TEST_TIME;
+  if(isNYE&&secsToMidnight<=60&&secsToMidnight>0){
+    cdEl.style.opacity=1;
+    cdEl.textContent=secsToMidnight;
+    cdEl.style.transform=`scale(${1+ (d.getMilliseconds()/1000)*.12})`;
+    if(secsToMidnight<=10&&countingSpoken!==secsToMidnight){
+      countingSpoken=secsToMidnight;
+      const names=['Ogórczak','Topper','Batty','Piotrek','Marcin','Nadia'];
+      say(names[secsToMidnight%names.length],secsToMidnight+'!',950);
+    }
+  }else cdEl.style.opacity=0;
+  const key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+  if(isNYE&&secsToMidnight<=1&&midnightFiredFor!==key){
+    midnightFiredFor=key;celebrateMidnight(d);
+  }
+  if(d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<3&&midnightFiredFor!==key){
+    midnightFiredFor=key;celebrateMidnight(d);
+  }
+}
+function celebrateMidnight(d){
+  bigBen(12);
+  startFireworkShow(90);
+  const newYear=d.getMonth()===11?d.getFullYear()+1:d.getFullYear();
+  nyEl.querySelector('.year').textContent=(newYear-1)+' → '+newYear;
+  setTimeout(()=>{nyEl.style.opacity=1;},2500);
+  setTimeout(()=>{nyEl.style.opacity=0;},26000);
+  say('Piotrek','Szczęśliwego Nowego Roku, Kaczuszko! Kocham cię! 🦆🩷',8000);
+  applyScene(SCENES[0]);
+  // Batty leci z rakietą-sercem, Topper macha, para się przytula
+  launchRocket(0,-10,'heart');launchRocket(-14,-16,'ring');launchRocket(14,-16,'willow');
+}
+/* ---------- kamera filmowa: płynne przejścia ---------- */
+let camPos=new THREE.Vector3(0,10,40),camLook=new THREE.Vector3(0,4,0);
+let camTargetPos=camPos.clone(),camTargetLook=camLook.clone(),camShotAt=0;
+const SHOTS=[
+ [0,10,40,0,4,0],[-26,7,26,-18,3,4],[26,7,26,18,3,0],[0,16,52,0,5,-8],
+ [-14,5,20,-4,3,6],[16,12,30,6,4,-4],[0,6,24,0,3.4,6],[-34,12,34,-10,5,-14],
+];
+function nextShot(now){
+  const s=pick(SHOTS);
+  camTargetPos.set(s[0]+rand(-3,3),s[1],s[2]);
+  camTargetLook.set(s[3],s[4],s[5]);
+  camShotAt=now+rand(16000,26000);
+}
+
+/* ---------- główna pętla: fizyka + życie postaci ---------- */
+const GRAV=-22;
+let last=performance.now(),elapsed=0,meteorAt=8000,ambientFwAt=20000;
+const startDate=nowDate();
+applyScene(sceneForHour(startDate.getHours()),true);
+nextShot(performance.now());
+function animateCharacter(c,dt,t,act){
+  const p=c.g.userData.parts;
+  const dx=c.tx-c.x,dz=c.tz-c.z,dist=Math.hypot(dx,dz);
+  const dancing=act==='dance'||act==='celebrate';
+  const sleeping=act==='sleep'&&c.name!=='Batty';
+  let moving=false;
+  if(dist>.35&&!sleeping){
+    moving=true;
+    const sp=c.speed*(act==='skate'?1.5:1)*(dist>18?1.7:1);
+    const ax=dx/dist*sp,az=dz/dist*sp;
+    const friction=act==='skate'?.55:3.2; // tarcie: lód śliski, śnieg trzyma
+    c.vx+=(ax-c.vx)*Math.min(1,friction*dt);
+    c.vz+=(az-c.vz)*Math.min(1,friction*dt);
+  }else{
+    c.vx*=Math.max(0,1-3*dt);c.vz*=Math.max(0,1-3*dt);
+    if(!sleeping&&Math.random()<dt*.012&&act!=='celebrate'){ // czasem nowy cel w pobliżu sceny
+      const base=currentScene.pos[c.name];
+      c.tx=clamp(base[0]+rand(-6,6),-42,42);c.tz=clamp(base[1]+rand(-5,5),-20,20);
+    }
+  }
+  c.x+=c.vx*dt;c.z+=c.vz*dt;
+  const speed2d=Math.hypot(c.vx,c.vz);
+  // grawitacja i skoki
+  const groundY=c.fly?6.5+Math.sin(t*1.4+c.phase)*1.1:0;
+  if(c.fly){
+    c.vy+=((groundY-c.y)*2.2-c.vy*1.6)*dt*3;
+  }else{
+    c.vy+=GRAV*dt;
+    if(c.y<=0&&c.vy<0){c.y=0;c.vy=0;
+      if((dancing||act==='celebrate')&&Math.random()<dt*1.4)c.vy=rand(4.5,7);
+      else if(moving&&Math.random()<dt*.25)c.vy=rand(3,5);
+    }
+  }
+  c.y+=c.vy*dt;if(!c.fly&&c.y<0){c.y=0;c.vy=0;}
+  c.g.position.set(c.x,c.y,c.z);
+  if(speed2d>.25){
+    const targetRot=Math.atan2(c.vx,c.vz);
+    let dr=targetRot-c.g.rotation.y;
+    while(dr>Math.PI)dr-=Math.PI*2;while(dr<-Math.PI)dr+=Math.PI*2;
+    c.g.rotation.y+=dr*Math.min(1,7*dt);
+  }
+  // animacja kończyn
+  const swing=sleeping?0:clamp(speed2d/2.4,0,1.4);
+  const w=Math.sin(t*(c.fly?11:8.5)+c.phase);
+  if(p.armL){
+    if(c.name==='Batty'){p.armL.rotation.z=-.25-w*.85;p.armR.rotation.z=.25+w*.85;}
+    else if(dancing&&!moving){p.armL.rotation.z=2.4+Math.sin(t*5+c.phase)*.7;p.armR.rotation.z=-2.4-Math.cos(t*5+c.phase)*.7;}
+    else{p.armL.rotation.x=w*swing;p.armR.rotation.x=-w*swing;
+      p.armL.rotation.z=.14+Math.sin(t*1.7+c.phase)*.06;p.armR.rotation.z=-.14-Math.sin(t*1.7+c.phase)*.06;}
+  }
+  if(p.legL&&!c.fly){p.legL.rotation.x=-w*swing;p.legR.rotation.x=w*swing;}
+  if(p.head){p.head.rotation.y=Math.sin(t*.7+c.phase)*.28;p.head.rotation.z=sleeping?.32:Math.sin(t*1.1+c.phase)*.05;}
+  if(c.g.userData.flame)c.g.userData.flame.scale.y=1+Math.sin(t*9+c.phase)*.22;
+  if(sleeping)c.g.rotation.z=Math.sin(t*.8+c.phase)*.04;else c.g.rotation.z=0;
+  // kołysanie Toppera przy chodzeniu
+  if(c.name==='Topper')c.g.rotation.z=Math.sin(t*6+c.phase)*.09*swing;
+}
+function frame(nowMs){
+  requestAnimationFrame(frame);
+  if(document.hidden){last=nowMs;return;}
+  const dt=Math.min(.05,(nowMs-last)/1000);last=nowMs;elapsed+=dt;
+  const d=nowDate(),hourF=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
+  clockEl.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  dateEl.textContent=d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' • do północy '+
+    pad(Math.floor((86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()))/3600))+':'+
+    pad(Math.floor(((86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()))%3600)/60))+':'+
+    pad((86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()))%60);
+  // zmiana sceny o pełnej godzinie — płynnie, postaci przechodzą same
+  const sc=sceneForHour(d.getHours());
+  if(sc!==currentScene)applyScene(sc);
+  sceneBlend=Math.min(1,sceneBlend+dt/14);
+  // niebo i światła wg zegara (crossfade)
+  const amb=skyAt(hourF);
+  const night=clamp(1-(amb-.5)*2.4,0,1);
+  const sunA=(hourF-6)/12*Math.PI;
+  sun.position.set(Math.cos(sunA)*80,Math.max(4,Math.sin(sunA)*70),38);
+  moon.position.set(-Math.cos(sunA)*95,clamp(-Math.sin(sunA),.15,1)*85,-150);
+  sunBall.position.set(Math.cos(sunA)*150,Math.sin(sunA)*105-6,-170);
+  moonLight.intensity=.42*night;
+  stars.material.opacity=night*.95;
+  heartConst.material.opacity=night*(.55+.45*Math.sin(elapsed*1.6));
+  auroraMat.opacity=night*.34*(0.7+0.3*Math.sin(elapsed*.35));
+  const ap=aurora.geometry.attributes.position;
+  for(let i=0;i<ap.count;i++){const x=auroraBase[i*3];
+    ap.setY(i,auroraBase[i*3+1]+Math.sin(x*.045+elapsed*.8)*5.5);}
+  ap.needsUpdate=true;
+  windowMats.forEach(m=>m.emissiveIntensity=night*1.25);
+  lampBulbs.forEach(m=>m.emissiveIntensity=night*2.2);
+  lampLights.forEach(l=>l.intensity=night*.85);
+  baubles.forEach((m,i)=>m.emissiveIntensity=.65+.75*Math.abs(Math.sin(elapsed*2.4+i)));
+  star.rotation.y+=dt*1.4;star.scale.setScalar(1+Math.sin(elapsed*3)*.14);
+  treeLight.intensity=.7+night*1.1;
+  warm.intensity=.55+night*.9;
+  // postaci
+  const act=currentScene.act;
+  cast.forEach(c=>animateCharacter(c,dt,elapsed,act));
+  // para: serce nad Piotrkiem i Marcinem, spojrzenia na siebie gdy blisko
+  const P=byName('Piotrek'),M=byName('Marcin');
+  coupleHeart.position.set((P.x+M.x)/2,5.6+Math.sin(elapsed*2.2)*.3,(P.z+M.z)/2);
+  coupleHeart.rotation.y=Math.sin(elapsed*.9)*.5;
+  coupleHeart.scale.setScalar(.8+Math.sin(elapsed*3.4)*.1);
+  if(Math.hypot(P.x-M.x,P.z-M.z)<7&&act!=='skate'){
+    P.g.rotation.y+=((Math.atan2(M.x-P.x,M.z-P.z))-P.g.rotation.y)*Math.min(1,2*dt);
+    M.g.rotation.y+=((Math.atan2(P.x-M.x,P.z-M.z))-M.g.rotation.y)*Math.min(1,2*dt);
+  }
+  // karuzela, balony, pociąg
+  carousel.rotation.y+=dt*.45;
+  carouselHorses.forEach((h,i)=>h.position.y=2.2+Math.sin(elapsed*2.6+i*1.3)*.55);
+  balloons.forEach(b=>{b.position.y+=Math.sin(elapsed*b.userData.sp+b.userData.ph)*dt*.8;
+    b.position.x+=Math.sin(elapsed*.22+b.userData.ph)*dt*1.1;b.rotation.z=Math.sin(elapsed*.7+b.userData.ph)*.12;});
+  train.position.x+=dt*7;if(train.position.x>105)train.position.x=-105;
+  train.position.y=Math.abs(Math.sin(elapsed*9))*.06;
+  // śnieg: grawitacja, wiatr, opór
+  const wind=Math.sin(elapsed*.3)*1.5;
+  for(let i=0;i<SNOW;i++){
+    snowVel[i*3]+= (wind-snowVel[i*3])*.25*dt;
+    snowPos[i*3]+=snowVel[i*3]*dt+Math.sin(elapsed*2+i)*dt*.5;
+    snowPos[i*3+1]+=snowVel[i*3+1]*dt;
+    snowPos[i*3+2]+=snowVel[i*3+2]*dt;
+    if(snowPos[i*3+1]<0){snowPos[i*3+1]=55;snowPos[i*3]=rand(-75,75);}
+    if(snowPos[i*3]>80)snowPos[i*3]=-80;if(snowPos[i*3]<-80)snowPos[i*3]=80;
+  }
+  snowGeo.attributes.position.needsUpdate=true;
+  // meteory
+  if(nowMs>meteorAt&&night>.45){spawnMeteor();meteorAt=nowMs+rand(9000,24000);
+    if(Math.random()<.5&&nowMs>bubbleUntil)say(pick(['Ogórczak','Batty','Topper']),'spadająca gwiazda! pomyśl życzenie, Marvvinekk ✨',5200);}
+  for(let i=meteors.length-1;i>=0;i--){const m=meteors[i];m.life+=dt;
+    m.g.position.x+=m.vx*dt;m.g.position.y+=m.vy*dt;
+    if(m.life>3.4){scene.remove(m.g);meteors.splice(i,1);}}
+  // fajerwerki: pokaz o północy + czasem wieczorem
+  const eveningShow=(d.getHours()>=21||d.getHours()<1);
+  if(nowMs<fwShowUntil&&nowMs>fwNextLaunch){
+    launchRocket(rand(-34,34),rand(-30,-6));
+    fwNextLaunch=nowMs+rand(420,1100);
+  }else if(eveningShow&&nowMs>ambientFwAt){
+    launchRocket(rand(-30,30),rand(-28,-8));ambientFwAt=nowMs+rand(14000,30000);
+  }
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.t+=dt;
+    r.vy+=GRAV*.62*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.z+=r.vz*dt;
+    fwSpawn(r.x,r.y,r.z,rand(-.5,.5),rand(-2,-.5),rand(-.5,.5),.55,[1,.85,.5],.2);
+    if(r.vy<4||r.y>52){explode(r);rockets.splice(i,1);}}
+  for(let i=0;i<FW_MAX;i++){
+    if(fwLife[i]<=0)continue;
+    fwLife[i]-=dt;
+    const drag=Math.max(0,1-fwDrag[i]*dt*3);
+    fwVel[i*3]*=drag;fwVel[i*3+2]*=drag;
+    fwVel[i*3+1]=fwVel[i*3+1]*drag+GRAV*.34*dt;
+    fwPos[i*3]+=fwVel[i*3]*dt;fwPos[i*3+1]+=fwVel[i*3+1]*dt;fwPos[i*3+2]+=fwVel[i*3+2]*dt;
+    if(fwLife[i]<=0)fwPos[i*3+1]=-999;
+  }
+  fwGeo.attributes.position.needsUpdate=true;
+  fwGeo.attributes.color.needsUpdate=true;
+  // dialogi powoli, jeden naraz
+  if(nowMs>bubbleUntil){bubble.classList.remove('show');
+    if(nowMs>nextLineAt){randomLine();nextLineAt=nowMs+rand(15000,26000);}}
+  checkMidnight(d);
+  // kamera filmowa: płynny dolly/orbit między ujęciami, bez cięć
+  if(nowMs>camShotAt)nextShot(nowMs);
+  const camBase=currentScene.cam;
+  const orbitA=Math.sin(elapsed*.045)*.16;
+  const desired=new THREE.Vector3(
+    lerp(camTargetPos.x,camBase[0],sceneBlend*.55)+Math.sin(orbitA)*10,
+    lerp(camTargetPos.y,camBase[1],sceneBlend*.55)+Math.sin(elapsed*.11)*1.2,
+    lerp(camTargetPos.z,camBase[2],sceneBlend*.55));
+  camPos.lerp(desired,Math.min(1,dt*.55));
+  const lookDesired=new THREE.Vector3(
+    lerp(camTargetLook.x,(P.x+M.x)/2,.35),lerp(camTargetLook.y,3.6,.5),lerp(camTargetLook.z,(P.z+M.z)/2,.35));
+  camLook.lerp(lookDesired,Math.min(1,dt*.8));
+  camera.position.copy(camPos);camera.lookAt(camLook);
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+// powitanie
+setTimeout(()=>say('Ogórczak','hai :3 Duduś… to nasz 24-godzinny film sylwestrowy. Zostań ze mną cały dzień i całą noc 🥒🩷',8000),2500);
+</script>
+</body></html>
