@@ -337,7 +337,7 @@ h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.025em}
 .reveal2.in{opacity:1;transform:none}
 #postep{height:5px;z-index:130;box-shadow:0 2px 14px rgba(255,93,143,.55)}
 /* Chodzący Ogórczak */
-#og-walker{position:fixed;left:0;top:0;width:128px;z-index:90;pointer-events:none;will-change:transform}
+#og-walker{position:absolute;left:0;top:0;width:128px;z-index:90;pointer-events:none;will-change:transform}
 #plywajacy{position:relative;right:auto;bottom:auto;top:auto;width:128px;height:158px;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;padding:0;pointer-events:auto;cursor:pointer;overflow:visible}
 #plywajacy svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 16px rgba(16,40,26,.30))}
 #plywajacy-dymek{position:absolute;bottom:calc(100% - 18px);left:50%;right:auto;top:auto;transform:translate(-50%,8px) scale(.96);width:max-content;max-width:250px;background:rgba(16,40,26,.94);color:#fdf6dd;font-weight:700;line-height:1.35;border-radius:18px;padding:.72rem 1rem;box-shadow:0 18px 38px rgba(16,40,26,.32);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:3}
@@ -501,7 +501,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   box-shadow:0 2px 0 rgba(255,255,255,.85) inset,0 -14px 28px rgba(7,23,13,.08) inset,0 22px 0 -14px rgba(214,51,108,.20),0 46px 72px rgba(7,23,13,.26),0 12px 24px rgba(7,23,13,.16);
 }
 .og-perch{outline:3px solid rgba(183,243,74,.85);outline-offset:3px;box-shadow:0 0 0 6px rgba(255,79,154,.18),0 40px 70px rgba(7,23,13,.28)!important}
-#og-ground-shadow{position:fixed;left:0;top:0;width:92px;height:24px;border-radius:50%;z-index:89;pointer-events:none;opacity:0;
+#og-ground-shadow{position:absolute;left:0;top:0;width:92px;height:24px;border-radius:50%;z-index:89;pointer-events:none;opacity:0;
   background:radial-gradient(50% 50% at 50% 50%,rgba(7,23,13,.42),rgba(7,23,13,0) 70%);will-change:transform,opacity}
 #og-walker.behind{z-index:0}
 #og-walker.jumping{filter:drop-shadow(0 34px 30px rgba(7,23,13,.30))}
@@ -533,6 +533,25 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
 #og-walker.act-slide #plywajacy{animation:ogSlide .8s ease-in-out 3}
 @keyframes ogSlide{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) translateY(8px)}}
 @media (prefers-reduced-motion:reduce){#og-walker[class*="act-"] #plywajacy{animation:none}}
+
+/* Górny pasek: chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę */
+.nav{transition:transform .38s cubic-bezier(.22,.8,.28,1);will-change:transform}
+.nav.nav-schowana{transform:translateY(calc(-100% - 28px));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
+
+/* ===== Świat 3D v2: karty-bryły z widoczną grubością, Ogórczak za krawędzią ===== */
+.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item{
+  box-shadow:0 3px 0 #e8f3d8,0 7px 0 #cfe6ae,0 11px 0 #a9cf83,0 15px 0 #7fb45e,0 20px 0 rgba(46,125,67,.55),0 34px 54px rgba(7,23,13,.28),0 10px 20px rgba(7,23,13,.16);
+  border-bottom:3px solid rgba(46,125,67,.45);
+}
+.event-card:hover,.fact:hover,.game-card:hover,.g-card:hover,.dict-card:hover{
+  box-shadow:0 5px 0 #f3e8d8,0 10px 0 #f6c9da,0 15px 0 #efa8c4,0 20px 0 #e57ba6,0 26px 0 rgba(214,51,108,.45),0 48px 76px rgba(7,23,13,.30),0 14px 26px rgba(7,23,13,.18);
+}
+#plywajacy{transition:clip-path .5s cubic-bezier(.22,.8,.28,1)}
+#og-walker.behind{z-index:90} /* karta zasłania go przez clip-path, nie przez z-index całej strony */
+#og-walker.on-card{filter:drop-shadow(0 10px 10px rgba(7,23,13,.35))}
+@media (prefers-reduced-motion:reduce){#plywajacy{transition:none}}
+body{position:relative}
 </style>
 </head>
 <body>
@@ -1510,7 +1529,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   });
 
   /* Ogórczak wie, że Marcin jest po drugiej stronie ekranu */
-  var pointer={x:window.innerWidth/2,y:window.innerHeight/2,seen:false,lastMove:Date.now(),lastX:0,lastY:0,lastT:0};
+  var pointer={x:window.innerWidth/2,y:window.innerHeight/2,docX:window.innerWidth/2,docY:window.innerHeight/2,seen:false,lastMove:Date.now(),lastX:0,lastY:0,lastT:0};
   var lastAware=0,lastScrollY=window.scrollY,lastScrollT=Date.now(),wasAway=false;
   walker.dataset.lookX='0'; walker.dataset.lookY='0'; walker.dataset.peek='0';
   function aware(tekst,cooldown){
@@ -1540,7 +1559,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     var dt=Math.max(16,now-(pointer.lastT||now));
     var vx=(ev.clientX-pointer.lastX)/dt, vy=(ev.clientY-pointer.lastY)/dt;
     var speed=Math.hypot(vx,vy);
-    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.seen=true; pointer.lastMove=now;
+    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.docX=ev.clientX+window.scrollX; pointer.docY=ev.clientY+window.scrollY; pointer.seen=true; pointer.lastMove=now;
     var dist=updateLook();
     /* Marcin ucieka kursorem, gdy Ogórczak jest blisko */
     if(dist<190 && speed>1.15){
@@ -1551,7 +1570,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     pointer.lastX=ev.clientX; pointer.lastY=ev.clientY; pointer.lastT=now;
   },{passive:true});
   document.addEventListener('pointerdown',function(ev){
-    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.seen=true; pointer.lastMove=Date.now(); updateLook();
+    pointer.x=ev.clientX; pointer.y=ev.clientY; pointer.docX=ev.clientX+window.scrollX; pointer.docY=ev.clientY+window.scrollY; pointer.seen=true; pointer.lastMove=Date.now(); updateLook();
     if(!ev.target.closest('#og-walker')) aware('o, stuknąłeś w szybę? ja też stukam, Duduś 🥒👀',16000);
   },{passive:true});
   document.addEventListener('mouseleave',function(){
@@ -1582,10 +1601,11 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     walker.dataset.spin=String(Date.now());
   });
 
-  var pos={x:window.innerWidth-150,y:window.innerHeight*.62};
+  var pos={x:window.innerWidth-150,y:window.scrollY+window.innerHeight*.62}; /* koordynaty dokumentu, nie ekranu */
   var target={x:pos.x,y:pos.y};
   var facing=1, ostatniaSekcja='', idleSince=Date.now();
   function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+  var ogApproachAt=Date.now()+16000;
   function computeTarget(){
     var nowScroll=Date.now(), scrollDt=Math.max(16,nowScroll-lastScrollT);
     var scrollSpeed=Math.abs(window.scrollY-lastScrollY)/scrollDt;
@@ -1594,24 +1614,25 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     var max=document.documentElement.scrollHeight-window.innerHeight;
     var p=max>0?clamp(window.scrollY/max,0,1):0;
     var pasek=document.getElementById('postep'); if(pasek)pasek.style.width=(p*100)+'%';
-    var w=walker.offsetWidth||128, h=walker.offsetHeight||158;
-    var margin=window.innerWidth<760?4:18;
-    /* Segmenty: Ogórczak przechodzi z prawej na lewą i z powrotem w miarę przewijania */
-    var seg=Math.floor(p*6);
-    var segP=(p*6)-seg;
-    var fromRight=(seg%2===0);
-    var leftX=margin, rightX=window.innerWidth-w-margin;
-    var ease=segP<.18?0:(segP>.82?1:(segP-.18)/.64);
-    ease=ease*ease*(3-2*ease);
-    target.x=fromRight ? rightX+(leftX-rightX)*ease : leftX+(rightX-leftX)*ease;
-    target.y=window.innerHeight*(.16+.58*p);
-    target.y=clamp(target.y,86,Math.max(86,window.innerHeight-h-14));
+    /* Ogórczak NIE przesuwa się z ekranem: zostaje tam, gdzie był na stronie.
+       Czasem sam podchodzi z tamtej strony, gdzie został (z góry albo z dołu dokumentu). */
+    var h=walker.offsetHeight||168, w=walker.offsetWidth||118;
+    var viewTop=window.scrollY, viewBottom=window.scrollY+window.innerHeight;
+    var daleko=pos.y+h<viewTop-260 || pos.y>viewBottom+260;
+    if(daleko && ogMode==='follow' && !ogSleeping && Date.now()>ogApproachAt){
+      ogApproachAt=Date.now()+24000+Math.random()*26000; /* czasem zostaje tam, gdzie był */
+      var zGory=pos.y+h<viewTop;
+      target.x=clamp(pos.x,10,window.innerWidth-w-10);
+      target.y=zGory ? viewTop+120 : viewBottom-h-90;
+      ogTempo=1.5+Math.random()*.8; /* biegnie do Marcina */
+      pokaz(zGory?'czekaj, Duduś! biegnę do ciebie z góry strony 🥒💨':'jestem tu na dole, misiaczku! już do ciebie podchodzę 🥒💨',3600);
+    }
     var srodek=window.scrollY+window.innerHeight/2, biezaca='';
     sekcje.forEach(function(x){ var el=document.getElementById(x[0]); if(el&&el.offsetTop<=srodek)biezaca=x[0]; });
     if(biezaca&&biezaca!==ostatniaSekcja){
       ostatniaSekcja=biezaca;
       var wpis=sekcje.filter(function(x){return x[0]===biezaca;})[0];
-      if(wpis && window.scrollY>240){ pokaz(wpis[1],3400); hop(); }
+      if(wpis && window.scrollY>240 && Math.abs(pos.y-srodek)<window.innerHeight){ pokaz(wpis[1],3400); hop(); }
     }
   }
   /* Dymek myślowy: Ogórczak widzi, na czym Marcin skupił kursor */
@@ -1664,9 +1685,10 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     }
     return card?'karta':'';
   }
+  var thoughtKeyShown='';
   document.addEventListener('pointermove',function(ev){
     var now=Date.now();
-    if(now-lastFromPoint<380) return;
+    if(now-lastFromPoint<140) return;
     lastFromPoint=now;
     var el=document.elementFromPoint(ev.clientX,ev.clientY);
     var key=hoverKeyFor(el);
@@ -1675,37 +1697,51 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   setInterval(function(){
     if(document.hidden||muted||ogSleeping) return;
     var now=Date.now();
-    if(hoverKey && now-hoverSince>2200 && now-lastThought>17000 && Math.random()<.75){
-      lastThought=now; hoverSince=now;
-      showThought(thoughtFor(hoverKey));
+    /* Jeden dymek myślowy: po zatrzymaniu kursora (~750 ms) jego treść zmienia się
+       na myśl o elemencie, na który Marcin patrzy; trwa, dopóki kursor tam jest. */
+    if(hoverKey && now-hoverSince>750){
+      if(thoughtKeyShown!==hoverKey){
+        thoughtKeyShown=hoverKey; lastThought=now;
+        dymek.classList.remove('show');
+        showThought(thoughtFor(hoverKey));
+      } else if(thoughtEl && thoughtEl.classList.contains('show')){
+        clearTimeout(thoughtTimer);
+        thoughtTimer=setTimeout(function(){ thoughtEl.classList.remove('show'); thoughtKeyShown=''; },2600);
+      }
+    } else if(!hoverKey && thoughtKeyShown){
+      thoughtKeyShown='';
+      if(thoughtEl) thoughtEl.classList.remove('show');
     }
-  },2600);
+  },250);
 
   /* ===== Trójwymiarowy świat Ogórczaka: chowanie za kartami, wynurzanie pyszczka, skoki między kafelkami ===== */
   var ogShadow=document.getElementById('og-ground-shadow');
   var ogMode='follow', ogModeUntil=0, ogNextAct=Date.now()+7000, ogCard=null, ogSide=1, ogPeekOut=false, ogLastAct='';
-  var ogJump=null, ogSleeping=false, ogLastScrollAct=window.scrollY, ogTempo=1, ogActBag=null;
+  var ogJump=null, ogSleeping=false, ogHidePhase=0, ogHideCard=null, ogWalkCard=null, ogLastScrollAct=window.scrollY, ogTempo=1, ogActBag=null;
   walker.dataset.state='follow';
   function visibleCards(){
     var out=[];
     document.querySelectorAll('.event-card,.fact,.game-card,.g-card,.dict-card,.kronika li,.t-item').forEach(function(el){
       var r=el.getBoundingClientRect();
-      if(r.width>90 && r.height>60 && r.bottom>120 && r.top<window.innerHeight-90 && r.right>40 && r.left<window.innerWidth-40) out.push({el:el,r:r});
+      if(r.width>90 && r.height>60 && r.bottom>120 && r.top<window.innerHeight-90 && r.right>40 && r.left<window.innerWidth-40)
+        out.push({el:el,r:{left:r.left+window.scrollX,right:r.right+window.scrollX,top:r.top+window.scrollY,bottom:r.bottom+window.scrollY,width:r.width,height:r.height}});
     });
     return out;
   }
   function clearPerch(){ document.querySelectorAll('.og-perch').forEach(function(e){e.classList.remove('og-perch');}); }
   function endAct(){
     ogMode='follow'; walker.dataset.state='follow'; ogCard=null; ogJump=null; ogPeekOut=false;
-    walker.classList.remove('behind','jumping'); walker.className=walker.className.replace(/\bact-\w+/g,'').trim(); clearPerch(); ogTempo=.8+Math.random()*.7;
+    walker.classList.remove('behind','jumping','on-card'); btn.style.clipPath=''; walker.className=walker.className.replace(/\bact-\w+/g,'').trim(); clearPerch(); ogTempo=.8+Math.random()*.7;
     if(ogShadow) ogShadow.style.opacity='0';
-    ogNextAct=Date.now()+5500+Math.random()*9000;
+    ogNextAct=Date.now()+3200+Math.random()*4200;
     computeTarget();
   }
   function startAct(){
     if(reduced || document.hidden || ogSleeping) return;
+    var vhTop=window.scrollY-240, vhBot=window.scrollY+window.innerHeight+240;
+    if(pos.y<vhTop || pos.y>vhBot){ ogNextAct=Date.now()+4000; computeTarget(); return; }
     var cards=visibleCards(); if(!cards.length) return;
-    if(!ogActBag) ogActBag=shuffleBag(['hide','jump','perch','dance','stretch','spin','yawn','chase','slide','sit','knock','wave','hide','jump'],3);
+    if(!ogActBag) ogActBag=shuffleBag(['hide','jump','perch','walkcard','hide','jump','walkcard','dance','chase','sit','knock','wave','hide','jump','perch'],3);
     var act=ogActBag(); ogLastAct=act;
     ogTempo=.65+Math.random()*1.05; /* zmienne tempo życia */
     walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
@@ -1713,14 +1749,16 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     var c=cards[Math.floor(Math.random()*cards.length)];
     ogCard=c.el; c.el.classList.add('og-perch');
     if(act==='hide'){
-      ogMode='hide'; walker.dataset.state='hide'; ogModeUntil=Date.now()+6500; ogPeekOut=false;
+      ogMode='hide'; walker.dataset.state='hide'; ogModeUntil=Date.now()+11000; ogPeekOut=false; ogHidePhase=1; ogHideCard=c.r;
       ogSide=(c.r.left+c.r.width/2<window.innerWidth/2)?-1:1; /* wynurza się od bliższej krawędzi ekranu */
-      target.x=ogSide<0 ? c.r.left-w*.30 : c.r.right-w*.70;
-      target.y=clamp(c.r.top+Math.min(30,c.r.height*.18),86,window.innerHeight-h-10);
+      /* Ciało za kartą: środek Ogórczaka schowany za krawędzią karty, wystaje tylko pyszczek */
+      target.x=ogSide<0 ? c.r.left-w*.78 : c.r.right-w*.22;
+      target.y=c.r.top+Math.min(46,c.r.height*.22);
+      pokaz('chowam się za kafelkiem, Duduś… znajdź mnie 👀🥺',3200);
     } else if(act==='perch'){
       ogMode='perch'; walker.dataset.state='perch'; ogModeUntil=Date.now()+5200;
       target.x=clamp(c.r.left+c.r.width*(.25+Math.random()*.5)-w/2,4,window.innerWidth-w-4);
-      target.y=clamp(c.r.top-h+26,80,window.innerHeight-h-10);
+      target.y=c.r.top-h+26;
       pokaz('stoję na twoim kafelku, Duduś 🥒 widzę cię z góry 👀🩷',3400);
     } else if(act!=='jump'){
       ogMode='act'; walker.dataset.state=act; ogModeUntil=Date.now()+3400+Math.random()*2600;
@@ -1736,18 +1774,25 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         knock:'stuk stuk dziobem w szybę. słyszysz mnie, Duduś? 👀',
         wave:'macham do ciebie, heloo Duduś 👋🩷'
       };
-      if(act==='sit'){ target.x=clamp(c.r.left+c.r.width*(.3+Math.random()*.4)-w/2,4,window.innerWidth-w-4); target.y=clamp(c.r.top-h+34,80,window.innerHeight-h-10); }
-      else if(act==='slide'){ target.x=clamp(pos.x+(Math.random()<.5?-260:260),4,window.innerWidth-w-4); target.y=clamp(window.innerHeight-h-16,80,window.innerHeight-h-10); }
-      else if(act==='chase'){ target.x=clamp(pointer.x-w/2+(Math.random()*120-60),4,window.innerWidth-w-4); target.y=clamp(pointer.y-h*.7,80,window.innerHeight-h-10); }
+      if(act==='sit'){ target.x=clamp(c.r.left+c.r.width*(.3+Math.random()*.4)-w/2,4,window.innerWidth-w-4); target.y=c.r.top-h+34; }
+      else if(act==='slide'){ target.x=clamp(pos.x+(Math.random()<.5?-260:260),4,window.innerWidth-w-4); target.y=window.scrollY+window.innerHeight-h-16; }
+      else if(act==='chase'){ target.x=clamp(pointer.x-w/2+(Math.random()*120-60),4,window.innerWidth-w-4); target.y=pointer.docY-h*.7; }
       else if(act==='knock'){ knock(actTeksty.knock); }
       else if(act==='wave'){ walker.classList.add('waving'); setTimeout(function(){walker.classList.remove('waving');},1700); }
       if(act!=='knock') pokaz(actTeksty[act]||nextZaczepka(),3400);
       if(act==='dance') hearts();
+    } else if(act==='walkcard'){
+      ogMode='walkcard'; walker.dataset.state='walkcard'; ogModeUntil=Date.now()+14000;
+      var dir=Math.random()<.5?1:-1;
+      ogWalkCard={r:c.r,dir:dir,phase:1};
+      target.x=clamp(dir>0?c.r.left+8:c.r.right-w-8,4,window.innerWidth-w-4);
+      target.y=c.r.top-h+30;
+      pokaz('chodzę po twoim kafelku, misiaczku 🥒 patrz, nie spadam! 😂🩷',3400);
     } else {
       var c2=cards[Math.floor(Math.random()*cards.length)];
       var from={x:pos.x,y:pos.y};
       var to={x:clamp(c2.r.left+c2.r.width*(.3+Math.random()*.4)-w/2,4,window.innerWidth-w-4),
-              y:clamp(c2.r.top-h+26,80,window.innerHeight-h-10)};
+              y:c2.r.top-h+26};
       if(Math.hypot(to.x-from.x,to.y-from.y)<140){ endAct(); return; }
       ogMode='jump'; walker.dataset.state='jump'; walker.classList.add('jumping');
       ogJump={from:from,to:to,start:Date.now(),dur:950,groundY:Math.max(from.y,to.y)+h-16};
@@ -1788,35 +1833,63 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
         target.x=ogJump.to.x; target.y=ogJump.to.y;
         walker.classList.remove('jumping'); hop(); hearts();
         pokaz('wylądowałem! złap mnie, Duduś 🥺👉👈🩷',3200);
-        ogMode='perch'; walker.dataset.state='perch'; ogModeUntil=now+4200; ogJump=null;
+        ogMode='perch'; walker.dataset.state='perch'; ogModeUntil=now+4200; ogJump=null; walker.classList.add('on-card');
         if(ogShadow) ogShadow.style.opacity='0';
       }
       return true;
     }
-    if(ogMode==='hide'){
-      var distToTarget=Math.hypot(target.x-pos.x,target.y-pos.y);
-      if(distToTarget<26) walker.classList.add('behind'); /* naprawdę za kartą 3D */
+    if(ogMode==='walkcard' && ogWalkCard){
+      var wW=walker.offsetWidth||118, hW=walker.offsetHeight||168;
+      if(ogWalkCard.phase===1){
+        /* najpierw podchodzi do kafelka po stronie, potem wchodzi na wierzch */
+        if(Math.hypot(target.x-pos.x,target.y-pos.y)<16){
+          ogWalkCard.phase=2; walker.classList.add('on-card'); hop();
+          target.x=clamp(ogWalkCard.dir>0?ogWalkCard.r.right-wW-8:ogWalkCard.r.left+8,4,window.innerWidth-wW-4);
+          target.y=ogWalkCard.r.top-hW+30;
+        } else if(now>ogModeUntil){ endAct(); }
+        return false;
+      }
+      /* chodzi po wierzchu karty; po dojściu do końca siada na krawędzi */
+      if(Math.hypot(target.x-pos.x,target.y-pos.y)<14){
+        ogMode='perch'; walker.dataset.state='perch'; ogModeUntil=now+3600;
+        pokaz('doszedłem! siadam na krawędzi i patrzę na ciebie, Duduś 🥺🩷',3200); hop();
+      } else if(now>ogModeUntil){ endAct(); }
+      return false;
+    }
+    if(ogMode==='hide' && ogHideCard){
+      var wH=walker.offsetWidth||118;
       var r=walker.getBoundingClientRect();
       var pd=Math.hypot(pointer.x-(r.left+r.width/2),pointer.y-(r.top+r.height*.4));
-      var watching=pointer.seen && pd<300 && (now-pointer.lastMove<5000);
-      if(walker.classList.contains('behind')){
-        if(watching && !ogPeekOut){
-          /* Marcin patrzy — słodko wynurza pyszczek zza krawędzi */
+      var watching=pointer.seen && pd<340 && (now-pointer.lastMove<6000);
+      if(ogHidePhase===1){
+        /* Najpierw idzie/biegnie obok kafelka, w pełni widoczny */
+        target.x=ogSide<0 ? ogHideCard.left-wH-14 : ogHideCard.right+14;
+        target.y=ogHideCard.top+Math.min(46,ogHideCard.height*.22);
+        btn.style.clipPath='';
+        if(Math.hypot(target.x-pos.x,target.y-pos.y)<18){ ogHidePhase=2; }
+      } else {
+        /* Potem wchodzi za kafelek: karta zasłania go stopniowo, w miarę wchodzenia */
+        var behindX=ogSide<0 ? ogHideCard.left-wH*.80 : ogHideCard.right-wH*.20;
+        target.x=ogPeekOut ? (ogSide<0?ogHideCard.left-wH*.58:ogHideCard.right-wH*.42) : behindX;
+        target.y=ogHideCard.top+Math.min(46,ogHideCard.height*.22);
+        var overlap=ogSide<0 ? clamp((pos.x+wH-ogHideCard.left)/wH,0,1) : clamp((ogHideCard.right-pos.x)/wH,0,1);
+        var cut=Math.round(overlap*100);
+        btn.style.clipPath=ogSide<0 ? 'inset(0 '+cut+'% 0 0)' : 'inset(0 0 0 '+cut+'%)';
+        walker.classList.toggle('behind',overlap>.25);
+        if(watching && !ogPeekOut && overlap>.55){
           ogPeekOut=true;
-          pos.x+=ogSide<0?-30:30;
-          pokaz(Math.random()<.5?'widzisz mnie, Duduś? 👀🥺 tylko pyszczek… reszta jest twoja 😏🩷':'buu! zaglądam, czy się na mnie patrzysz, kaczkuuu 🦆🩷',3600);
+          pokaz(Math.random()<.5?'widzisz mnie, Duduś? 👀🥺 tylko pyszczek… reszta jest twoja 😏🩷':'buu! zaglądam zza kafelka, czy się na mnie patrzysz, kaczkuuu 🦆🩷',3600);
           hop();
         } else if(!watching && ogPeekOut){
-          ogPeekOut=false; pos.x+=ogSide<0?30:-30; /* Marcin nie patrzy — chowa się z powrotem */
+          ogPeekOut=false;
         }
-        if(watching && pd<150 && Math.random()<.012){
-          /* kursor bardzo blisko: wyskakuje z zaczepką */
-          walker.classList.remove('behind'); hop(); hearts();
-          knock('mam cię, misiaczku! nie schowasz się za ekranem 😏🩷');
+        if(watching && pd<140 && Math.random()<.02){
+          btn.style.clipPath=''; walker.classList.remove('behind'); hop(); hearts();
+          knock('mam cię, misiaczku! wyskakuję zza kafelka 😏🩷');
           endAct(); return false;
         }
       }
-      if(now>ogModeUntil){ pokaz('wychodzę, bo tęsknię za tobą, Duduś 🥺🩷',3000); endAct(); }
+      if(now>ogModeUntil){ btn.style.clipPath=''; pokaz('wychodzę zza kafelka, bo tęsknię za tobą, Duduś 🥺🩷',3000); endAct(); }
       return false;
     }
     if(ogMode==='perch'){
@@ -1826,8 +1899,8 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     if(ogMode==='act'){
       if(walker.dataset.state==='chase' && pointer.seen){
         var ww=walker.offsetWidth||118, hh=walker.offsetHeight||168;
-        target.x=clamp(pointer.x-ww/2,4,window.innerWidth-ww-4);
-        target.y=clamp(pointer.y-hh*.72,80,window.innerHeight-hh-10);
+        target.x=clamp(pointer.docX-ww/2,4,window.innerWidth-ww-4);
+        target.y=pointer.docY-hh*.72;
         if(Math.hypot(target.x-pos.x,target.y-pos.y)<36 && Math.random()<.02){ hearts(); pokaz('złapałem twój kursor, Duduś 😏🩷 teraz wytulenie!',3200); endAct(); }
       }
       if(now>ogModeUntil){ walker.className=walker.className.replace(/\bact-\w+/g,'').trim(); endAct(); }
@@ -1838,8 +1911,8 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   function frame(){
     if(reduced){
       var w=walker.offsetWidth||128,h=walker.offsetHeight||158;
-      walker.style.transform='translate('+(window.innerWidth-w-14)+'px,'+(window.innerHeight-h-14)+'px)';
-      window.__ogPos={x:window.innerWidth-w-14,y:window.innerHeight-h-14};
+      walker.style.transform='translate('+(window.innerWidth-w-14)+'px,'+(window.scrollY+window.innerHeight-h-14)+'px)';
+      window.__ogPos={x:window.innerWidth-w-14,y:window.scrollY+window.innerHeight-h-14};
       requestAnimationFrame(frame); return;
     }
     var ogHandled=ogBehaviorTick(Date.now());
@@ -1867,7 +1940,7 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
   }
   var ticking=false;
   document.addEventListener('scroll',function(){
-    if(!ticking){ ticking=true; requestAnimationFrame(function(){ if(ogMode!=='follow' && ogMode!=='jump' && Math.abs(window.scrollY-ogLastScrollAct)>60){ endAct(); } ogLastScrollAct=window.scrollY; if(ogMode==='follow') computeTarget(); ticking=false; }); }
+    if(!ticking){ ticking=true; requestAnimationFrame(function(){ if(ogMode==='jump' && Math.abs(window.scrollY-ogLastScrollAct)>400){ endAct(); } ogLastScrollAct=window.scrollY; computeTarget(); ticking=false; }); }
   },{passive:true});
   window.addEventListener('resize',computeTarget);
   computeTarget(); pos.x=target.x; pos.y=target.y;
@@ -2017,6 +2090,25 @@ h2{background:linear-gradient(92deg,#07170d 35%,#1e7a3c 68%,#d6336c);-webkit-bac
     }
     requestAnimationFrame(animate);
   })();
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav'); if(!nav)return;
+  var lastY=window.scrollY||0, ticking=false;
+  function update(){
+    ticking=false;
+    var y=Math.max(0,window.scrollY||0);
+    if(y<=100){ nav.classList.remove('nav-schowana'); }
+    else if(y>lastY+4){ nav.classList.add('nav-schowana'); }
+    else if(y<lastY-4){ nav.classList.remove('nav-schowana'); }
+    lastY=y;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  },{passive:true});
+  update();
 })();
 </script>
 </body>
