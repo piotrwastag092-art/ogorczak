@@ -2046,16 +2046,23 @@ img{content-visibility:auto}
   }
 
   /* ===== Akcent noworoczny/sylwestrowy: tylko 31.12 i 1.01 (data lokalna) =====
-     Test podglądu: ?sylwester=1 (niewidoczny na stronie). Raz na wizytę. */
+     Test podglądu: ?sylwester=1 (niewidoczny na stronie).
+     Włącza się za KAŻDYM zjechaniem na sam dół strony (bez blokady
+     raz na wizytę / sessionStorage); zabezpieczenie przed zapętleniem:
+     podczas animacji nie startuje ponownie, a po zakończeniu trzeba
+     wyjechać z dołu strony i wrócić (krótki cooldown). */
   var sylParams=new URLSearchParams(window.location.search);
   var sylNow=new Date();
   var sylIsDay=(sylNow.getMonth()===11&&sylNow.getDate()===31)||(sylNow.getMonth()===0&&sylNow.getDate()===1);
   var sylTest=sylParams.get('sylwester')==='1';
   var sylActive=sylIsDay||sylTest;
   var sylFromYear=sylNow.getMonth()===0?sylNow.getFullYear()-1:sylNow.getFullYear();
-  var sylDone=false;
-  try{ sylDone=sessionStorage.getItem('og-sylwester-'+sylFromYear)==='1' && !sylTest; }catch(e){}
+  var sylArmed=true, sylCooldownUntil=0, sylWasAtBottom=false;
   var sylPhase='', sylPhaseAt=0, sylBottomSince=0, sylScrollTween=null;
+  function sylIsActiveNow(){
+    var d=new Date();
+    return sylTest||((d.getMonth()===11&&d.getDate()===31)||(d.getMonth()===0&&d.getDate()===1));
+  }
   var sylCanvas=document.getElementById('syl-canvas');
   var sylOverlay=document.getElementById('syl-overlay');
   /* Dźwięk fajerwerek generowany WebAudio (bez plików zewnętrznych);
@@ -2270,8 +2277,8 @@ img{content-visibility:auto}
   }
   var sylSkipBtn=document.getElementById('syl-skip');
   function sylFinish(){
-    sylPhase=''; sylDone=true; sylScrollTween=null;
-    try{ sessionStorage.setItem('og-sylwester-'+sylFromYear,'1'); }catch(e){}
+    sylPhase=''; sylScrollTween=null;
+    sylArmed=false; sylCooldownUntil=Date.now()+8000; sylBottomSince=0;
     walker.classList.remove('syl-wave','syl-pull','syl-look','syl-bye','waving');
     walker.dataset.sylWave='0'; walker.dataset.sylStop=''; walker.dataset.sylFuse='';
     if(sylSkipBtn) sylSkipBtn.classList.remove('on');
@@ -2306,8 +2313,8 @@ img{content-visibility:auto}
     }
   }
   function sylStart(){
-    if(sylDone||sylPhase||!sylActive) return;
-    sylDone=true; /* raz na wizytę, nawet gdyby przerwano */
+    if(sylPhase||!sylArmed||Date.now()<sylCooldownUntil||!sylIsActiveNow()) return;
+    sylArmed=false; /* ponowne uzbrojenie dopiero po wyjechaniu z dołu i powrocie */
     ogSleeping=false; walker.classList.remove('sleeping');
     btn.style.clipPath=''; walker.classList.remove('behind','jumping','on-card');
     walker.className=walker.className.replace(/\bact-\w+/g,'').trim();
@@ -2353,6 +2360,7 @@ img{content-visibility:auto}
         return false;
       }
       target.x=centerX; target.y=floorTop; sylSay('walk',now);
+      ogTempo=distC>1400?3.2:(distC>700?2.2:1.15); /* daleko = przybiega fizycznie */
       if(distC<18||now-sylPhaseAt>20000){
         pos.x=centerX; pos.y=floorTop;
         sylPhase='look'; sylPhaseAt=now; sylLineIdx=0; sylLineAt=0;
@@ -2454,17 +2462,29 @@ img{content-visibility:auto}
     return false;
   }
 
-  /* Marcin przewinął do samego dołu -> po krótkiej chwili zaczyna się akcent */
-  if(sylActive&&!sylDone){
+  /* Marcin przewinął do samego dołu -> po krótkiej chwili zaczyna się akcent.
+     Za każdym razem: po zakończeniu trzeba wyjechać z dołu i wrócić.
+     Próg dołu jest szeroki (stopka/zielony pas widoczny), bo dokładne
+     max-10 bywa nieosiągalne przez content-visibility, zoom i mobile. */
+  if(sylActive){
     setInterval(function(){
-      if(document.hidden||sylPhase||sylDone) return;
-      var max=document.documentElement.scrollHeight-window.innerHeight;
-      var atBottom=max>200&&window.scrollY>=max-10;
-      if(atBottom){
+      if(document.hidden) return;
+      var docH=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);
+      var remaining=docH-(window.scrollY+window.innerHeight);
+      var footer=document.querySelector('footer');
+      var footerVisible=footer&&footer.getBoundingClientRect().top<window.innerHeight-40;
+      var atBottom=docH>window.innerHeight+200&&(remaining<=340||footerVisible);
+      var awayFromBottom=remaining>700&&!footerVisible;
+      if(awayFromBottom&&!sylPhase&&Date.now()>=sylCooldownUntil){
+        sylArmed=true; /* wyjechał z dołu -> następny zjazd znów włącza animację */
+      }
+      if(sylPhase) { sylBottomSince=0; return; }
+      if(atBottom&&sylArmed&&sylIsActiveNow()){
         if(!sylBottomSince) sylBottomSince=Date.now();
-        else if(Date.now()-sylBottomSince>1300) sylStart();
+        else if(Date.now()-sylBottomSince>900) sylStart();
       } else sylBottomSince=0;
-    },300);
+      sylWasAtBottom=atBottom;
+    },250);
     /* Marcin przejmuje przewijanie = koniec tweenu, animacja toczy się dalej */
     document.addEventListener('wheel',function(){ sylScrollTween=null; },{passive:true});
     document.addEventListener('touchmove',function(){ sylScrollTween=null; },{passive:true});
