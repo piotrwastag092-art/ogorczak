@@ -83,8 +83,8 @@ const P=[
 {id:"dom-serce",land:-1,dx:0,dz:0,icon:"🏠",kind:"home",planet:0x7ed957,R:13,sit:"koc i kakao w Domu",
  title:"Dom — Marywilska 60D, Miasto Moje",when:"Żerań, Białołęka · serce świata · wspólne mieszkanko to marzenie i plan",
  img:"mylove-czarny-kot",ogor:true,
- txt:"To serce całego świata, Duduś: moja okolica, Marywilska 60D na osiedlu Miasto Moje, warszawski Żerań. Białe i szare bloki z żółtymi akcentami, balkony, zielone dziedzińce, alejki i place zabaw, obok Kanał Żerański i Park Żerański. A moje marzenie? Żeby w tym ciepłym świetle okna był kiedyś nasz wspólny dom: koc, kakao, jedzonko, kot i drapak — i my bez pożegnań na dobranoc. Usiądź tu ze mną, Kotek. A pod blokiem jest przekrój mieszkania: salon, kuchnia, sypialnia i łazienka, jak u mnie w środku.",
- say:"Marywilska 60D, Duduś — tu mieszkam. Koc, kakao i ty obok, tak ma wyglądać nasz dom 🥺🩷"},
+ txt:"To serce całego świata, Duduś: moja okolica, Marywilska 60D na osiedlu Miasto Moje, warszawski Żerań. Mieszkam na parterze i mam mały, prostokątny taras. Białe i szare bloki z żółtymi akcentami, balkony, zielone dziedzińce, alejki i place zabaw, obok Kanał Żerański i Park Żerański. W środku: prosty przedpokój, salon, kuchnia, sypialnia i łazienka. Ogórczak siedzi w salonie na kanapie, obok kremowego pluszowego misia — symbolu tego domu. Ty tu bywasz, Kotek, choć tu nie mieszkasz, a dom brzmi muzyką, czajnikiem i telewizją. A moje marzenie? Żeby w tym ciepłym świetle okna był kiedyś nasz wspólny dom: koc, kakao, jedzonko, kot i drapak — i my bez pożegnań na dobranoc. Usiądź tu ze mną.",
+ say:"Marywilska 60D, parter, Duduś — siedzę na kanapie obok kremowego misia. Włącz dźwięk: muzyka, czajnik i telewizja 🥺🩷"},
 {id:"poznanie",land:0,dx:-14,dz:-6,icon:"💬",kind:"place",planet:0x8ed081,
  title:"Warszawa — nasze poznanie",when:"27.06.2026 · oficjalny start 11.07.2026",img:null,
  txt:"Tu wszystko się zaczęło, Duduś. Jedno „heloo” i nagle moje dni zaczęły kręcić się wokół ciebie — Pałac Kultury, Wisła i kamienice Warszawy widziały to pierwsze. A 11 lipca nasza historia ruszyła już oficjalnie i od tamtej pory żaden dzień nie jest zwyczajny."},
@@ -232,6 +232,19 @@ function cat(p,x,y,z,c=0x333333,s=1){const g=new THREE.Group();g.position.set(x,
  [-1,1].forEach(k=>CO(g,.2*s,.45*s,c,k*.28*s,1.72*s,.35*s));
  [-1,1].forEach(k=>S(g,.09*s,0xffffff,k*.17*s,1.32*s,.72*s,{basic:true,outline:false}));
  const tail=CY(g,.11*s,1.3*s,c,.62*s,.8*s,-.4*s,{rz:-.7});p.add(g);return g;}
+function teddy(p,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+ const cream=0xf3e5c3,dark=0xd9bd8f;
+ const b=S(g,.62*s,cream,0,.62*s,0);b.scale.set(1.05*s,1.1*s,.9*s);
+ S(g,.42*s,0xfff6df,0,.58*s,.42*s).scale.set(.8*s,1.0*s,.45*s); /* kremowy brzuszek */
+ S(g,.5*s,cream,0,1.55*s,.08*s);
+ [-1,1].forEach(k=>{S(g,.22*s,cream,k*.42*s,1.98*s,.05*s);
+  S(g,.12*s,dark,k*.42*s,1.98*s,.22*s,{outline:false});
+  const arm=S(g,.24*s,cream,k*.68*s,.85*s,.22*s);arm.scale.set(.7*s,1.25*s,.7*s);arm.rotation.z=k*.55;
+  const leg=S(g,.27*s,cream,k*.42*s,.16*s,.48*s);leg.scale.set(.85*s,.6*s,1.25*s);
+  S(g,.08*s,0x111111,k*.19*s,1.68*s,.55*s,{basic:true,outline:false});});
+ S(g,.26*s,0xfff6df,0,1.42*s,.48*s).scale.set(1.05*s,.75*s,.6*s); /* pyszczek */
+ S(g,.1*s,0x8a5a2b,0,1.5*s,.72*s,{basic:true,outline:false});
+ heart(g,0,.82*s,.72*s,.42*s,0xff8fab);p.add(g);return g;}
 function drapak(p,x,y,z){CY(p,.55,.25,0xb08968,x,y+.12,z);
  CY(p,.22,2.6,0xd9b48f,x,y+1.4,z);B(p,1.7,.3,1.7,0x9c6644,x,y+2.85,z);
  CY(p,.16,1.5,0xd9b48f,x+1.15,y+.85,z+.3);B(p,1.15,.25,1.15,0xb08968,x+1.15,y+1.7,z+.3);
@@ -366,6 +379,9 @@ function buildInterior(g){
  B(salon,1.55,3.5,.75,0xa9713f,3.85,-.7,-1.15);plant(salon,3.85,1.05,-1.15,.95);
  CY(salon,1.0,.16,0xffffff,1.15,-1.55,1.55);CY(salon,.12,1.0,0x8a5a2b,1.15,-2.05,1.55);
  drapak(salon,-3.55,-2.5,1.35);cat(salon,-3.55,-.05,1.35,0x2b2b2b,.78);
+ /* kremowy pluszowy miś — symbol domu, na kanapie obok Ogórczaka */
+ teddy(salon,.05,-1.32,.32,.92);
+ sign(salon,"kremowy miś 🧸",2.7,.68,"#fff3d6",.05,.62,1.35);
  /* KUCHNIA */
  const kuch=roomShell(home,4.5,2.75,"kuchnia",0xfff6e5);
  B(kuch,5.6,1.55,.85,0x14532d,-1.1,1.55,-1.25);        /* ciemnozielone szafki górne */
@@ -456,6 +472,22 @@ function buildInterior(g){
  const door=CY(laz,.58,.14,0x274b73,3.95,-1.5,1.56,{rx:Math.PI/2});
  CY(laz,.16,.1,0xadb5bd,3.45,-.62,1.56,{rx:Math.PI/2,outline:false});
  sign(laz,"ciepła woda i spokój",3.6,.75,"#bde0fe",.6,2.15,-1.5);
+ /* PROSTY PRZEDPOKÓJ — wąski przedsionek między salonem a kuchnią */
+ const przed=new THREE.Group();przed.position.set(0,2.75,2.15);home.add(przed);
+ B(przed,2.5,5.3,.3,0xf7ead1,0,0,-.55);
+ B(przed,2.5,.32,1.5,0xc98a5a,0,-2.65,.1);
+ B(przed,.3,5.3,1.5,0xfff6e5,-1.25,0,.1);B(przed,.3,5.3,1.5,0xfff6e5,1.25,0,.1);
+ B(przed,1.15,2.9,.16,0x7f4f24,-.45,-1.05,-.36);          /* drzwi wejściowe */
+ S(przed,.1,0xffd90f,.02,-1.05,-.22,{basic:true,outline:false});
+ B(przed,.78,1.7,.1,0xcfe8f5,.72,.65,-.38,{outline:false,basic:true}); /* lustro */
+ B(przed,1.5,.14,.14,0x8a5a2b,.35,1.85,-.3,{outline:false}); /* wieszak */
+ /* dwie kurtki: moja i Marcina, który tu bywa, ale nie mieszka */
+ B(przed,.55,1.25,.34,0x2b6cb0,-.05,1.12,-.22);B(przed,.55,1.25,.34,0xff8fab,.68,1.12,-.22);
+ B(przed,1.7,.5,.62,0xa9713f,.25,-2.22,.25);              /* szafka na buty */
+ [-.35,.25,.8].forEach((x,i)=>{B(przed,.42,.24,.75,[0x111111,0xd90429,0xffffff][i],x,-1.86,.3);});
+ B(przed,1.9,.08,1.05,0xff8fab,-.15,-2.46,.35,{outline:false}); /* wycieraczka */
+ sign(przed,"przedpokój",2.35,.66,"#ffd90f",0,2.28,.45);
+ sign(przed,"Marcin bywa tu 🩷",2.5,.62,"#ffb3c7",0,-.05,.62);
  return home;}
 
 function buildDom(p){const g=p.group,gy=p.gy;
@@ -469,6 +501,22 @@ function buildDom(p){const g=p.group,gy=p.gy;
  heart(g,-1.2,gy+9.3,-2.4,1.35);
  for(let i=0;i<3;i++){const s=S(g,.5+i*.2,0xffffff,2.3,gy+7.6+i*1.2,-4.6,{basic:true,thick:.18});
   anim.smoke.push({m:s,x:2.3,y:gy+7.6+i*1.2,ph:i*2.1});}
+ /* mały prostokątny taras na parterze przy bloku Marywilska 60D */
+ const tarasDom=new THREE.Group();tarasDom.position.set(3.55,gy-1.35,2.65);g.add(tarasDom);
+ B(tarasDom,3.4,.32,2.1,0xc98a5a,0,.16,0);
+ for(let i=0;i<4;i++)B(tarasDom,3.4,.36,.09,0xa9713f,0,.18,-.78+i*.52,{outline:false});
+ B(tarasDom,3.4,.14,.12,0x495057,0,1.05,1.02,{outline:false});
+ B(tarasDom,.12,.14,2.1,0x495057,-1.68,1.05,0,{outline:false});
+ B(tarasDom,.12,.14,2.1,0x495057,1.68,1.05,0,{outline:false});
+ [-1.68,-.85,0,.85,1.68].forEach(x=>B(tarasDom,.09,1.05,.09,0x495057,x,.55,1.02,{outline:false}));
+ [-1.68,1.68].forEach(x=>[-.5,.5].forEach(z=>B(tarasDom,.09,1.05,.09,0x495057,x,.55,z,{outline:false})));
+ B(tarasDom,1.35,2.15,.16,0xbde0fe,-.75,1.35,-1.02,{outline:false,basic:true}); /* drzwi tarasowe */
+ B(tarasDom,.14,2.15,.18,0xffffff,-.75,1.35,-.96,{outline:false});
+ [[.75,0xff8fab],[1.45,0x3a86ff]].forEach(([x,c])=>{
+  B(tarasDom,.62,.14,.62,c,x,.62,.35);B(tarasDom,.62,.85,.14,c,x,1.0,.08);});
+ CY(tarasDom,.5,.12,0xffffff,1.1,.82,.72);mug(tarasDom,1.1,.88,.72,0xff5f8f,.7);
+ plant(tarasDom,-1.35,.32,.72,.75);plant(tarasDom,1.5,.32,-.72,.65);
+ sign(tarasDom,"mały taras · parter",3.5,.82,"#ffffff",0,2.85,.65);
  /* zielony dziedziniec, alejki, plac zabaw, boisko */
  CY(g,7.6,.35,0x57cc5e,0,gy-.85,1.6,{outline:false});
  B(g,1.5,.16,7.5,0xd9c7a7,-2.6,gy-.62,2.2,{outline:false});
@@ -806,7 +854,8 @@ document.getElementById("handle").addEventListener("click",()=>document.body.cla
 /* dźwięk ambientowy WebAudio */
 let audio=null;
 document.getElementById("bSound").addEventListener("click",function(){
- if(audio){audio.ctx.close();audio=null;this.textContent="🔊 Dźwięk";this.classList.remove("on");return;}
+ if(audio){(audio.timers||[]).forEach(clearInterval);audio.ctx.close();audio=null;
+  this.textContent="🔊 Dźwięk";this.classList.remove("on");return;}
  const ctx=new (window.AudioContext||window.webkitAudioContext)();
  const master=ctx.createGain();master.gain.value=.16;master.connect(ctx.destination);
  [261.6,329.6,392,523.3].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
@@ -818,7 +867,39 @@ document.getElementById("bSound").addEventListener("click",function(){
  const noise=ctx.createBufferSource();noise.buffer=buf;noise.loop=true;
  const filt=ctx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=420;
  const ng=ctx.createGain();ng.gain.value=.05;noise.connect(filt);filt.connect(ng);ng.connect(master);noise.start();
- audio={ctx};this.textContent="🔇 Cisza";this.classList.add("on");});
+ /* dźwięki Domu: muzyka, czajnik i telewizja — słyszalne przy planecie Dom */
+ const homeGain=ctx.createGain();homeGain.gain.value=0;homeGain.connect(master);
+ const musicGain=ctx.createGain();musicGain.gain.value=.5;musicGain.connect(homeGain);
+ const notes=[523.3,587.3,659.3,784,659.3,587.3,440,523.3];let ni=0;
+ const musicTimer=setInterval(()=>{if(ctx.state==="closed")return;
+  const o=ctx.createOscillator(),g=ctx.createGain(),t0=ctx.currentTime;
+  o.type="triangle";o.frequency.value=notes[ni++%notes.length];
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.06);
+  g.gain.exponentialRampToValueAtTime(.001,t0+1.15);
+  o.connect(g);g.connect(musicGain);o.start(t0);o.stop(t0+1.2);},620);
+ /* czajnik: szum gotowania z powolnym narastaniem i cichym gwizdem */
+ const kSrc=ctx.createBufferSource();kSrc.buffer=buf;kSrc.loop=true;
+ const kFilt=ctx.createBiquadFilter();kFilt.type="bandpass";kFilt.frequency.value=2100;kFilt.Q.value=.7;
+ const kGain=ctx.createGain();kGain.gain.value=.028;
+ const kLfo=ctx.createOscillator(),kLfoG=ctx.createGain();
+ kLfo.frequency.value=.055;kLfoG.gain.value=.02;
+ kLfo.connect(kLfoG);kLfoG.connect(kGain.gain);
+ kSrc.connect(kFilt);kFilt.connect(kGain);kGain.connect(homeGain);kSrc.start();kLfo.start();
+ const whistle=ctx.createOscillator(),wGain=ctx.createGain();
+ whistle.type="sine";whistle.frequency.value=2350;wGain.gain.value=.004;
+ const wLfo=ctx.createOscillator(),wLfoG=ctx.createGain();
+ wLfo.frequency.value=.055;wLfoG.gain.value=.0035;
+ wLfo.connect(wLfoG);wLfoG.connect(wGain.gain);
+ whistle.connect(wGain);wGain.connect(homeGain);whistle.start();wLfo.start();
+ /* telewizja: przytłumiony gwar zza ściany salonu */
+ const tvSrc=ctx.createBufferSource();tvSrc.buffer=buf;tvSrc.loop=true;tvSrc.playbackRate.value=.7;
+ const tvFilt=ctx.createBiquadFilter();tvFilt.type="lowpass";tvFilt.frequency.value=520;
+ const tvGain=ctx.createGain();tvGain.gain.value=.05;
+ tvSrc.connect(tvFilt);tvFilt.connect(tvGain);tvGain.connect(homeGain);tvSrc.start();
+ const tvTimer=setInterval(()=>{if(ctx.state==="closed")return;
+  tvGain.gain.setTargetAtTime(.025+Math.random()*.06,ctx.currentTime,.18);},420);
+ audio={ctx,homeGain,timers:[musicTimer,tvTimer]};
+ this.textContent="🔇 Cisza";this.classList.add("on");});
 /* sterowanie swobodne */
 const keys={};
 addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;
@@ -875,6 +956,9 @@ function frame(){
   ring.material.color.setHSL(.94,.85,.62+Math.sin(t*3)*.1);}
  /* jeden dymek Ogórczaka — tylko gdy jesteś przy jego planecie */
  if(bubbleFor>=0&&camPos.distanceTo(P[bubbleFor].world)>P[bubbleFor].R*5.2)hideBubble();
+ if(audio&&audio.homeGain){const d=camPos.distanceTo(P[0].world);
+  const f=THREE.MathUtils.clamp(1-(d-34)/72,0,1);
+  audio.homeGain.gain.setTargetAtTime(f*f*.9,audio.ctx.currentTime,.25);}
  if(flyTo){const k=1-Math.exp(-dt*2.4);
   camPos.lerp(flyTo.pos,k);camTarget.lerp(flyTo.target,k);
   if(camPos.distanceTo(flyTo.pos)<.5)flyTo=null;
