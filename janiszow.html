@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janiszów 28 — podróż wstecz przez mapę</title>
+<meta name="description" content="Animowana mapa Janiszowa koło Kamiennej Góry: od dziś wstecz do 1292 roku.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#101820;color:#f3ead8;overflow:hidden}
+#app{display:grid;grid-template-columns:1fr 360px;height:100dvh}
+#stage{position:relative;min-width:0}canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;left:18px;top:16px;pointer-events:none;text-shadow:0 2px 12px #000}
+#hud h1{margin:0;font-size:clamp(24px,4vw,46px);letter-spacing:.02em}
+#hud p{margin:4px 0 0;font-family:system-ui,sans-serif;opacity:.92}
+#yearBadge{position:absolute;right:18px;top:16px;background:rgba(10,16,22,.72);border:1px solid #d8b96a;border-radius:16px;padding:10px 16px;text-align:center;backdrop-filter:blur(6px)}
+#yearBadge b{font-size:34px;display:block;line-height:1}#yearBadge span{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e8cf8f}
+aside{background:linear-gradient(180deg,#1a2430,#121a23);border-left:1px solid #33404e;padding:20px;overflow:auto}
+aside h2{margin:0 0 6px;font-size:28px;line-height:1.15}aside .date{color:#e8cf8f;font-family:system-ui,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+aside p{line-height:1.65;font-size:16px}aside .src{font-size:12.5px;color:#b9c4cf;font-family:system-ui,sans-serif;line-height:1.5}
+.controls{display:flex;gap:8px;align-items:center;margin:16px 0;font-family:system-ui,sans-serif}
+button,select{background:#243140;color:#fff;border:1px solid #46586a;border-radius:10px;padding:10px 13px;cursor:pointer;font:inherit}
+button:hover{background:#304257}#play{background:#d8b96a;color:#17202a;font-weight:800;border-color:#d8b96a;min-width:104px}
+input[type=range]{width:100%;accent-color:#d8b96a;height:28px}
+.ticks{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;font-size:11px;color:#aebac5}
+#epochs{display:grid;gap:7px;margin-top:16px}
+#epochs button{text-align:left;font-family:system-ui,sans-serif;font-size:13px;padding:9px 11px}
+#epochs button.active{background:#d8b96a;color:#17202a;font-weight:800}
+.note{border-top:1px solid #33404e;margin-top:18px;padding-top:12px}
+@media(max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:58dvh 42dvh}aside{border-left:0;border-top:1px solid #33404e;padding:14px}#yearBadge b{font-size:24px}}
+</style></head><body>
+<div id="app">
+<section id="stage"><canvas id="map"></canvas>
+<div id="hud"><h1>Janiszów 28</h1><p>Jak zmieniało się to miejsce na mapie — od dziś wstecz</p></div>
+<div id="yearBadge"><span>Rok</span><b id="year">2027</b><span id="placeName">Janiszów</span></div>
+</section>
+<aside>
+<div class="date" id="date"></div><h2 id="title"></h2><p id="desc"></p><p class="src" id="src"></p>
+<div class="controls"><button id="play">▶ Cofaj czas</button><button id="reset">Dziś</button>
+<select id="speed" aria-label="Prędkość"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+<input id="slider" type="range" min="0" max="1000" value="0" aria-label="Oś czasu od dziś do 1292 roku">
+<div class="ticks"><span>dziś</span><span>1945</span><span>1816</span><span>1666</span><span>1292</span></div>
+<div id="epochs"></div>
+<p class="src note">Mapa jest artystyczną rekonstrukcją układu doliny Bobru, Gór Kruczych i wsi łańcuchowej — nie jest kopią mapy urzędowej. Punkt „28” pokazuje współczesny adres; w dawnych epokach oznacza to samo miejsce w terenie, zanim istniała dzisiejsza numeracja.</p>
+</aside></div>
+<script>
+const EPOCHS=[
+{year:2027,name:'Janiszów',date:'Dziś · 2025–2027',title:'Janiszów 28 i Moto Garden',desc:'Wieś w gminie Kamienna Góra ma 392 mieszkańców (2025). Pod numerem 28 działa od 12 września 2019 roku Moto Garden Mateusza Wastaga — naprawa sprzętu domowego i ogrodniczego oraz motocykli. Życie wsi widać też na boisku Sezal 2 Janiszów.',src:'Źródła: dane gminy/Wikipedii o ludności 2025; rejestr CEIDG firmy Moto Garden; strona Sezal 2 Janiszów.',houses:1,forest:.28,fields:.72,road:1,modern:1,sepia:0,labels:1},
+{year:1975,name:'Janiszów',date:'1975–1998',title:'W województwie jeleniogórskim',desc:'Janiszów należy administracyjnie do województwa jeleniogórskiego. Wieś łańcuchowa ciągnie się około 3 km wzdłuż Bobru; zachowana zabudowa obejmuje m.in. dawną gospodę i sklep pod nr 13, młyn pod nr 23, szkołę pod nr 58 i remizę.',src:'Źródła: historia administracyjna wsi; BIP Gminy Kamienna Góra, opis sołectwa Janiszów.',houses:.92,forest:.34,fields:.78,road:.86,modern:.45,sepia:.18,labels:1},
+{year:1945,name:'Johnsdorf → Janiszów',date:'1945',title:'Zmiana nazwy i mieszkańców',desc:'Po II wojnie światowej niemieckie Johnsdorf zostaje spolonizowane na Janiszów, a wieś zasiedlają polscy osadnicy. Niemiecka ludność, w większości luterańska, zostaje wysiedlona w głąb Niemiec. Kaplica Miłosierdzia Bożego łączy się z parafią św. Piotra i Pawła w Kamiennej Górze.',src:'Źródła: historia nazwy wsi; dzieje Kaplicy Miłosierdzia Bożego w Janiszowie.',houses:.88,forest:.36,fields:.8,road:.72,modern:.12,sepia:.38,labels:1},
+{year:1918,name:'Johnsdorf',date:'1910–1918',title:'342 mieszkańców i pomnik poległych',desc:'W 1910 roku w Johnsdorf mieszkały 342 osoby. Po I wojnie światowej społeczność stawia pomnik bohaterom poległym w latach 1914–1918, mniej więcej w połowie długości wsi. Na zachowanej liście widać nazwiska z lat 1917–1919.',src:'Źródło: Marian Gabrowski, „Pomnik upamiętniający mieszkańców Janiszowa poległych w czasie pierwszej wojny światowej”, Na Szlaku 2023.',houses:.82,forest:.4,fields:.82,road:.58,modern:0,sepia:.55,labels:1},
+{year:1816,name:'Johnsdorf',date:'1816',title:'Nazwa Johnsdorf utrwala się',desc:'W zapisach pojawia się forma Johnsdorf, która utrzyma się do połowy XX wieku. Do 1818 roku wieś należy do powiatu bolkowsko-kamiennogórskiego. Krajobraz tworzą pola, łąki i rozproszone zagrody wzdłuż Bobru.',src:'Źródła: zestawienie historycznych form nazwy; podział administracyjny wsi.',houses:.62,forest:.5,fields:.76,road:.42,modern:0,sepia:.68,labels:1},
+{year:1785,name:'Jonsdorf',date:'1785',title:'Jonsdorf w księstwie świdnickim',desc:'Wieś zapisywana jest jako Jonsdorf. Do połowy XVIII wieku leży w księstwie świdnickim. Nazwa znaczy „wieś Jana” — od imienia Jan/Janis, prawdopodobnie założyciela lub zasadźcy.',src:'Źródła: historyczne formy nazwy; opracowania etymologiczne nazwy Johnsdorf/Janiszów.',houses:.54,forest:.56,fields:.7,road:.34,modern:0,sepia:.74,labels:1},
+{year:1743,name:'Johnsdorff',date:'1743',title:'Johnsdorff na mapach Śląska',desc:'Zapis Johnsdorff pokazuje, jak urzędnicy fonetycznie zapisywali nazwę po niemiecku. Zabudowa jest rzadsza, las schodzi bliżej doliny, a Bóbr pozostaje osią osadnictwa.',src:'Źródło: zestawienie form nazwy z lat 1652, 1743, 1785 i 1816.',houses:.46,forest:.62,fields:.62,road:.28,modern:0,sepia:.8,labels:1},
+{year:1666,name:'Iansdorff / Johnsdorff',date:'1666–1667',title:'Wizytacje kościelne',desc:'Wizytacje archidiakonatu wrocławskiego zapisują wieś w kilku wariantach: Iansdorff, Johnsdorff, Johns- i Jochendorff. Brak jednolitej ortografii sprawia, że jedna miejscowość ma kilka nazw na papierze.',src:'Źródło: Visitatio ecclesiarum sub archidiaconatu Wratislaviensi, wyd. J. Jungnitz, 1902.',houses:.38,forest:.68,fields:.54,road:.22,modern:0,sepia:.86,labels:1},
+{year:1652,name:'Jonsdorff',date:'1652',title:'Jonsdorff po wojnie trzydziestoletniej',desc:'Najstarsza z nowożytnych form w zestawieniu to Jonsdorff. Mała wieś rolnicza trwa w dolinie między Wzgórzami Bramy Lubawskiej a Górami Kruczymi, z Młynarzem (573 m) nad zabudową.',src:'Źródła: historyczne formy nazwy; geografia Janiszowa i Kotliny Kamiennogórskiej.',houses:.34,forest:.72,fields:.48,road:.18,modern:0,sepia:.9,labels:1},
+{year:1352,name:'Janisbach',date:'11 czerwca 1352',title:'Bolko II potwierdza nadania',desc:'Książę świdnicki Bolko II potwierdza wcześniejsze nadania na rzecz cystersów z Krzeszowa. Nazwa miejscowości pojawia się ponownie w dokumencie, a dolina Bobru jest już zagospodarowana przez wsie klasztorne i rycerskie.',src:'Źródło: Słownik geografii turystycznej Sudetów, t. 8 — Kotlina Kamiennogórska, 1997.',houses:.24,forest:.8,fields:.36,road:.12,modern:0,sepia:.95,labels:1},
+{year:1292,name:'Janisbach',date:'1292',title:'Pierwszy ślad: Janisbach',desc:'W dokumencie fundacyjnym opactwa cystersów w Krzeszowie, wystawionym przez księcia Bolka I Surowego, pojawia się zapis Blaseisdorf circa Janisbach — „Błażkowa koło Janiszowa”. Najstarsza forma Janisbach wskazuje na potok Janisa; dopiero później nazwa przechodzi na wieś.',src:'Źródła: dokument fundacyjny Krzeszowa z 1292 r.; J. Lubieniecki, Z dziejów ziemi kamiennogórskiej, 1996; analiza zapisu Janisbach.',houses:.1,forest:.92,fields:.16,road:.05,modern:0,sepia:1,labels:1},
+{year:1200,name:'Potok Janisa',date:'Przed 1292',title:'Zanim była wieś',desc:'Zanim pojawi się pierwszy zapis, jest dolina Bobru, lasy Gór Kruczych i potok, od którego weźmie się nazwa. To rekonstrukcja krajobrazu — najstarszy pewny ślad pisany to 1292 rok.',src:'Uwaga: epoka poglądowa, bez źródła pisanego dla samej wsi.',houses:0,forest:1,fields:0,road:0,modern:0,sepia:1,labels:.55}
+];
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+let W=0,H=0,t=0,playing=false,last=performance.now();
+function resize(){const r=cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();
+// deterministic pseudo-random
+function rnd(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+const houses=[];for(let i=0;i<110;i++){const s=i/109;houses.push({s,side:i%2?1:-1,off:.018+rnd(i)*.05,w:.012+rnd(i+99)*.014,h:.02+rnd(i+7)*.03,c:['#e8dcc4','#d9c39a','#c9d4d8','#e5b8a2','#f0e6d2'][i%5],roof:['#8a4b3a','#6e3b32','#94543f','#5d4a42'][i%4]})}
+const trees=[];for(let i=0;i<420;i++)trees.push({x:rnd(i+500),y:rnd(i+900),r:5+rnd(i+3)*11});
+function lerp(a,b,k){return a+(b-a)*k}
+function stateAt(tt){const pos=tt*(EPOCHS.length-1),i=Math.min(EPOCHS.length-2,Math.floor(pos)),k=pos-i,a=EPOCHS[i],b=EPOCHS[i+1],o={idx:k<.5?i:i+1};for(const key of['year','houses','forest','fields','road','modern','sepia','labels'])o[key]=lerp(a[key],b[key],k);return o}
+function riverX(y){return W*(.47+.055*Math.sin(y/H*5.2)+.025*Math.sin(y/H*11))}
+function draw(now){
+ const st=stateAt(t),sep=st.sepia;
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,sep>.6?'#d8c49a':'#bfe0ea');sky.addColorStop(1,sep>.6?'#b89b6d':'#e7efc9');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // fields parcels
+ ctx.save();ctx.globalAlpha=.25+.55*st.fields;
+ const cols=sep>.6?['#c9a86a','#b8935a','#d6bc82','#a98a58']:['#a9c46b','#8fb857','#c7d47e','#7fae62'];
+ for(let i=0;i<36;i++){const x=(i%6)/6*W,y=Math.floor(i/6)/6*H;ctx.fillStyle=cols[i%4];ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+W/6,y+((i*37)%23));ctx.lineTo(x+W/6-14,y+H/6);ctx.lineTo(x+10,y+H/6-8);ctx.closePath();ctx.fill()}
+ ctx.restore();
+ // mountains west/east
+ function ridge(side,label,peak){ctx.beginPath();ctx.moveTo(side<0?0:W,H);for(let i=0;i<=10;i++){const y=H*i/10,x=side<0?W*(.05+.16*Math.abs(Math.sin(i*1.7))):W*(.95-.17*Math.abs(Math.cos(i*1.5)));ctx.lineTo(x,y)}ctx.lineTo(side<0?0:W,0);ctx.closePath();const g=ctx.createLinearGradient(side<0?0:W,0,W/2,0);g.addColorStop(0,sep>.6?'#7d6a4a':'#49684f');g.addColorStop(1,sep>.6?'#a68d5f':'#7d9b6d');ctx.fillStyle=g;ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='600 13px system-ui';ctx.textAlign=side<0?'left':'right';ctx.fillText(label,side<0?14:W-14,H*.16);ctx.font='12px system-ui';ctx.fillText(peak,side<0?14:W-14,H*.16+18)}
+ ridge(-1,'Wzgórza Bramy Lubawskiej','Bania 591 m');ridge(1,'Góry Krucze','Młynarz 573 m');
+ // forest
+ const nT=Math.floor(trees.length*st.forest);
+ for(let i=0;i<nT;i++){const tr=trees[i];let x=tr.x*W;if(x>W*.3&&x<W*.68)x=x<W/2?x-W*.24:x+W*.24;const y=tr.y*H;ctx.fillStyle=sep>.6?'rgba(91,78,45,.85)':'rgba(43,94,52,.88)';ctx.beginPath();ctx.moveTo(x,y-tr.r);ctx.lineTo(x-tr.r*.7,y+tr.r);ctx.lineTo(x+tr.r*.7,y+tr.r);ctx.closePath();ctx.fill()}
+ // river Bobr
+ ctx.beginPath();for(let y=-20;y<=H+20;y+=14){const x=riverX(y);y===-20?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ ctx.strokeStyle=sep>.6?'#8a7a52':'#4d93b8';ctx.lineWidth=13;ctx.lineCap='round';ctx.stroke();
+ ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;ctx.setLineDash([16,22]);ctx.lineDashOffset=-now/28;ctx.stroke();ctx.setLineDash([]);
+ ctx.save();ctx.translate(riverX(H*.72)-16,H*.72);ctx.rotate(-Math.PI/2);ctx.fillStyle='#17394d';ctx.font='700 15px Georgia';ctx.textAlign='center';ctx.fillText('rzeka Bóbr',0,0);ctx.restore();
+ // road
+ if(st.road>.02){ctx.beginPath();for(let y=-20;y<=H+20;y+=16){const x=riverX(y)+W*.055;y===-20?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=sep>.6?'#8d7550':'#5b6066';ctx.lineWidth=3+9*st.road;ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.6;ctx.setLineDash([12,14]);ctx.stroke();ctx.setLineDash([])}
+ // houses along road
+ const nH=Math.floor(houses.length*st.houses);
+ for(let i=0;i<nH;i++){const h=houses[i],y=H*(.06+h.s*.88),x=riverX(y)+W*.055+h.side*W*h.off,w=W*h.w,hh=H*h.h;
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(x-w/2+3,y-hh/2+4,w,hh);
+  ctx.fillStyle=h.c;ctx.fillRect(x-w/2,y-hh/2,w,hh);
+  ctx.fillStyle=h.roof;ctx.beginPath();ctx.moveTo(x-w*.62,y-hh/2);ctx.lineTo(x,y-hh*.92);ctx.lineTo(x+w*.62,y-hh/2);ctx.closePath();ctx.fill();
+  if(st.modern>.25){ctx.fillStyle='rgba(255,220,130,'+(.35+.6*st.modern)+')';ctx.fillRect(x-w*.22,y-hh*.18,w*.18,hh*.24);ctx.fillRect(x+w*.08,y-hh*.18,w*.18,hh*.24)}}
+ // landmarks modern
+ if(st.modern>.05){ctx.globalAlpha=st.modern;ctx.font='600 12px system-ui';ctx.fillStyle='#10202e';ctx.textAlign='left';
+  const pts=[[.60,.30,'⚽ Sezal 2'],[.585,.55,'kaplica'],[.60,.68,'młyn nr 23'],[.575,.82,'szkoła nr 58']];
+  for(const [px,py,tx] of pts){ctx.beginPath();ctx.arc(W*px,H*py,4,0,7);ctx.fillStyle='#d8b96a';ctx.fill();ctx.fillStyle='#10202e';ctx.fillText(tx,W*px+8,H*py+4)}
+  ctx.globalAlpha=1}
+ // address 28 marker (north part, east of river)
+ const mx=riverX(H*.24)+W*.085,my=H*.24,pulse=1+.12*Math.sin(now/260);
+ ctx.beginPath();ctx.arc(mx,my,17*pulse,0,7);ctx.fillStyle='rgba(216,185,106,.28)';ctx.fill();
+ ctx.beginPath();ctx.arc(mx,my,9,0,7);ctx.fillStyle='#c0392b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+ ctx.fillStyle='#fff';ctx.font='800 11px system-ui';ctx.textAlign='center';ctx.fillText('28',mx,my+4);
+ ctx.font='700 13px system-ui';ctx.fillStyle='#10202e';ctx.fillText(st.modern>.4?'Janiszów 28 · Moto Garden':'to samo miejsce · dziś nr 28',mx,my-26);
+ // neighbour labels
+ ctx.globalAlpha=.35+.65*st.labels;ctx.fillStyle='#24313d';ctx.font='600 13px system-ui';
+ ctx.textAlign='center';ctx.fillText('Kamienna Góra ↑',W*.5,26);ctx.fillText('Lubawka ↓',W*.5,H-14);
+ ctx.textAlign='left';ctx.fillText('Błażkowa',W*.24,H*.38);ctx.fillText('Krzeszów ⛪',W*.72,H*.9);
+ ctx.globalAlpha=1;
+ // vignette sepia
+ if(sep>0){const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.95);v.addColorStop(0,'rgba(90,60,20,0)');v.addColorStop(1,'rgba(70,45,15,'+(.42*sep)+')');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+}
+const $=id=>document.getElementById(id);let cur=-1;
+function sync(){const st=stateAt(t);$('year').textContent=Math.round(st.year);$('slider').value=Math.round(t*1000);
+ if(st.idx!==cur){cur=st.idx;const e=EPOCHS[cur];$('date').textContent=e.date;$('title').textContent=e.title;$('desc').textContent=e.desc;$('src').textContent=e.src;$('placeName').textContent=e.name;
+ document.querySelectorAll('#epochs button').forEach((b,i)=>b.classList.toggle('active',i===cur))}}
+EPOCHS.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.date+' — '+e.name;b.onclick=()=>{t=i/(EPOCHS.length-1);playing=false;$('play').textContent='▶ Cofaj czas';sync()};$('epochs').appendChild(b)});
+$('slider').oninput=e=>{t=e.target.value/1000;sync()};
+$('play').onclick=()=>{if(t>=1)t=0;playing=!playing;$('play').textContent=playing?'⏸ Pauza':'▶ Cofaj czas'};
+$('reset').onclick=()=>{t=0;playing=false;$('play').textContent='▶ Cofaj czas';sync()};
+function loop(now){const dt=Math.min(50,now-last);last=now;
+ if(playing){t+=dt/1000*.028*parseFloat($('speed').value);if(t>=1){t=1;playing=false;$('play').textContent='↺ Od dziś jeszcze raz'}sync()}
+ draw(now);requestAnimationFrame(loop)}
+sync();requestAnimationFrame(loop);
+</script></body></html>
