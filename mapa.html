@@ -4,35 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Świat naszych miejsc, myśli i marzeń — Ogórczak &amp; My</title>
-<meta name="description" content="Wielowymiarowy świat miejsc, myśli, marzeń i wydarzeń Piotrka i Marcina. Możesz tu podróżować albo po prostu pobyć.">
+<meta name="description" content="Kreskówkowy świat małych planet: miejsca, myśli, marzenia i wydarzenia Piotrka i Marcina. Możesz tu podróżować albo po prostu pobyć.">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#07111f;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#79c7f2;color:#1c1c1c;font-family:"Comic Sans MS","Chalkboard SE",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #c{position:fixed;inset:0;display:block;touch-action:none}
-#hud{position:fixed;left:0;right:0;top:0;padding:14px 18px;text-align:center;pointer-events:none;z-index:10;text-shadow:0 2px 14px rgba(0,0,0,.85)}
-#hud h1{margin:0;font-size:clamp(22px,4.2vw,42px)}
-#hud p{margin:4px 0 0;opacity:.92;font-size:clamp(12px,2vw,16px)}
-#clock{position:fixed;top:14px;right:16px;z-index:11;background:rgba(8,16,30,.72);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;backdrop-filter:blur(10px)}
-#card{position:fixed;z-index:20;left:50%;bottom:96px;transform:translate(-50%,24px);width:min(560px,calc(100vw - 28px));background:rgba(10,22,40,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:16px 18px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#hud{position:fixed;left:0;right:0;top:0;padding:14px 18px;text-align:center;pointer-events:none;z-index:10}
+#hud h1{margin:0;font-size:clamp(22px,4.2vw,42px);color:#ffd90f;-webkit-text-stroke:2px #111;text-shadow:3px 3px 0 #111}
+#hud p{margin:6px auto 0;max-width:760px;font-weight:700;font-size:clamp(12px,2vw,16px);background:rgba(255,255,255,.88);border:3px solid #111;border-radius:999px;padding:5px 16px;box-shadow:3px 3px 0 #111}
+#clock{position:fixed;top:14px;right:16px;z-index:11;background:#fff;border:3px solid #111;border-radius:999px;padding:7px 13px;font-weight:800;font-size:14px;box-shadow:3px 3px 0 #111}
+#card{position:fixed;z-index:20;left:50%;bottom:96px;transform:translate(-50%,24px);width:min(560px,calc(100vw - 28px));background:#fffdf4;border:4px solid #111;border-radius:22px;padding:16px 18px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;box-shadow:6px 6px 0 #111;color:#1c1c1c}
 #card.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#c9184a}
-#card.dream .tag{background:#b97a08}#card.thought .tag{background:#5b4bc4}#card.event .tag{background:#0e7c86}
+#card .tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#ff5f8f;border:2px solid #111;color:#111}
+#card.dream .tag{background:#ffd90f}#card.thought .tag{background:#b8a9ff}#card.event .tag{background:#6fe3d4}#card.home .tag{background:#ffb3c7}
 #card h2{margin:8px 0 2px;font-size:clamp(20px,3.4vw,28px)}
-#card .when{opacity:.85;font-size:14px;margin:0 0 8px}
+#card .when{opacity:.8;font-weight:700;font-size:14px;margin:0 0 8px}
 #card .txt{margin:0;line-height:1.55;font-size:16px}
-#card img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:12px;display:none}
+#card img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:3px solid #111;margin-top:12px;display:none}
 #card img.on{display:block}
-#fav{margin-top:12px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-#fav.on{background:#c9184a}
-#bubble{position:fixed;z-index:31;left:18px;bottom:104px;max-width:min(360px,calc(100vw - 36px));background:rgba(8,16,30,.92);border:1px solid rgba(255,255,255,.25);border-radius:18px 18px 18px 4px;padding:11px 14px;font-size:15px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;box-shadow:0 16px 40px rgba(0,0,0,.5);pointer-events:none}
+#fav{margin-top:12px;background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #111;font-family:inherit}
+#fav.on{background:#ff5f8f}
+#bubble{position:fixed;z-index:31;left:18px;bottom:104px;max-width:min(360px,calc(100vw - 36px));background:#fff;border:3px solid #111;border-radius:18px 18px 18px 4px;padding:11px 14px;font-size:15px;font-weight:700;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;box-shadow:4px 4px 0 #111;pointer-events:none;color:#1c1c1c}
 #bubble.show{opacity:1;transform:none}
-#bar{position:fixed;z-index:40;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);background:rgba(8,16,30,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:8px 10px;transition:opacity .4s,transform .4s}
-#bar button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer}
-#bar button:hover{background:rgba(255,255,255,.22)}
-#bar button.on{background:#c9184a;border-color:#ff8fab}
+#bar{position:fixed;z-index:40;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);background:rgba(255,255,255,.92);border:3px solid #111;border-radius:22px;padding:8px 10px;transition:opacity .4s,transform .4s;box-shadow:4px 4px 0 #111}
+#bar button{background:#fff;color:#111;border:3px solid #111;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+#bar button:hover{background:#fff3b0}
+#bar button.on{background:#ffd90f}
 body.hidebar #bar{opacity:0;pointer-events:none;transform:translate(-50%,18px)}
-#handle{position:fixed;z-index:41;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,16,30,.85);color:#fff;font-size:20px;cursor:pointer;display:none}
+#handle{position:fixed;z-index:41;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:3px solid #111;background:#ffd90f;color:#111;font-size:20px;cursor:pointer;display:none;box-shadow:3px 3px 0 #111}
 body.hidebar #handle{display:block}
-#hint{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:72px;font-size:13px;opacity:.85;text-shadow:0 2px 8px #000;pointer-events:none;text-align:center;width:max-content;max-width:94vw}
+#hint{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:72px;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);border:2px solid #111;border-radius:999px;padding:4px 14px;pointer-events:none;text-align:center;width:max-content;max-width:94vw}
 @media (max-width:640px){#card{bottom:150px}#bubble{bottom:158px}#hint{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.15s!important}}
 </style>
@@ -40,19 +40,20 @@ body.hidebar #handle{display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
-<header id="hud"><h1>🥒 Świat naszych miejsc, myśli i marzeń</h1>
-<p>Duduś, to nasz wielowymiarowy świat — podróżuj albo po prostu pobądź tu ze mną 🩷</p></header>
+<header id="hud"><h1>Świat naszych miejsc, myśli i marzeń</h1>
+<p>Duduś, każda nasza historia ma tu swoją małą planetę — podróżuj albo po prostu pobądź tu ze mną 🩷</p></header>
 <div id="clock"></div>
 <div id="bubble" role="status"></div>
 <article id="card" aria-live="polite">
 <span class="tag" id="cTag">Miejsce</span><h2 id="cTitle"></h2><p class="when" id="cWhen"></p><p class="txt" id="cTxt"></p>
 <img id="cImg" alt=""><br><button id="fav" type="button">🤍 Zapisz jako ulubione</button>
 </article>
-<div id="hint">WASD / strzałki — chodzenie i latanie · przeciągnij myszą lub palcem — rozglądanie · kółko — zoom · kliknij punkt na wyspie</div>
+<div id="hint">WASD / strzałki — chodzenie i latanie · Q/E — dół/góra · Shift — szybciej · przeciągnij — rozglądanie · kółko — zoom · kliknij planetę</div>
 <nav id="bar" aria-label="Sterowanie światem">
 <button id="bFree" type="button" class="on">🧭 Swobodnie</button>
 <button id="bPlay" type="button">▶ Podróż</button>
 <button id="bPrev" type="button">◀</button><button id="bNext" type="button">▶</button>
+<button id="bHome" type="button">🏠 Dom</button>
 <button data-land="0" type="button">📍 Miejsca</button>
 <button data-land="1" type="button">⭐ Marzenia</button>
 <button data-land="2" type="button">💭 Myśli</button>
@@ -61,170 +62,518 @@ body.hidebar #handle{display:block}
 <button id="bSound" type="button">🔊 Dźwięk</button>
 <button id="bFavs" type="button">🩷 Ulubione</button>
 <button id="bAll" type="button">🌍 Cały świat</button>
-<button id="bHide" type="button">🙈</button>
+<button id="bHide" type="button" aria-label="Schowaj pasek">🙈</button>
 </nav>
 <button id="handle" type="button" aria-label="Pokaż pasek">☰</button>
 <script src="zdjecia/zdjecia.js"></script>
 <script type="module">
 import * as THREE from "three";
 "use strict";
-/* Świat zbudowany na darmowej bibliotece Three.js (licencja MIT, CDN jsDelivr).
-   Dźwięki generowane w przeglądarce (WebAudio), bez plików zewnętrznych. */
+/* Kreskówkowe planety w stylu animacji: płaskie żywe kolory (MeshToonMaterial),
+   grube czarne kontury (odwrócone meshe), komiksowe budynki i chmurki.
+   Three.js (MIT, CDN jsDelivr); dźwięk generowany w przeglądarce (WebAudio). */
 const LANDS=[
- {name:"Kraina Miejsc",icon:"📍",pos:[-62,0,0],color:0x1d6a45,glow:0xff5f8f},
- {name:"Kraina Marzeń",icon:"⭐",pos:[62,8,-6],color:0x6a5410,glow:0xffd66e},
- {name:"Kraina Myśli",icon:"💭",pos:[-6,42,-38],color:0x3a2f7a,glow:0x9d8cff},
- {name:"Kraina Wydarzeń",icon:"🕰️",pos:[4,-6,64],color:0x0e5a63,glow:0x4fe3d0}];
+ {name:"Kraina Miejsc",icon:"📍",pos:[-98,0,0],color:"#ff5f8f"},
+ {name:"Kraina Marzeń",icon:"⭐",pos:[98,12,-14],color:"#ffd90f"},
+ {name:"Kraina Myśli",icon:"💭",pos:[-8,64,-62],color:"#b8a9ff"},
+ {name:"Kraina Wydarzeń",icon:"🕰️",pos:[0,-12,108],color:"#6fe3d4"}];
+/* Ogórczak ma swoje miejsca tylko na planetach z ogor:true — siedzi tam
+   we wspomnieniu/marzeniu i mówi jeden dymek, gdy jesteś przy tej planecie. */
 const P=[
-{id:"poznanie",land:0,dx:-14,dz:-6,icon:"💬",kind:"place",title:"Warszawa — nasze poznanie",when:"27.06.2026 · oficjalny start 11.07.2026",img:null,txt:"Tu wszystko się zaczęło, Duduś. Jedno „heloo” i nagle moje dni zaczęły kręcić się wokół ciebie. A 11 lipca nasza historia ruszyła już oficjalnie — i od tamtej pory żaden dzień nie jest zwyczajny.",say:"Zaczynamy od początku, Marvvinekk… pamiętasz to pierwsze „heloo”? Ja pamiętam bardzo, bardzo dobrze 🥺🩷"},
-{id:"pawilony",land:0,dx:-4,dz:8,icon:"🦆",kind:"place",title:"Pawilony Nowy Świat",when:"Pierwsza randka · pocałunek 10.08.2026",img:"pawilony-pocalunek",txt:"Nasza pierwsza randka, double date z Anią i jej dziewczyną, i legendarna „woda z mopa”, symbol naszego początku. A potem ten pocałunek 10 sierpnia… Kotek, tam moje serce zrobiło fikołka.",say:"Pawilony! Pierwsza randka i woda z mopa. Klasyk nad klasykami, Duduś 🦆🩷"},
-{id:"popeyes",land:0,dx:8,dz:12,icon:"🍗",kind:"place",title:"Popeyes i bubble tea",when:"01.08.2026 Popeyes · 02.08.2026 Chmielna 10",img:"mylove-popeyes",txt:"Sierpień smakował nam najlepiej: Popeyes pierwszego, a drugiego bubble tea na Chmielnej 10. Jedzonko to u nas język miłości, Miś — i ja ten język znam na pamięć.",say:"Jedzonkooo! Popeyes i bubble tea… zgłodniałem od samego patrzenia, Kotek 🍗🥺"},
-{id:"taras",land:0,dx:14,dz:-2,icon:"☀️",kind:"place",sit:"ławka na tarasie",title:"Taras u ciebie",when:"Lato 2026 · 33°C · ciasteczko-serce",img:"mylove-ciasteczko-serce",txt:"Lato, 33 stopnie, opalanie na twoim tarasie i ciasteczko w kształcie serca. Tylko ty, słońce i spokój, którego nigdzie indziej nie znajduję. Usiądź tu ze mną na ławce, Duduś.",say:"Taras, słoneczko i ty obok. Usiądźmy tu chwilę, Duduś ☀️🩷"},
-{id:"dom",land:0,dx:4,dz:-14,icon:"🏠",kind:"place",title:"Twój dom",when:"Mama zaprasza na jedzonko · Lucek i Omi",img:"mylove-pizze",txt:"Twoja mama zapraszająca mnie na jedzonko, Lucek i Omi kręcący się po domu i to uczucie, że jestem u ciebie przyjęty jak swój. Tam zawsze czuję się bezpiecznie.",say:"U ciebie w domu jest cieplutko i pachnie jedzonkiem. Pozdrów mamę, Lucka i Omi 🥺🩷"},
-{id:"sztokholm",land:0,dx:-16,dz:14,icon:"🇸🇪",kind:"place",title:"Sztokholm",when:"Listopad–grudzień 2026 · Gamla stan",img:"sztokholm-statek",txt:"Gamla stan, statek z masztami 27 listopada, Sankt Göran och Draken, Köpmantorget, stacja Stadion z tęczą i ta czapla. Szwecja była piękna, ale najlepsze w niej było to, że byłeś obok mnie.",say:"Sztokholm, Marvvinekk! Statek, tęczowa stacja i ty. Najlepsza wycieczka ever 🇸🇪🐥"},
-{id:"mieszkanko",land:1,dx:-12,dz:0,icon:"⭐",kind:"dream",sit:"kakao w naszym mieszkanku",title:"Nasze mieszkanko",when:"Marzenie i plan — jeszcze przed nami",img:"mylove-czarny-kot",txt:"To jeszcze nie istnieje, Kotek — to nasze marzenie i plan: wspólne mieszkanko, kot i drapak, poranki razem, kakao i wieczory bez pożegnań. Bardzo, bardzo chcę, żebyśmy tam kiedyś zamieszkali.",say:"Gwiazdka marzeń… nasze mieszkanko z kotem i drapakiem. Jeszcze przed nami, Duduś ⭐🥺"},
-{id:"podroze",land:1,dx:2,dz:12,icon:"⭐",kind:"dream",title:"Kolejne podróże razem",when:"Marzenie — świat czeka na nas",img:"sztokholm-zachod",txt:"Po Sztokholmie wiem jedno: chcę z tobą zobaczyć jeszcze pół świata. Nowe miasta, zachody słońca i twoja ręka w mojej — gdziekolwiek, byle razem.",say:"Następna podróż? Ja już pakuję walizkę i ciebie, Miś ⭐✈️"},
-{id:"dom-rodzina",land:1,dx:14,dz:-4,icon:"⭐",kind:"dream",title:"Dom i rodzina w przyszłości",when:"Marzenie — ciepło i na spokojnie",img:"kolaz-2026-him",txt:"Kiedyś, na spokojnie: dom pełen ciepła, rodzina, którą sami sobie zbudujemy, i ty obok mnie każdego dnia. Nie zamartwiaj się na zapas, Duduś — idziemy tam krok po kroku, razem.",say:"Dom, rodzina i ty. Moje największe marzenie ma twoje imię, Kotek ⭐🩷"},
-{id:"marzenia-piotrka",land:1,dx:-2,dz:-14,icon:"⭐",kind:"dream",title:"Marzenia Piotrka",when:"Marzenia — rosnąć i robić rzeczy, które kocham",img:"sea-chickle",txt:"A moje własne marzenia? Rozwijać się, tworzyć, robić rzeczy, z których będę dumny — i wracać z nich prosto do ciebie. Bo najfajniejsze w spełnianiu marzeń jest to, że mam komu o nich opowiadać.",say:"I jeszcze moje marzenia… ale zgadnij, kto jest w każdym z nich, Marvvinekk 🥒🩷"},
-{id:"mysl1",land:2,dx:-14,dz:0,icon:"💭",kind:"thought",sit:"koc pod gwiazdami",title:"Myśl: bardzo, bardzo",when:"Kraina Myśli",img:null,txt:"Pamiętaj, że cię bardzo, bardzo mocno kocham i nie wypuszczę cię nigdy ze swojego życia. Wiesz? To moja najważniejsza myśl, codziennie ta sama.",say:"Ta bańka świeci najmocniej, Duduś. Zgadnij dlaczego 🥺🩷"},
-{id:"mysl2",land:2,dx:-4,dz:10,icon:"💭",kind:"thought",title:"Myśl: nie zamartwiaj się",when:"Kraina Myśli",img:null,txt:"Nie zamartwiaj się na zapas, Kotek. Już jest okay. Jutro cię wytulę, całego cię wytulę, i wszystko będzie dobrze.",say:"Jak ci smutno, przyjdź do tej myśli. Ja tu zawsze jestem, Miś 🫶"},
-{id:"mysl3",land:2,dx:8,dz:8,icon:"💭",kind:"thought",title:"Myśl: moja kaczka",when:"Kraina Myśli",img:null,txt:"Ty jesteś moją kaczką. Nie wiem, jak to się stało, ale od lata nie wyobrażam sobie dni bez mojej kaczki.",say:"Kaczkuuu 🦆 Ta myśl sama się uśmiecha, Marvvinekk."},
-{id:"mysl4",land:2,dx:14,dz:-6,icon:"💭",kind:"thought",title:"Myśl: jedzonko to opieka",when:"Kraina Myśli",img:null,txt:"Jak gotuję ci jedzonko, to mówię ci bez słów: jesteś dla mnie ważny, dbam o ciebie, zjedz i odpocznij. Od samego początku tak było.",say:"Jedzonko to mój język miłości, Duduś. Znasz go na pamięć 🍗🩷"},
-{id:"mysl5",land:2,dx:0,dz:-14,icon:"💭",kind:"thought",title:"Myśl: śpij słodko",when:"Kraina Myśli",img:null,txt:"Śpij tam sobie słodko i niech ci się śnią kaczki. A ja rano znów będę, jak zawsze, twój.",say:"Ciii… ta myśl jest na dobranoc, Kotek 🌙🥺"},
-{id:"ev1",land:3,dx:-18,dz:0,icon:"🕰️",kind:"event",title:"Poznanie",when:"27.06.2026, wieczór",img:null,txt:"Pierwsza wiadomość i pierwsze droczenie. Jeszcze nie wiedziałem, że to początek czegoś tak dużego.",say:"Tu zaczyna się oś czasu, Duduś. 27 czerwca 🕰️🩷"},
-{id:"ev2",land:3,dx:-9,dz:6,icon:"🕰️",kind:"event",title:"Oficjalny start historii",when:"11.07.2026",img:null,txt:"Dzień, od którego liczymy nas. Nasza historia ruszyła oficjalnie i już się nie zatrzymała.",say:"11 lipca. Nasz dzień, Marvvinekk 🩷"},
-{id:"ev3",land:3,dx:0,dz:-4,icon:"🕰️",kind:"event",title:"Lato razem",when:"Sierpień 2026",img:"mylove-ciasteczko-serce",txt:"Popeyes, bubble tea, taras, ciasteczko-serce i pocałunek na Pawilonach. Lato, które pachnie tobą.",say:"Lato z tobą smakowało najlepiej, Miś ☀️"},
-{id:"ev4",land:3,dx:9,dz:6,icon:"🕰️",kind:"event",title:"Sztokholm",when:"Listopad–grudzień 2026",img:"sztokholm-statek",txt:"Gamla stan, statek, tęczowa stacja i grudniowy chłód, który przy tobie nie miał znaczenia.",say:"Sztokholm znów, bo był nasz, Duduś 🇸🇪"},
-{id:"ev5",land:3,dx:18,dz:0,icon:"🎆",kind:"event",title:"Sylwester i Nowy Rok",when:"31.12.2026 – 01.01.2027",img:"kolaz-2026-him",txt:"Nowy rok przywitaliśmy razem, z Ogórczakiem, Topperem i Battym, fajerwerkami i życzeniami. Oby każdy kolejny był taki, Kotek.",say:"Szczęśliwego Nowego Roku, Marvvinekk! I każdego następnego ze mną 🎆🩷"}];
+{id:"dom-serce",land:-1,dx:0,dz:0,icon:"🏠",kind:"home",planet:0x7ed957,R:13,sit:"koc i kakao w Domu",
+ title:"Dom — serce naszego świata",when:"Marzenie i plan naszego mieszkanka — jeszcze przed nami",
+ img:"mylove-czarny-kot",ogor:true,
+ txt:"To serce całego świata, Duduś, i nasze marzenie: dom, w którym jest ciepło, pachnie jedzonkiem, na kanapie czeka koc, a w kubkach kakao. Obok kot i jego drapak, a my wreszcie bez pożegnań na dobranoc. Jeszcze przed nami, Kotek — ale tu możesz już usiąść i pobyć.",
+ say:"Tu jest moje miejsce, Duduś. Koc, kakao i ty obok — tak ma wyglądać nasz dom 🥺🩷"},
+{id:"poznanie",land:0,dx:-14,dz:-6,icon:"💬",kind:"place",planet:0x8ed081,
+ title:"Warszawa — nasze poznanie",when:"27.06.2026 · oficjalny start 11.07.2026",img:null,
+ txt:"Tu wszystko się zaczęło, Duduś. Jedno „heloo” i nagle moje dni zaczęły kręcić się wokół ciebie — Pałac Kultury, Wisła i kamienice Warszawy widziały to pierwsze. A 11 lipca nasza historia ruszyła już oficjalnie i od tamtej pory żaden dzień nie jest zwyczajny."},
+{id:"pawilony",land:0,dx:-4,dz:8,icon:"🦆",kind:"place",planet:0xf2c14e,ogor:true,
+ title:"Pawilony — Nowy Świat 22/28",when:"Pierwsza randka · pocałunek 10.08.2026",img:"pawilony-pocalunek",
+ txt:"Za bramą od Nowego Światu 22/28, na dziedzińczyku między małymi pawilonami, przy stolikach pod parasolami: nasza pierwsza randka, double date z Anią i jej dziewczyną, i legendarna „woda z mopa”, symbol naszego początku. A potem ten pocałunek 10 sierpnia… Kotek, tam moje serce zrobiło fikołka.",
+ say:"Pawilony, Nowy Świat 22/28! Pierwsza randka i woda z mopa. Klasyk nad klasykami, Duduś 🦆🩷"},
+{id:"popeyes",land:0,dx:8,dz:12,icon:"🍗",kind:"place",planet:0xffb26b,
+ title:"Chmielna 10 — bubble tea i Popeyes",when:"01.08.2026 Popeyes · 02.08.2026 Chmielna 10",img:"mylove-popeyes",
+ txt:"Sierpień smakował nam najlepiej: Popeyes pierwszego, a drugiego bubble tea na Chmielnej 10. Jedzonko to u nas język miłości, Miś — i ja ten język znam na pamięć."},
+{id:"taras",land:0,dx:14,dz:-2,icon:"☀️",kind:"place",planet:0xffe066,sit:"leżak na tarasie",ogor:true,
+ title:"Taras i dom Marcina",when:"Lato 2026 · 33°C · ciasteczko-serce",img:"mylove-ciasteczko-serce",
+ txt:"Lato, 33 stopnie, opalanie na twoim tarasie i ciasteczko w kształcie serca. Tylko ty, słońce i spokój, którego nigdzie indziej nie znajduję. Usiądź tu ze mną na leżaku, Duduś.",
+ say:"Taras, słoneczko i ty obok. Usiądźmy tu chwilę, Duduś ☀️🩷"},
+{id:"dom",land:0,dx:4,dz:-14,icon:"🏠",kind:"place",planet:0xa7d7a0,
+ title:"Twój dom",when:"Mama zaprasza na jedzonko · Lucek i Omi",img:"mylove-pizze",
+ txt:"Twoja mama zapraszająca mnie na jedzonko, Lucek i Omi kręcący się po domu i to uczucie, że jestem u ciebie przyjęty jak swój. Tam zawsze czuję się bezpiecznie."},
+{id:"sztokholm",land:0,dx:-16,dz:14,icon:"🇸🇪",kind:"place",planet:0x9fd8ef,ogor:true,
+ title:"Sztokholm — Gamla stan",when:"Listopad–grudzień 2026 · Stortorget",img:"sztokholm-statek",
+ txt:"Gamla stan i Stortorget: wąskie, wysokie kamienice w ochrze, czerwieni i żółci, bruk, studnia, statek z masztami, czapla i stacja Stadion z tęczą. Szwecja była piękna, ale najlepsze w niej było to, że byłeś obok mnie.",
+ say:"Sztokholm, Marvvinekk! Statek, tęczowa stacja i ty. Najlepsza wycieczka ever 🇸🇪🐥"},
+{id:"mieszkanko",land:1,dx:-12,dz:0,icon:"⭐",kind:"dream",planet:0xffd6a5,sit:"kakao w naszym mieszkanku",ogor:true,
+ title:"Nasze mieszkanko",when:"Marzenie i plan — jeszcze przed nami",img:"mylove-czarny-kot",
+ txt:"To jeszcze nie istnieje, Kotek — to nasze marzenie i plan: wspólne mieszkanko, kot i drapak, poranki razem, kakao i wieczory bez pożegnań. Bardzo, bardzo chcę, żebyśmy tam kiedyś zamieszkali.",
+ say:"Gwiazdka marzeń… nasze mieszkanko z kotem i drapakiem. Jeszcze przed nami, Duduś ⭐🥺"},
+{id:"podroze",land:1,dx:2,dz:12,icon:"⭐",kind:"dream",planet:0xa0e7e5,
+ title:"Kolejne podróże razem",when:"Marzenie — świat czeka na nas",img:"sztokholm-zachod",
+ txt:"Po Sztokholmie wiem jedno: chcę z tobą zobaczyć jeszcze pół świata. Nowe miasta, zachody słońca i twoja ręka w mojej — gdziekolwiek, byle razem."},
+{id:"dom-rodzina",land:1,dx:14,dz:-4,icon:"⭐",kind:"dream",planet:0xf7b2d9,
+ title:"Dom i rodzina w przyszłości",when:"Marzenie — ciepło i na spokojnie",img:"kolaz-2026-him",
+ txt:"Kiedyś, na spokojnie: dom pełen ciepła, rodzina, którą sami sobie zbudujemy, i ty obok mnie każdego dnia. Nie zamartwiaj się na zapas, Duduś — idziemy tam krok po kroku, razem."},
+{id:"marzenia-piotrka",land:1,dx:-2,dz:-14,icon:"⭐",kind:"dream",planet:0xc3a6ff,
+ title:"Marzenia Piotrka",when:"Marzenia — rosnąć i robić rzeczy, które kocham",img:"sea-chickle",
+ txt:"A moje własne marzenia? Rozwijać się, tworzyć, robić rzeczy, z których będę dumny — i wracać z nich prosto do ciebie. Bo najfajniejsze w spełnianiu marzeń jest to, że mam komu o nich opowiadać."},
+{id:"mysl1",land:2,dx:-14,dz:0,icon:"💭",kind:"thought",planet:0xd9c6ff,sit:"koc pod gwiazdami",
+ title:"Myśl: bardzo, bardzo",when:"Kraina Myśli",img:null,
+ txt:"Pamiętaj, że cię bardzo, bardzo mocno kocham i nie wypuszczę cię nigdy ze swojego życia. Wiesz? To moja najważniejsza myśl, codziennie ta sama."},
+{id:"mysl2",land:2,dx:-4,dz:10,icon:"💭",kind:"thought",planet:0xbde0fe,
+ title:"Myśl: nie zamartwiaj się",when:"Kraina Myśli",img:null,
+ txt:"Nie zamartwiaj się na zapas, Kotek. Już jest okay. Jutro cię wytulę, całego cię wytulę, i wszystko będzie dobrze."},
+{id:"mysl3",land:2,dx:8,dz:8,icon:"💭",kind:"thought",planet:0xffc8dd,
+ title:"Myśl: moja kaczka",when:"Kraina Myśli",img:null,
+ txt:"Ty jesteś moją kaczką. Nie wiem, jak to się stało, ale od lata nie wyobrażam sobie dni bez mojej kaczki."},
+{id:"mysl4",land:2,dx:14,dz:-6,icon:"💭",kind:"thought",planet:0xffd6a5,
+ title:"Myśl: jedzonko to opieka",when:"Kraina Myśli",img:null,
+ txt:"Jak gotuję ci jedzonko, to mówię ci bez słów: jesteś dla mnie ważny, dbam o ciebie, zjedz i odpocznij. Od samego początku tak było."},
+{id:"mysl5",land:2,dx:0,dz:-14,icon:"💭",kind:"thought",planet:0xa2d2ff,
+ title:"Myśl: śpij słodko",when:"Kraina Myśli",img:null,
+ txt:"Śpij tam sobie słodko i niech ci się śnią kaczki. A ja rano znów będę, jak zawsze, twój."},
+{id:"ev1",land:3,dx:-18,dz:0,icon:"🕰️",kind:"event",planet:0x90e0c0,
+ title:"Poznanie",when:"27.06.2026, wieczór",img:null,
+ txt:"Pierwsza wiadomość i pierwsze droczenie. Jeszcze nie wiedziałem, że to początek czegoś tak dużego."},
+{id:"ev2",land:3,dx:-9,dz:6,icon:"🕰️",kind:"event",planet:0xffb3c7,
+ title:"Oficjalny start historii",when:"11.07.2026",img:null,
+ txt:"Dzień, od którego liczymy nas. Nasza historia ruszyła oficjalnie i już się nie zatrzymała."},
+{id:"ev3",land:3,dx:0,dz:-4,icon:"🕰️",kind:"event",planet:0xffe066,
+ title:"Lato razem",when:"Sierpień 2026",img:"mylove-ciasteczko-serce",
+ txt:"Popeyes, bubble tea, taras, ciasteczko-serce i pocałunek na Pawilonach. Lato, które pachnie tobą."},
+{id:"ev4",land:3,dx:9,dz:6,icon:"🕰️",kind:"event",planet:0x9fd8ef,
+ title:"Sztokholm",when:"Listopad–grudzień 2026",img:"sztokholm-statek",
+ txt:"Gamla stan, statek, tęczowa stacja i grudniowy chłód, który przy tobie nie miał znaczenia."},
+{id:"ev5",land:3,dx:18,dz:0,icon:"🎆",kind:"event",planet:0xc3a6ff,
+ title:"Sylwester i Nowy Rok",when:"31.12.2026 – 01.01.2027",img:"kolaz-2026-him",
+ txt:"Nowy rok przywitaliśmy razem, z Ogórczakiem, Topperem i Battym, fajerwerkami i życzeniami. Oby każdy kolejny był taki, Kotek."}];
 const canvas=document.getElementById("c");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0x0b1e38,120,340);
-const camera=new THREE.PerspectiveCamera(58,1,.1,600);
-let camPos=new THREE.Vector3(0,26,118),camTarget=new THREE.Vector3(0,4,0);
-let yaw=0,pitch=-.18,free=true,playing=false,cur=-1,timer=null,sitting=null;
+scene.fog=new THREE.Fog(0x79c7f2,300,640);
+const camera=new THREE.PerspectiveCamera(58,1,.1,1000);
+let camPos=new THREE.Vector3(0,34,225),camTarget=new THREE.Vector3(0,4,0);
+let yaw=0,pitch=-.15,playing=false,cur=-1,timer=null,sitting=null;
 camera.position.copy(camPos);
-scene.add(new THREE.HemisphereLight(0xbfd9ff,0x1a2a1a,.9));
-const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(60,90,40);scene.add(sun);
-const moon=new THREE.PointLight(0xaac4ff,0,300);moon.position.set(-70,70,-60);scene.add(moon);
-/* gwiazdy */
-{const n=1400,pos=new Float32Array(n*3);
-for(let i=0;i<n;i++){const r=260+Math.random()*120,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);
-pos.set([r*Math.sin(p)*Math.cos(t),Math.abs(r*Math.cos(p))*.7-30,r*Math.sin(p)*Math.sin(t)],i*3);}
-const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
-scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:.85})));}
-function label(text,sub,color){
- const cv=document.createElement("canvas");cv.width=640;cv.height=170;const x=cv.getContext("2d");
- x.textAlign="center";x.shadowColor="rgba(0,0,0,.9)";x.shadowBlur=14;
- x.fillStyle=color;x.font="800 54px system-ui,sans-serif";x.fillText(text,320,72);
- if(sub){x.fillStyle="rgba(255,255,255,.92)";x.font="600 34px system-ui,sans-serif";x.fillText(sub,320,126);}
+scene.add(new THREE.HemisphereLight(0xffffff,0x8ed081,.95));
+const sunLight=new THREE.DirectionalLight(0xfff6d8,2.2);sunLight.position.set(80,120,90);scene.add(sunLight);
+/* --- materiały toon + kontury --- */
+const grad=(()=>{const d=new Uint8Array([90,160,230,255]);
+ const t=new THREE.DataTexture(d,4,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t;})();
+const matCache=new Map(),basicCache=new Map();
+function toon(color){if(!matCache.has(color))matCache.set(color,
+ new THREE.MeshToonMaterial({color,gradientMap:grad}));return matCache.get(color);}
+function basic(color){if(!basicCache.has(color))basicCache.set(color,
+ new THREE.MeshBasicMaterial({color}));return basicCache.get(color);}
+const OUTLINE=new THREE.MeshBasicMaterial({color:0x111111,side:THREE.BackSide});
+const GEO={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.SphereGeometry(.5,24,18),
+ cyl:new THREE.CylinderGeometry(.5,.5,1,20),cone:new THREE.ConeGeometry(.5,1,20),
+ cone4:new THREE.ConeGeometry(.72,1,4),torus:new THREE.TorusGeometry(.5,.06,10,40)};
+function add(parent,geo,color,x,y,z,sx,sy,sz,opt={}){
+ const m=new THREE.Mesh(geo,opt.basic?basic(color):toon(color));
+ m.position.set(x,y,z);m.scale.set(sx,sy,sz);
+ if(opt.rx)m.rotation.x=opt.rx;if(opt.ry)m.rotation.y=opt.ry;if(opt.rz)m.rotation.z=opt.rz;
+ if(opt.outline!==false){const o=new THREE.Mesh(geo,OUTLINE);
+  const t=opt.thick||.3;o.scale.set((sx+t)/sx,(sy+t)/sy,(sz+t)/sz);m.add(o);}
+ parent.add(m);return m;}
+const B=(p,w,h,d,c,x,y,z,o)=>add(p,GEO.box,c,x,y,z,w,h,d,o);
+const S=(p,r,c,x,y,z,o)=>add(p,GEO.sph,c,x,y,z,r*2,r*2,r*2,o);
+const CY=(p,r,h,c,x,y,z,o)=>add(p,GEO.cyl,c,x,y,z,r*2,h,r*2,o);
+const CO=(p,r,h,c,x,y,z,o)=>add(p,GEO.cone,c,x,y,z,r*2,h,r*2,o);
+function windows(p,w,h,x,y,z,cols,rows,lit){
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+  const wx=x+(cols===1?0:(i/(cols-1)-.5)*(w-1.1)),wy=y+(rows===1?0:(j/(rows-1)-.5)*(h-1.4));
+  B(p,.62,.85,.08,(lit&&((i+j)%3===0))?0xffd90f:0x274b73,wx,wy,z,{outline:false,basic:true});}}
+function sign(p,text,w,h,bg,x,y,z,o={}){
+ const key=text+bg;let tex=sign.cache.get(key);
+ if(!tex){const cv=document.createElement("canvas");cv.width=512;cv.height=Math.max(96,512*h/w);
+  const g=cv.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
+  g.lineWidth=18;g.strokeStyle="#111";g.strokeRect(9,9,cv.width-18,cv.height-18);
+  g.fillStyle=o.fg||"#111";g.textAlign="center";g.textBaseline="middle";
+  let fs=cv.height*.52;g.font="900 "+fs+"px 'Comic Sans MS',system-ui,sans-serif";
+  while(g.measureText(text).width>cv.width-44&&fs>16){fs-=4;g.font="900 "+fs+"px 'Comic Sans MS',system-ui,sans-serif";}
+  g.fillText(text,cv.width/2,cv.height/2+2);
+  tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;sign.cache.set(key,tex);}
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({map:tex,transparent:false}));
+ m.position.set(x,y,z);if(o.ry)m.rotation.y=o.ry;if(o.rx)m.rotation.x=o.rx;p.add(m);return m;}
+sign.cache=new Map();
+function labelSprite(text,bg,scale=1){
+ const cv=document.createElement("canvas");cv.width=768;cv.height=150;const g=cv.getContext("2d");
+ g.fillStyle=bg;const r=62;g.beginPath();g.roundRect(8,8,cv.width-16,cv.height-16,r);g.fill();
+ g.lineWidth=10;g.strokeStyle="#111";g.stroke();
+ g.fillStyle="#111";g.textAlign="center";g.textBaseline="middle";
+ let fs=58;g.font="900 "+fs+"px 'Comic Sans MS',system-ui,sans-serif";
+ while(g.measureText(text).width>cv.width-70&&fs>20){fs-=3;g.font="900 "+fs+"px 'Comic Sans MS',system-ui,sans-serif";}
+ g.fillText(text,cv.width/2,cv.height/2+3);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
- sp.scale.set(34,9,1);return sp;}
-function iconSprite(icon,color){
- const cv=document.createElement("canvas");cv.width=cv.height=192;const x=cv.getContext("2d");
- x.beginPath();x.arc(96,96,74,0,7);x.fillStyle=color;x.fill();
- x.lineWidth=7;x.strokeStyle="rgba(255,255,255,.9)";x.stroke();
- x.font="92px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(icon,96,102);
+ sp.scale.set(26*scale,5.1*scale,1);return sp;}
+function iconSprite(icon,bg){
+ const cv=document.createElement("canvas");cv.width=cv.height=192;const g=cv.getContext("2d");
+ g.beginPath();g.arc(96,96,80,0,7);g.fillStyle=bg;g.fill();g.lineWidth=11;g.strokeStyle="#111";g.stroke();
+ g.font="92px system-ui,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(icon,96,102);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
- sp.scale.set(7.5,7.5,1);return sp;}
-const islandCenters=[];
-LANDS.forEach((L,li)=>{
- const c=new THREE.Vector3(...L.pos);islandCenters.push(c);
- const isl=new THREE.Group();isl.position.copy(c);
- const top=new THREE.Mesh(new THREE.CylinderGeometry(27,20,5,36),
-   new THREE.MeshStandardMaterial({color:L.color,roughness:.85,flatShading:true}));
- const under=new THREE.Mesh(new THREE.ConeGeometry(19,26,36),
-   new THREE.MeshStandardMaterial({color:0x2a3444,roughness:1,flatShading:true}));
- under.rotation.x=Math.PI;under.position.y=-15;isl.add(top,under);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(27.4,.35,10,72),
-   new THREE.MeshBasicMaterial({color:L.glow,transparent:true,opacity:.8}));
- ring.rotation.x=Math.PI/2;ring.position.y=2.6;isl.add(ring);
- /* drzewka i kryształy */
- for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=8+Math.random()*17;
-  const tree=new THREE.Mesh(new THREE.ConeGeometry(1.6,5+Math.random()*3,7),
-   new THREE.MeshStandardMaterial({color:li===1?0x8a6a1a:0x14532d,roughness:.9,flatShading:true}));
-  tree.position.set(Math.cos(a)*r,5,Math.sin(a)*r);isl.add(tree);}
- for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,r=6+Math.random()*19;
-  const cr=new THREE.Mesh(new THREE.OctahedronGeometry(.9+Math.random()),
-   new THREE.MeshStandardMaterial({color:L.glow,emissive:L.glow,emissiveIntensity:.7,roughness:.2}));
-  cr.position.set(Math.cos(a)*r,4+Math.random()*2,Math.sin(a)*r);isl.add(cr);}
- const lb=label(L.icon+" "+L.name,"","#ffffff");lb.position.y=22;isl.add(lb);
- isl.userData={baseY:c.y,phase:li*1.7};scene.add(isl);L.group=isl;});
-/* świetliste ścieżki między krainami */
-const pathMat=new THREE.LineBasicMaterial({color:0xffd6e8,transparent:true,opacity:.55});
-[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]].forEach(([a,b])=>{
- const A=islandCenters[a],B=islandCenters[b],pts=[];
- for(let i=0;i<=40;i++){const t=i/40,p=A.clone().lerp(B,t);p.y+=Math.sin(t*Math.PI)*14+3;pts.push(p);}
- scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),pathMat));});
-/* punkty */
-const kindColor={place:"#c9184a",dream:"#b97a08",thought:"#5b4bc4",event:"#0e7c86"};
-const sprites=P.map((p,i)=>{
- const c=islandCenters[p.land];
- p.world=new THREE.Vector3(c.x+p.dx,c.y+8,c.z+p.dz);
- const sp=iconSprite(p.icon,kindColor[p.kind]);sp.position.copy(p.world);
- sp.userData.index=i;scene.add(sp);
- const lb=label(p.title.split("—")[0].trim(),"","#ffffff");lb.scale.set(20,5.3,1);
- lb.position.copy(p.world).y-=6;scene.add(lb);p.label=lb;
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,7,8),
-  new THREE.MeshBasicMaterial({color:LANDS[p.land].glow,transparent:true,opacity:.65}));
- beam.position.copy(p.world).y-=4.5;scene.add(beam);
- return sp;});
-/* Ogórczak przewodnik */
-function ogorczak(){
- const g=new THREE.Group();
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(1.7,2.6,8,18),
-  new THREE.MeshStandardMaterial({color:0x3fae4a,roughness:.55}));
- body.position.y=3;g.add(body);
- [-0.65,0.65].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.34,16,16),
-  new THREE.MeshStandardMaterial({color:0x10151c,roughness:.25}));e.position.set(x,4.5,1.45);g.add(e);
-  const h=new THREE.Mesh(new THREE.SphereGeometry(.11,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));
-  h.position.set(x+.12,4.68,1.72);g.add(h);});
- const beak=new THREE.Mesh(new THREE.ConeGeometry(.75,1.5,18),
-  new THREE.MeshStandardMaterial({color:0xe8a812,roughness:.35}));
- beak.rotation.x=Math.PI/2.3;beak.position.set(0,3.7,1.8);g.add(beak);
- const bell=new THREE.Mesh(new THREE.SphereGeometry(.5,18,18),
-  new THREE.MeshStandardMaterial({color:0xd90429,roughness:.3}));
- bell.position.set(0,2.1,1.55);g.add(bell);
- const flame=new THREE.Mesh(new THREE.ConeGeometry(.45,1.5,14),
-  new THREE.MeshStandardMaterial({color:0xffb703,emissive:0xfb8500,emissiveIntensity:.8}));
- flame.position.y=6.4;g.add(flame);
- [-1,1].forEach(s=>{const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.32,1.6,6,10),
-   new THREE.MeshStandardMaterial({color:0x2e9e44,roughness:.6}));
-  arm.position.set(s*2,3.4,0);arm.rotation.z=s*.9;g.add(arm);
-  const foot=new THREE.Mesh(new THREE.SphereGeometry(.62,14,14),
-   new THREE.MeshStandardMaterial({color:0xe8a812,roughness:.5}));
-  foot.scale.set(1,.45,1.4);foot.position.set(s*.85,.35,.5);g.add(foot);});
+ sp.scale.set(6.4,6.4,1);return sp;}
+function tree(p,x,y,z,s=1){CY(p,.22*s,1.6*s,0x8a5a2b,x,y+.8*s,z);
+ S(p,1.15*s,0x2fae4e,x,y+2.4*s,z);S(p,.8*s,0x57cc5e,x+.8*s,y+1.9*s,z+.2);}
+function cloud(p,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+ [[0,0,0,1.5],[1.5,-.15,0,1.05],[-1.5,-.15,0,1.05],[.6,.45,0,1.0]].forEach(([cx,cy,cz,r])=>{
+  const m=S(g,r*s,0xffffff,cx*s,cy*s,cz,{basic:true,thick:.22});m.scale.y*=.62;});
+ p.add(g);return g;}
+function heart(p,x,y,z,s=1,c=0xff5f8f){const g=new THREE.Group();g.position.set(x,y,z);
+ S(g,.55*s,c,-.45*s,.35*s,0);S(g,.55*s,c,.45*s,.35*s,0);
+ CO(g,.85*s,1.5*s,c,0,-.45*s,0,{rx:Math.PI});g.children.forEach(m=>m.scale.z*=.55);p.add(g);return g;}
+function cat(p,x,y,z,c=0x333333,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+ const b=S(g,.55*s,c,0,.55*s,0);b.scale.set(1.15*s,.95*s,1.3*s);
+ S(g,.42*s,c,0,1.25*s,.35*s);
+ [-1,1].forEach(k=>CO(g,.2*s,.45*s,c,k*.28*s,1.72*s,.35*s));
+ [-1,1].forEach(k=>S(g,.09*s,0xffffff,k*.17*s,1.32*s,.72*s,{basic:true,outline:false}));
+ const tail=CY(g,.11*s,1.3*s,c,.62*s,.8*s,-.4*s,{rz:-.7});p.add(g);return g;}
+function drapak(p,x,y,z){CY(p,.55,.25,0xb08968,x,y+.12,z);
+ CY(p,.22,2.6,0xd9b48f,x,y+1.4,z);B(p,1.7,.3,1.7,0x9c6644,x,y+2.85,z);
+ CY(p,.16,1.5,0xd9b48f,x+1.15,y+.85,z+.3);B(p,1.15,.25,1.15,0xb08968,x+1.15,y+1.7,z+.3);
+ S(p,.3,0xff5f8f,x-.55,y+2.1,z+.55);}
+function mug(p,x,y,z,c=0xff5f8f,s=1){CY(p,.42*s,.7*s,c,x,y+.35*s,z);
+ CY(p,.36*s,.1*s,0x6f4e37,x,y+.72*s,z,{outline:false});
+ const h=add(p,GEO.torus,c,x+.48*s,y+.35*s,z,.62*s,.62*s,.62*s);return h;}
+function tableSet(p,x,y,z,umbrella){
+ CY(p,.09,1.1,0x555555,x,y+.55,z);CY(p,1.05,.14,0xffffff,x,y+1.15,z);
+ if(umbrella){CY(p,.07,2.6,0x8a5a2b,x,y+1.6,z);CO(p,1.9,1.0,umbrella,x,y+3.1,z);}
+ [-1,1].forEach(k=>{B(p,.8,.12,.8,0x3a86ff,x+k*1.55,y+.65,z);B(p,.8,1.0,.12,0x3a86ff,x+k*1.9,y+1.1,z);});}
+function kamienica(p,w,h,d,c,x,y,z,roofC=0xb23a48,cols=3,rows=4){
+ B(p,w,h,d,c,x,y+h/2,z);windows(p,w,h,x,y+h/2,z+d/2+.05,cols,rows);
+ const roof=add(p,GEO.cone4,roofC,x,y+h+.9,z,w*1.02,1.8,d*1.02,{ry:Math.PI/4});return roof;}
+function house(p,x,y,z,w=5.4,h=4.2,wall=0xfff1c9,roofC=0xd90429){
+ B(p,w,h,4.4,wall,x,y+h/2,z);
+ add(p,GEO.cone4,roofC,x,y+h+1.25,z,w*1.08,2.5,4.9,{ry:Math.PI/4});
+ B(p,1.15,2.2,.14,0x7f4f24,x,y+1.1,z+2.26);
+ windows(p,w,h,x,y+h/2+.5,z+2.26,3,2,true);
+ B(p,.8,1.7,.8,0xb08968,x+w/2-1,y+h+1.5,z-.6);}
+const ogorArms=[];
+function ogorczak(p,x,y,z,s=1,sitting=true){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(s);
+ const body=add(g,new THREE.CapsuleGeometry(1.05,1.7,6,18),0x3fae4a,0,2.1,0,1,1,.92,{thick:.18});
+ [-0.42,0.42].forEach(ex=>{S(g,.24,0x111111,ex,3.15,.88,{basic:true,outline:false});
+  S(g,.08,0xffffff,ex+.08,3.26,1.06,{basic:true,outline:false});});
+ CO(g,.52,1.05,0xf5a623,0,2.62,1.12,{rx:Math.PI/2.25});
+ S(g,.36,0xd90429,0,1.45,.92);
+ CO(g,.34,1.05,0xffb703,0,4.45,0);
+ [-1,1].forEach(k=>{const arm=add(g,new THREE.CapsuleGeometry(.21,1.05,5,10),0x2e9e44,
+   k*1.28,2.35,.15,1,1,1,{rz:k*.75,thick:.14});ogorArms.push({arm,k,ph:Math.random()*6});
+  const foot=S(g,.42,0xf5a623,k*.55,sitting?.45:.3,sitting?1.25:.55);
+  foot.scale.set(.85,.42,1.5);});
+ if(sitting)B(g,2.5,.35,2.1,0x8a5a2b,0,.18,.55);
+ p.add(g);return g;}
+/* --- niebo: słońce, księżyc, gwiazdy, chmurki --- */
+const starMat=new THREE.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,opacity:0});
+{const n=900,pos=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const r=430,t=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+  pos.set([r*Math.sin(ph)*Math.cos(t),Math.abs(r*Math.cos(ph))*.75-40,r*Math.sin(ph)*Math.sin(t)-60],i*3);}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ scene.add(new THREE.Points(g,starMat));}
+const sunDisc=new THREE.Group();sunDisc.position.set(-190,130,-260);
+S(sunDisc,26,0xffd90f,0,0,0,{basic:true,thick:2});
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+ B(sunDisc,4,20,2,0xffd90f,Math.cos(a)*40,Math.sin(a)*40,0,{basic:true,rz:a+Math.PI/2,thick:1});}
+scene.add(sunDisc);
+const moonDisc=new THREE.Group();moonDisc.position.set(200,140,-260);
+S(moonDisc,22,0xfff6c9,0,0,0,{basic:true,thick:2});
+const moonCut=S(moonDisc,19,0x79c7f2,10,5,4,{basic:true,outline:false});scene.add(moonDisc);
+const skyClouds=[];
+for(let i=0;i<14;i++){const c=cloud(scene,-260+Math.random()*520,55+Math.random()*95,-190+Math.random()*130,2.6+Math.random()*2.4);
+ skyClouds.push({g:c,v:.7+Math.random()*.9});}
+/* --- planety --- */
+const SPREAD=[2.5,2.5,2.35,2.7];
+const kindBg={place:"#ff5f8f",dream:"#ffd90f",thought:"#b8a9ff",event:"#6fe3d4",home:"#ffb3c7"};
+const anim={planets:[],clouds:[],neons:[],bubbles:[],fireworks:[],smoke:[]};
+const pickables=[];
+function planetBase(p){
+ const R=p.R||(p.kind==="thought"?8.6:p.kind==="event"?9.2:10);
+ const g=new THREE.Group();g.position.copy(p.world);
+ const ball=S(g,R,p.planet,0,0,0,{thick:.45});
+ /* jasne łatki na powierzchni jak w kreskówce */
+ [[-R*.45,-R*.35,R*.78,R*.22],[R*.5,-R*.55,R*.68,R*.17],[R*.1,-R*.8,R*.5,R*.14]].forEach(([x,y,z,r])=>{
+  const patch=S(g,r,0xffffff,x,y,z,{basic:true,outline:false});patch.scale.z*=.25;patch.material=
+   new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.28});});
+ const cl=cloud(g,R*.95,R*.72,-2,1.15);anim.clouds.push({g:cl,x:R*.95,ph:Math.random()*6});
+ const cl2=cloud(g,-R*1.02,R*.25,2,.85);anim.clouds.push({g:cl2,x:-R*1.02,ph:Math.random()*6});
+ scene.add(g);p.group=g;p.R=R;p.gy=R*.8;
+ anim.planets.push({g,y:p.world.y,ph:Math.random()*6});
  return g;}
-const guide=ogorczak();scene.add(guide);
-/* Topper i Batty uroczo w tle */
-const topper=new THREE.Group();
-{const b=new THREE.Mesh(new THREE.CapsuleGeometry(1.5,2,8,16),new THREE.MeshStandardMaterial({color:0x22304a,roughness:.6}));b.position.y=2.6;topper.add(b);
- const belly=new THREE.Mesh(new THREE.SphereGeometry(1.25,18,18),new THREE.MeshStandardMaterial({color:0xfff3d6,roughness:.7}));
- belly.scale.set(.85,1.25,.6);belly.position.set(0,2.4,1);topper.add(belly);
- const beak=new THREE.Mesh(new THREE.ConeGeometry(.5,1,14),new THREE.MeshStandardMaterial({color:0xf08c00,roughness:.4}));
- beak.rotation.x=Math.PI/2.3;beak.position.set(0,4.2,1.5);topper.add(beak);
- const ice=new THREE.Mesh(new THREE.CylinderGeometry(4.4,3.6,1,9),new THREE.MeshStandardMaterial({color:0xbfe6ff,roughness:.25,flatShading:true}));
- ice.position.y=-.4;topper.add(ice);
- topper.position.copy(islandCenters[1]).add(new THREE.Vector3(-20,-2,16));scene.add(topper);}
-const batty=new THREE.Group();let batWings=[];
-{const b=new THREE.Mesh(new THREE.CapsuleGeometry(1.1,1.4,8,16),new THREE.MeshStandardMaterial({color:0x3c4454,roughness:.8}));batty.add(b);
- [-1,1].forEach(s=>{const ear=new THREE.Mesh(new THREE.ConeGeometry(.5,1.7,10),new THREE.MeshStandardMaterial({color:0x3c4454,roughness:.8}));
-  ear.position.set(s*.65,1.9,0);ear.rotation.z=-s*.25;batty.add(ear);
-  const wing=new THREE.Mesh(new THREE.ConeGeometry(1.5,5.5,4),new THREE.MeshStandardMaterial({color:0x2b3242,roughness:.7,side:THREE.DoubleSide}));
-  wing.scale.z=.18;wing.position.set(s*3.1,.4,0);wing.rotation.z=s*Math.PI/2.25;batty.add(wing);batWings.push(wing);});
- scene.add(batty);}
-/* UI */
+function buildDom(p){const g=p.group,gy=p.gy;
+ house(g,-1.6,gy-1.2,-2.2,7.2,5.4,0xfff1c9,0xd90429);
+ sign(g,"DOM",3.6,1.25,"#ffd90f",-1.6,gy+4.6,.35);
+ heart(g,-1.6,gy+7.6,-1,1.5);
+ for(let i=0;i<3;i++){const s=S(g,.55+i*.22,0xffffff,1.15,gy+7.3+i*1.25,-2.8,{basic:true,thick:.18});
+  anim.smoke.push({m:s,y:gy+7.3+i*1.25,ph:i*2.1});}
+ /* kanapa z kocem, kakao, jedzonko */
+ B(g,4.6,1.15,2.1,0x3a86ff,2.6,gy+.45,3.4);B(g,4.6,1.9,.55,0x2b6cb0,2.6,gy+1.35,2.45);
+ const blanket=B(g,2.5,.32,2.25,0xff5f8f,1.75,gy+1.18,3.45,{rz:.05});
+ B(g,2.5,.34,.5,0xffd90f,1.75,gy+1.2,4.45);
+ tableSet(g,-4.6,gy-.4,3.6,0);mug(g,-4.9,gy+.85,3.4,0xff5f8f,1.15);mug(g,-4.15,gy+.85,3.85,0x3a86ff,1.15);
+ CY(g,.95,.22,0xffffff,-4.55,gy+.82,3.15);heart(g,-4.55,gy+1.25,3.15,.55,0xd90429);
+ drapak(g,6.3,gy-1.1,.6);cat(g,6.3,gy+1.95,.6,0x2b2b2b,.95);cat(g,-6.6,gy-.7,1.4,0xf4a259,.9);
+ tree(g,-7.4,gy-1.3,-2.6,1.25);tree(g,7.6,gy-1.5,-3.2,1.1);
+ p.ogorGroup=ogorczak(g,3.35,gy+1.05,3.55,.92,true);
+ sign(g,"koc · kakao · my",4.6,1.0,"#ffffff",0,gy-2.4,8.6);}
+function buildWarszawa(p){const g=p.group,gy=p.gy;
+ /* Pałac Kultury: schodkowa wieża z iglicą */
+ B(g,4.6,3.4,4.2,0xf2e3c6,-2.6,gy+1.1,-1.6);B(g,3.4,3.6,3.4,0xe8d3a8,-2.6,gy+4.4,-1.6);
+ B(g,2.2,4.4,2.2,0xf2e3c6,-2.6,gy+8.2,-1.6);CO(g,1.15,3.4,0x8a5a2b,-2.6,gy+12.1,-1.6);
+ windows(g,4.6,3.4,-2.6,gy+1.1,.56,3,3,true);windows(g,2.2,4.4,-2.6,gy+8.2,-.44,2,4,true);
+ kamienica(g,3.2,5.6,3,0xffb3c7,2.8,gy-1.1,-2.4,0x7f4f24,2,4);
+ kamienica(g,2.8,4.4,3,0xffd6a5,5.6,gy-1.3,-.6,0xb23a48,2,3);
+ kamienica(g,2.6,3.8,2.8,0xa0e7e5,-6.2,gy-1.4,-.4,0x4361ee,2,3);
+ /* Wisła dookoła planety */
+ const river=add(g,GEO.torus,0x3a86ff,0,-1.5,0,20.6,20.6,7,{rx:Math.PI/2,thick:.5});
+ river.scale.z=2.2;
+ sign(g,"Warszawa",4.4,1.1,"#ffffff",1.8,gy+3.4,4.6);
+ heart(g,3.4,gy+6.2,2.6,1.0);tree(g,-5.6,gy-1.2,3.4);tree(g,6.4,gy-1.6,2.8,.9);}
+function buildPawilony(p){const g=p.group,gy=p.gy;
+ /* kamienice Nowego Światu w tle + mural */
+ kamienica(g,3.4,7.4,3,0xffd6a5,-5.4,gy-1.2,-4.6,0x7f4f24,2,5);
+ kamienica(g,3.4,8.4,3,0xffb3c7,5.4,gy-1.2,-4.8,0xb23a48,2,6);
+ B(g,4.4,5.6,.5,0x4361ee,0,gy+1.6,-5.4);
+ heart(g,-.9,gy+2.6,-5.05,.95,0xffd90f);S(g,.85,0xff5f8f,1.15,gy+1.2,-5.05).scale.z=.3;
+ /* rząd małych pawilonów z kolorowymi szyldami i neonami */
+ const shops=[[-4.7,0xff5f8f,"BAR","#ff5f8f"],[-1.6,0xffd90f,"KAWA","#ffd90f"],
+              [1.6,0x6fe3d4,"JEDZONKO","#6fe3d4"],[4.7,0xb8a9ff,"DESER","#b8a9ff"]];
+ shops.forEach(([x,c,txt,bg])=>{B(g,2.75,2.7,2.4,0xfffdf4,x,gy+.55,-1.9);
+  B(g,3.0,.45,2.7,c,x,gy+2.1,-1.9);
+  B(g,1.9,1.35,.1,0x274b73,x,gy+.45,-.66,{outline:false,basic:true});
+  const neon=sign(g,txt,2.55,.78,bg,x,gy+2.75,-.62);
+  anim.neons.push({m:neon.material,ph:Math.random()*6});});
+ /* brama od ulicy */
+ B(g,.75,4.6,.75,0xb08968,-3.4,gy+.9,5.6);B(g,.75,4.6,.75,0xb08968,3.4,gy+.9,5.6);
+ B(g,7.6,.8,.8,0x7f4f24,0,gy+3.45,5.6);
+ sign(g,"Nowy Świat 22/28",6.4,1.25,"#ffd90f",0,gy+4.55,5.65);
+ /* dziedzińczyk: stoliki i parasole */
+ CY(g,6.4,.3,0xd9c7a7,0,gy-.75,1.6,{outline:false});
+ tableSet(g,-3.1,gy-.6,2.5,0xff5f8f);tableSet(g,3.3,gy-.6,2.3,0x3a86ff);tableSet(g,.2,gy-.6,4.1,0xffd90f);
+ /* Ogórczak przy stoliku wspomnienia + kaczka */
+ p.ogorGroup=ogorczak(g,-3.1,gy+.15,3.35,.8,true);
+ const duck=new THREE.Group();duck.position.set(4.9,gy-.35,4.3);
+ S(duck,.62,0xffd90f,0,.6,0);S(duck,.45,0xffd90f,0,1.35,.25);
+ CO(duck,.3,.75,0xf08c00,0,1.28,.78,{rx:Math.PI/2.2});g.add(duck);}
+function buildChmielna(p){const g=p.group,gy=p.gy;
+ kamienica(g,3.2,6.2,3,0xffd6a5,-4.6,gy-1.2,-3.4,0xb23a48,2,4);
+ kamienica(g,3.2,5.2,3,0xa0e7e5,4.8,gy-1.2,-3.6,0x4361ee,2,4);
+ B(g,3.6,2.9,2.6,0xfffdf4,-2.2,gy+.65,-1.2);B(g,3.9,.5,2.9,0xff8fab,-2.2,gy+2.35,-1.2);
+ sign(g,"Bubble tea",3.3,.95,"#ffb3c7",-2.2,gy+3.25,.18);
+ B(g,3.6,2.9,2.6,0xfff3e0,2.4,gy+.65,-1.2);B(g,3.9,.5,2.9,0xf08c00,2.4,gy+2.35,-1.2);
+ sign(g,"Popeyes",3.3,.95,"#ffd90f",2.4,gy+3.25,.18);
+ sign(g,"Chmielna 10",4.2,1.05,"#ffffff",0,gy-1.9,6.4);
+ /* wielki kubek bubble tea */
+ const cup=new THREE.Group();cup.position.set(-3.4,gy-.6,3.2);
+ CY(cup,1.05,2.9,0xffe5ec,0,1.45,0);CY(cup,1.12,.35,0xff8fab,0,3.0,0);
+ CY(cup,.16,2.6,0xd90429,.45,4.0,0,{rz:-.28});
+ for(let i=0;i<7;i++)S(cup,.24,0x3b2f2f,-.6+(i%3)*.6,.35+Math.floor(i/3)*.45,.75,{outline:false});
+ g.add(cup);
+ /* kurczak */
+ const ch=new THREE.Group();ch.position.set(3.6,gy-.6,3.1);
+ S(ch,1.05,0xffffff,0,1.15,0);S(ch,.68,0xffffff,0,2.45,.35);
+ CO(ch,.34,.85,0xf08c00,0,2.35,1.12,{rx:Math.PI/2.2});
+ S(ch,.3,0xd90429,0,3.25,.3);S(ch,.24,0xd90429,.4,3.1,.3);S(ch,.24,0xd90429,-.4,3.1,.3);
+ [-1,1].forEach(k=>S(ch,.11,0x111111,k*.28,2.62,.92,{basic:true,outline:false}));
+ g.add(ch);tableSet(g,.1,gy-.6,3.6,0xffd90f);}
+function buildTaras(p){const g=p.group,gy=p.gy;
+ house(g,-2.8,gy-1.1,-3.2,6.2,4.8,0xfff1c9,0xb23a48);
+ /* taras z leżakami */
+ B(g,8.6,.45,4.6,0xc98a5a,1.2,gy-.55,2.6);
+ for(let i=0;i<5;i++)B(g,.18,.5,4.6,0x8a5a2b,-2.6+i*1.9,gy-.5,2.6,{outline:false});
+ [[-.6,0xff5f8f],[2.2,0x3a86ff]].forEach(([x,c])=>{
+  B(g,1.5,.22,3.1,c,x,gy+.05,2.9,{rx:-.12});B(g,1.5,1.7,.22,c,x,gy+.75,1.55,{rx:-.55});});
+ const sunMini=new THREE.Group();sunMini.position.set(6.4,gy+6.4,-2);
+ S(sunMini,1.7,0xffd90f,0,0,0,{basic:true});
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+  B(sunMini,.32,1.5,.2,0xffd90f,Math.cos(a)*2.5,Math.sin(a)*2.5,0,{basic:true,rz:a+Math.PI/2});}
+ g.add(sunMini);sign(g,"33°C",2.5,1.15,"#ffd90f",6.2,gy+3.5,1.8);
+ heart(g,3.9,gy+1.5,4.4,.8,0xd90429); /* ciasteczko-serce */
+ CY(g,.85,.2,0xffffff,3.9,gy+.75,4.4);
+ p.ogorGroup=ogorczak(g,2.2,gy+.25,3.15,.82,true);
+ tree(g,-6.8,gy-1.3,1.6,1.2);tree(g,7.2,gy-1.5,.6);cat(g,-4.9,gy-.5,4.2,0x555555,.85);}
+function buildDomMarcina(p){const g=p.group,gy=p.gy;
+ house(g,0,gy-1.1,-2.6,6.6,5.0,0xffe8cc,0x4361ee);
+ sign(g,"jedzonko u mamy",4.8,1.05,"#ffffff",0,gy+4.9,.2);
+ tableSet(g,-3.6,gy-.6,3.2,0xff8fab);
+ CY(g,.8,.18,0xffffff,-3.6,gy+.68,3.2);heart(g,-3.6,gy+1.15,3.2,.5,0xd90429);
+ cat(g,3.4,gy-.7,3.4,0x2b2b2b,1.0);cat(g,5.0,gy-.7,2.2,0xf4a259,.9);
+ sign(g,"Lucek i Omi",3.4,.95,"#ffd90f",4.2,gy+1.9,4.6);
+ tree(g,-6.6,gy-1.3,-1,1.25);tree(g,6.8,gy-1.4,-2.4,1.1);heart(g,0,gy+7.4,-1,1.1);}
+function buildSztokholm(p){const g=p.group,gy=p.gy;
+ /* Gamla stan / Stortorget: wąskie wysokie kamienice ze szczytami */
+ const cols=[0xd98e4a,0xb23a48,0xe9c46a,0xc1662e,0x9d4edd];
+ cols.forEach((c,i)=>{const x=-5.6+i*2.8,h=6.4+((i*37)%3)*1.1;
+  B(g,2.55,h,2.8,c,x,gy-1+h/2,-3.6);windows(g,2.55,h,x,gy-1+h/2,-2.14,2,5,i%2===0);
+  B(g,1.7,1.0,2.6,c,x,gy-1+h+.5,-3.6);B(g,.95,.95,2.4,c,x,gy-1+h+1.45,-3.6);});
+ /* bruk i studnia na Stortorget */
+ CY(g,5.6,.3,0x9aa5b1,0,gy-.8,.8,{outline:false});
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+  S(g,.42,0x6c757d,Math.cos(a)*4.4,gy-.55,.8+Math.sin(a)*4.4,{outline:false}).scale.y=.45;}
+ CY(g,1.15,.95,0x6c757d,-3.2,gy-.15,2.2);CY(g,.95,.2,0x3a86ff,-3.2,gy+.4,2.2,{outline:false});
+ CY(g,.14,2.4,0x555555,-3.2,gy+1.3,2.2);CO(g,1.5,.9,0xb23a48,-3.2,gy+2.9,2.2);
+ sign(g,"Stortorget",3.8,1.0,"#ffffff",-3.2,gy-1.9,5.2);
+ /* statek z masztami */
+ const ship=new THREE.Group();ship.position.set(3.9,gy-.9,3.4);ship.rotation.y=-.35;
+ B(ship,4.6,1.15,1.7,0x7f4f24,0,.6,0);CO(ship,.85,1.9,0x7f4f24,2.9,.6,0,{rz:-Math.PI/2});
+ [-1.2,.9].forEach(mx=>{CY(ship,.11,5.4,0x5a3a1a,mx,3.4,0);
+  B(ship,1.7,2.0,.1,0xffffff,mx,4.1,.18);B(ship,1.35,1.5,.1,0xffe5ec,mx,2.2,.18);});
+ g.add(ship);p.ogorGroup=ogorczak(g,3.15,gy+.35,4.15,.68,true);
+ /* czapla */
+ const heron=new THREE.Group();heron.position.set(-5.9,gy-.6,3.6);
+ const hb=S(heron,.62,0xadb5bd,0,1.5,0);hb.scale.set(1.35,.85,.8);
+ CY(heron,.13,1.5,0xadb5bd,.72,2.35,0,{rz:-.35});S(heron,.34,0xdee2e6,1.05,3.15,0);
+ CO(heron,.17,1.25,0xf08c00,1.75,3.1,0,{rz:-Math.PI/2.15});
+ [-.25,.25].forEach(z=>CY(heron,.06,1.5,0x555555,0,.75,z));g.add(heron);
+ /* stacja Stadion z tęczą */
+ B(g,3.4,2.6,.6,0x495057,5.9,gy+.4,-.6);
+ [0xd90429,0xf08c00,0xffd90f,0x2fae4e,0x3a86ff].forEach((c,i)=>{
+  const arc=add(g,new THREE.TorusGeometry(1.55-i*.24,.13,8,28,Math.PI),c,5.9,gy+.75,-.22,1,1,1,{outline:false,basic:true});});
+ sign(g,"Stadion",2.7,.85,"#ffffff",5.9,gy+2.5,-.2);}
+function buildMieszkanko(p){const g=p.group,gy=p.gy;
+ B(g,8.8,.5,6.4,0xd9b48f,0,gy-.75,-.6);
+ B(g,8.8,5.6,.45,0xffe5ec,0,gy+2.2,-3.7);
+ B(g,2.6,2.6,.18,0x9fd8ef,-2.5,gy+3.1,-3.42,{outline:false,basic:true});
+ B(g,.16,2.6,.2,0x111111,-2.5,gy+3.1,-3.4,{outline:false,basic:true});
+ B(g,2.6,.16,.2,0x111111,-2.5,gy+3.1,-3.4,{outline:false,basic:true});
+ sign(g,"nasze mieszkanko",5.2,1.1,"#ffd90f",1.6,gy+4.6,-3.4);
+ B(g,4.2,1.1,2.0,0xff8fab,-1.9,gy+.05,1.4);B(g,4.2,1.8,.5,0xe56b8c,-1.9,gy+.9,.55);
+ B(g,2.2,.3,2.1,0xffd90f,-2.8,gy+.72,1.45);
+ drapak(g,3.4,gy-.5,.9);cat(g,3.4,gy+2.45,.9,0x2b2b2b,.95);
+ tableSet(g,.9,gy-.55,3.4,0);mug(g,.65,gy+.85,3.25,0xff5f8f,1.1);mug(g,1.3,gy+.85,3.65,0x3a86ff,1.1);
+ p.ogorGroup=ogorczak(g,1.95,gy-.45,2.5,.85,true);heart(g,-1.9,gy+3.4,.8,.9);}
+function buildPodroze(p){const g=p.group,gy=p.gy;
+ const globe=S(g,2.5,0x3a86ff,-3.2,gy+2.6,-1.4);
+ [[-.8,.9,2.2,.8],[1.1,-.4,2.15,.65],[-.2,-1.3,2.1,.55]].forEach(([x,y,z,r])=>
+  S(g,r,0x2fae4e,-3.2+x,gy+2.6+y,-1.4+z,{outline:false}).scale.z=.35);
+ CY(g,.3,1.4,0x8a5a2b,-3.2,gy-.2,-1.4);
+ /* samolocik */
+ const plane=new THREE.Group();plane.position.set(3.4,gy+4.6,1.2);plane.rotation.z=.18;
+ const fus=add(plane,new THREE.CapsuleGeometry(.62,2.6,5,14),0xffffff,0,0,0,1,1,1,{rz:Math.PI/2,thick:.16});
+ B(plane,1.5,.16,3.6,0xd90429,-.1,-.25,0);B(plane,.9,1.35,.16,0xd90429,-2.05,.55,0);
+ windows(plane,2.4,.6,.35,.18,.6,4,1,true);g.add(plane);
+ B(g,2.2,1.55,.85,0xf08c00,3.2,gy+.1,3.4);B(g,2.25,.3,.9,0xb23a48,3.2,gy+.55,3.4);
+ CY(g,.12,.8,0x555555,3.2,gy+1.2,3.4,{rz:Math.PI/2});
+ sign(g,"razem w świat",4.4,1.05,"#ffffff",0,gy-1.9,6.2);
+ tree(g,-6.4,gy-1.3,2.4);heart(g,5.9,gy+1.6,3.6,.85);}
+function buildDomRodzina(p){const g=p.group,gy=p.gy;
+ house(g,-1.4,gy-1.1,-2.4,6.4,4.9,0xfff1c9,0xd90429);
+ heart(g,-1.4,gy+6.6,-1,1.45);tree(g,4.9,gy-1.2,-1.4,1.5);tree(g,-6.5,gy-1.3,.6,1.15);
+ for(let i=0;i<6;i++)S(g,.34,[0xff5f8f,0xffd90f,0xb8a9ff][i%3],-4.5+i*1.75,gy-.55,3.9,{outline:false});
+ sign(g,"kiedyś, na spokojnie",5.4,1.05,"#ffffff",0,gy-2.1,6.4);
+ cat(g,3.2,gy-.7,3.6,0x2b2b2b,.9);}
+function buildMarzeniaPiotrka(p){const g=p.group,gy=p.gy;
+ B(g,4.6,.35,2.2,0x8a5a2b,-1.8,gy+.75,1.8);
+ [-3.8,.2].forEach(x=>B(g,.35,1.7,1.9,0x7f4f24,x,gy-.1,1.8));
+ B(g,2.5,1.65,.18,0x274b73,-1.8,gy+1.85,1.35,{rx:-.12});
+ B(g,2.15,1.3,.06,0x9fd8ef,-1.8,gy+1.87,1.47,{rx:-.12,outline:false,basic:true});
+ heart(g,-1.8,gy+1.95,1.62,.5);
+ /* rakieta marzeń */
+ const rocket=new THREE.Group();rocket.position.set(4.3,gy-.4,-.6);rocket.rotation.z=-.22;
+ add(rocket,new THREE.CapsuleGeometry(1.05,2.4,6,18),0xffffff,0,2.6,0,1,1,1,{thick:.2});
+ CO(rocket,1.05,1.7,0xd90429,0,5.15,0);S(rocket,.45,0x3a86ff,0,3.3,.95,{basic:true});
+ [-1,1].forEach(k=>B(rocket,.25,1.7,1.1,0xd90429,k*1.15,.85,0,{rz:k*.35}));
+ CO(rocket,.62,1.7,0xffb703,0,-.75,0,{rx:Math.PI});g.add(rocket);
+ [[-5.6,4.6],[.4,6.2],[6.3,4.2]].forEach(([x,y])=>{
+  const st=CO(g,.75,1.7,0xffd90f,x,gy+y,-2.4);st.rotation.z=.4;});
+ sign(g,"tworzyć i wracać do ciebie",6.2,1.05,"#ffffff",0,gy-2.1,6.3);}
+function buildThought(p,emoji,txt){const g=p.group,gy=p.gy;
+ const big=S(g,2.7,0xffffff,0,gy+2.5,-1,{basic:true,thick:.35});big.scale.set(1.25,.92,.72);
+ S(g,1.7,0xffffff,-2.9,gy+1.7,-.6,{basic:true,thick:.3}).scale.z=.7;
+ S(g,1.55,0xffffff,2.9,gy+1.85,-.6,{basic:true,thick:.3}).scale.z=.7;
+ const face=sign(g,emoji,3.2,2.2,"#ffffff",0,gy+2.55,1.15);
+ face.material.transparent=true;
+ [[-2.2,gy-.2,2.6,.75],[-3.1,gy-1.1,3.6,.5],[2.6,gy-.4,2.8,.62]].forEach(([x,y,z,r],i)=>{
+  const b=S(g,r,0xffffff,x,y,z,{basic:true,thick:.22});
+  anim.bubbles.push({m:b,y,ph:i*2.1+Math.random()*3});});
+ sign(g,txt,5.6,1.05,"#ffffff",0,gy-2.2,5.6);
+ tree(g,-5.4,gy-1.4,-1.6,.9);tree(g,5.6,gy-1.4,-1.8,.9);}
+function buildEvent(p){const g=p.group,gy=p.gy;
+ /* wieża zegarowa / kalendarz osi czasu */
+ B(g,2.7,6.4,2.7,0xfffdf4,0,gy+2.1,-2.2);
+ add(g,GEO.cone4,0x0e7c86,0,gy+6.3,-2.2,3.3,1.9,3.3,{ry:Math.PI/4});
+ const face=CY(g,1.05,.22,0xffffff,0,gy+4.3,-.78,{rx:Math.PI/2});
+ B(g,.16,.85,.1,0x111111,0,gy+4.55,-.62,{outline:false,basic:true});
+ B(g,.75,.16,.1,0x111111,.28,gy+4.3,-.62,{outline:false,basic:true});
+ sign(g,p.when.split("·")[0].trim(),4.6,1.05,"#ffffff",0,gy+.35,-.72);
+ heart(g,-3.4,gy+2.2,2.4,.95);tree(g,4.2,gy-1.3,1.6);tree(g,-5.2,gy-1.4,-.6,.9);
+ if(p.id==="ev3"){const s=S(g,1.35,0xffd90f,4.6,gy+5.4,-1.6,{basic:true});
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+   B(g,.26,1.15,.18,0xffd90f,4.6+Math.cos(a)*2.05,gy+5.4+Math.sin(a)*2.05,-1.6,{basic:true,rz:a+Math.PI/2});}}
+ if(p.id==="ev4"){B(g,2.4,3.8,2.2,0xd98e4a,4.4,gy+.8,-2.6);B(g,1.5,.9,2.0,0xd98e4a,4.4,gy+3.1,-2.6);
+  windows(g,2.4,3.8,4.4,gy+.8,-1.44,2,3,true);}
+ if(p.id==="ev5"){
+  /* Topper i Batty tylko tu, we wspomnieniu sylwestrowym */
+  const top=new THREE.Group();top.position.set(-4.1,gy-.6,2.9);
+  add(top,new THREE.CapsuleGeometry(.95,1.25,6,16),0x22304a,0,1.65,0,1,1,.9,{thick:.16});
+  S(top,.78,0xfff3d6,0,1.45,.62).scale.set(.85,1.2,.55);
+  CO(top,.34,.7,0xf08c00,0,2.75,.95,{rx:Math.PI/2.25});
+  [-.34,.34].forEach(x=>S(top,.13,0x111111,x,3.05,.82,{basic:true,outline:false}));
+  CY(top,1.55,.4,0xbfe6ff,0,.1,0);g.add(top);
+  const bat=new THREE.Group();bat.position.set(4.3,gy+2.6,2.6);
+  add(bat,new THREE.CapsuleGeometry(.72,.9,6,16),0x3c4454,0,0,0,1,1,.9,{thick:.15});
+  [-1,1].forEach(k=>{CO(bat,.32,1.05,0x3c4454,k*.42,1.2,0,{rz:-k*.25});
+   const wing=CO(bat,.95,3.4,0x2b3242,k*1.95,.15,0,{rz:k*Math.PI/2.3});wing.scale.z=.18;});
+  [-.26,.26].forEach(x=>S(bat,.12,0xffffff,x,.42,.66,{basic:true,outline:false}));
+  g.add(bat);
+  const cols=[0xff5f8f,0xffd90f,0x6fe3d4,0xb8a9ff];
+  [[-4.6,7.6],[3.8,8.4],[0,9.6]].forEach(([fx,fy],fi)=>{
+   const fw=new THREE.Group();fw.position.set(fx,gy+fy,-3);
+   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+    B(fw,.2,1.7,.16,cols[(fi+i)%4],Math.cos(a)*1.35,Math.sin(a)*1.35,0,{basic:true,outline:false,rz:a+Math.PI/2});}
+   g.add(fw);anim.fireworks.push({g:fw,ph:fi*2.2});});}}
+const BUILDERS={"dom-serce":buildDom,"poznanie":buildWarszawa,"pawilony":buildPawilony,
+ "popeyes":buildChmielna,"taras":buildTaras,"dom":buildDomMarcina,"sztokholm":buildSztokholm,
+ "mieszkanko":buildMieszkanko,"podroze":buildPodroze,"dom-rodzina":buildDomRodzina,
+ "marzenia-piotrka":buildMarzeniaPiotrka,
+ "mysl1":p=>buildThought(p,"🩷","bardzo, bardzo"),"mysl2":p=>buildThought(p,"🫶","nie zamartwiaj się"),
+ "mysl3":p=>buildThought(p,"🦆","moja kaczka"),"mysl4":p=>buildThought(p,"🍗","jedzonko to opieka"),
+ "mysl5":p=>buildThought(p,"🌙","śpij słodko")};
+P.forEach((p,i)=>{
+ if(p.land<0)p.world=new THREE.Vector3(0,0,-8);
+ else{const c=LANDS[p.land].pos,s=SPREAD[p.land];
+  p.world=new THREE.Vector3(c[0]+p.dx*s,c[1]+Math.sin(i*1.7)*3.5,c[2]+p.dz*s);}
+ planetBase(p);(BUILDERS[p.id]||buildEvent)(p);
+ const lb=labelSprite(p.title.split("—")[0].trim(),kindBg[p.kind],p.land<0?1.25:.92);
+ lb.position.copy(p.world).add(new THREE.Vector3(0,p.R+5.2,0));scene.add(lb);p.label=lb;
+ const sp=iconSprite(p.icon,kindBg[p.kind]);
+ sp.position.copy(p.world).add(new THREE.Vector3(p.R*.92,p.R*.55,5));
+ sp.userData.index=i;scene.add(sp);p.sprite=sp;pickables.push(sp);
+ if(p.ogorGroup)p.ogorGroup.traverse(m=>{if(m.isMesh){m.userData.index=i;pickables.push(m);}});});
+/* etykiety krain + świetliste ścieżki */
+LANDS.forEach((L,li)=>{
+ const lb=labelSprite(L.icon+" "+L.name,L.color,1.7);
+ lb.position.set(L.pos[0],L.pos[1]+34,L.pos[2]);scene.add(lb);});
+function pathLine(points,color,opacity){
+ const pts=[];for(let i=0;i<points.length-1;i++){
+  for(let j=0;j<=24;j++){const t=j/24,p=points[i].clone().lerp(points[i+1],t);
+   p.y+=Math.sin(t*Math.PI)*7;pts.push(p);}}
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+  new THREE.LineDashedMaterial({color,dashSize:2.4,gapSize:1.8,transparent:true,opacity}));
+ line.computeLineDistances();scene.add(line);}
+pathLine(P.filter(p=>p.kind==="event").map(p=>p.world),0x0e7c86,.75);
+pathLine([P[0].world,...LANDS.map(L=>new THREE.Vector3(...L.pos))],0xff5f8f,.4);
+const ring=add(scene,GEO.torus,0xff5f8f,0,0,0,24,24,24,{basic:true,outline:false});
+ring.visible=false;
+/* --- UI --- */
 const card=document.getElementById("card"),bubble=document.getElementById("bubble"),favBtn=document.getElementById("fav");
 let favs=[];try{favs=JSON.parse(localStorage.getItem("ogorczak-swiat-ulubione")||"[]");}catch(e){}
-function say(t){bubble.textContent=t;bubble.classList.add("show");}
+let bubbleFor=-1;
+function showBubble(i){if(i<0||!P[i].ogor){bubble.classList.remove("show");bubbleFor=-1;return;}
+ bubble.textContent=P[i].say;bubble.classList.add("show");bubbleFor=i;}
+function hideBubble(){bubble.classList.remove("show");bubbleFor=-1;}
 function saveFavs(){try{localStorage.setItem("ogorczak-swiat-ulubione",JSON.stringify(favs));}catch(e){}}
 let flyTo=null;
 function fly(pos,target){flyTo={pos:pos.clone(),target:target.clone()};}
 function go(i){
  cur=(i+P.length)%P.length;const p=P[cur];sitting=null;
- fly(p.world.clone().add(new THREE.Vector3(0,7,30)),p.world.clone());
- document.getElementById("cTag").textContent={place:"📍 Miejsce",dream:"⭐ Marzenie",thought:"💭 Myśl",event:"🕰️ Wydarzenie"}[p.kind];
+ fly(p.world.clone().add(new THREE.Vector3(0,p.R*.45,p.R*3.4)),p.world.clone().add(new THREE.Vector3(0,p.R*.35,0)));
+ ring.visible=true;ring.position.copy(p.world);
+ const rs=(p.R+1.6)*2;ring.scale.set(rs,rs,rs);
+ document.getElementById("cTag").textContent={place:"📍 Miejsce",dream:"⭐ Marzenie",thought:"💭 Myśl",event:"🕰️ Wydarzenie",home:"🏠 Dom — serce świata"}[p.kind];
  document.getElementById("cTitle").textContent=p.title;
  document.getElementById("cWhen").textContent=p.when+(p.sit?" · możesz tu usiąść: "+p.sit:"");
  document.getElementById("cTxt").textContent=p.txt;
@@ -234,39 +583,37 @@ function go(i){
  card.className="show "+p.kind;
  favBtn.textContent=favs.includes(p.id)?"🩷 Ulubione — zapisane":"🤍 Zapisz jako ulubione";
  favBtn.classList.toggle("on",favs.includes(p.id));
- say(p.say);}
+ showBubble(p.ogor?cur:-1);}
 favBtn.addEventListener("click",()=>{if(cur<0)return;const id=P[cur].id;
  favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];saveFavs();go(cur);});
 function stopPlay(){playing=false;clearInterval(timer);
  document.getElementById("bPlay").textContent="▶ Podróż";document.getElementById("bPlay").classList.remove("on");}
-function startPlay(){free=false;document.getElementById("bFree").classList.remove("on");
+function startPlay(){document.getElementById("bFree").classList.remove("on");
  playing=true;document.getElementById("bPlay").textContent="⏸ Pauza";
  document.getElementById("bPlay").classList.add("on");if(cur<0)go(0);
  clearInterval(timer);timer=setInterval(()=>go(cur+1),9500);}
 document.getElementById("bPlay").addEventListener("click",()=>playing?stopPlay():startPlay());
-document.getElementById("bFree").addEventListener("click",()=>{stopPlay();free=true;sitting=null;
- document.getElementById("bFree").classList.add("on");
- say("Swobodnie, Duduś. Chodź albo lataj WASD, rozglądaj się myszą. Ja lecę z tobą 🥒🩷");});
+document.getElementById("bFree").addEventListener("click",()=>{stopPlay();sitting=null;
+ document.getElementById("bFree").classList.add("on");hideBubble();});
 document.getElementById("bNext").addEventListener("click",()=>{stopPlay();go(cur+1);});
 document.getElementById("bPrev").addEventListener("click",()=>{stopPlay();go(cur-1);});
+document.getElementById("bHome").addEventListener("click",()=>{stopPlay();go(0);});
 document.getElementById("bAll").addEventListener("click",()=>{stopPlay();card.classList.remove("show");
- fly(new THREE.Vector3(0,30,128),new THREE.Vector3(0,4,0));
- say("Cały nasz świat, Marvvinekk. Cztery krainy i ty w środku 🥒🩷");});
+ ring.visible=false;hideBubble();fly(new THREE.Vector3(0,34,225),new THREE.Vector3(0,4,0));});
 document.querySelectorAll("[data-land]").forEach(b=>b.addEventListener("click",()=>{
- stopPlay();const L=LANDS[+b.dataset.land],c=islandCenters[+b.dataset.land];
- fly(c.clone().add(new THREE.Vector3(0,20,58)),c.clone().add(new THREE.Vector3(0,4,0)));
- say(L.icon+" "+L.name+", Duduś. Kliknij punkt, który cię woła 🩷");}));
-const SIT_SPOTS=[{id:"taras",name:"ławka na tarasie"},{id:"mysl1",name:"koc pod gwiazdami"},{id:"mieszkanko",name:"kakao w naszym mieszkanku"}];
+ stopPlay();hideBubble();const L=LANDS[+b.dataset.land],c=new THREE.Vector3(...L.pos);
+ fly(c.clone().add(new THREE.Vector3(0,26,112)),c.clone().add(new THREE.Vector3(0,4,0)));}));
+const SIT_SPOTS=[{id:"dom-serce",name:"koc i kakao w Domu"},{id:"taras",name:"leżak na tarasie"},
+ {id:"mieszkanko",name:"kakao w naszym mieszkanku"},{id:"mysl1",name:"koc pod gwiazdami"}];
 let sitIdx=0;
 document.getElementById("bSit").addEventListener("click",()=>{
  stopPlay();const spot=SIT_SPOTS[sitIdx++%SIT_SPOTS.length];
  const p=P.find(x=>x.id===spot.id);go(P.indexOf(p));sitting=spot.name;
- fly(p.world.clone().add(new THREE.Vector3(0,2.2,13)),p.world.clone().add(new THREE.Vector3(0,1,0)));
- say("Siadamy: "+spot.name+". Spokojnie, bez pośpiechu. Pobądź tu ze mną, Duduś 🥺🩷");});
+ fly(p.world.clone().add(new THREE.Vector3(0,p.R*.28,p.R*1.85)),p.world.clone().add(new THREE.Vector3(0,p.R*.45,0)));});
 document.getElementById("bFavs").addEventListener("click",()=>{
- if(!favs.length){say("Nie masz jeszcze ulubionych, Kotek. Otwórz punkt i kliknij 🤍 Zapisz jako ulubione 🩷");return;}
- const idx=P.findIndex(p=>p.id===favs[0]);stopPlay();go(idx);
- say("Twoje ulubione: "+favs.map(id=>P.find(p=>p.id===id).title).join(" · ")+" 🩷");});
+ if(!favs.length){bubble.textContent="Nie masz jeszcze ulubionych, Kotek. Otwórz planetę i kliknij 🤍 Zapisz jako ulubione 🩷";
+  bubble.classList.add("show");bubbleFor=-2;return;}
+ stopPlay();go(P.findIndex(p=>p.id===favs[0]));});
 document.getElementById("bHide").addEventListener("click",()=>document.body.classList.add("hidebar"));
 document.getElementById("handle").addEventListener("click",()=>document.body.classList.remove("hidebar"));
 /* dźwięk ambientowy WebAudio */
@@ -284,8 +631,7 @@ document.getElementById("bSound").addEventListener("click",function(){
  const noise=ctx.createBufferSource();noise.buffer=buf;noise.loop=true;
  const filt=ctx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=420;
  const ng=ctx.createGain();ng.gain.value=.05;noise.connect(filt);filt.connect(ng);ng.connect(master);noise.start();
- audio={ctx};this.textContent="🔇 Cisza";this.classList.add("on");
- say("Ambient włączony, Duduś. Wiatr, ciepłe akordy i spokój 🌙🩷");});
+ audio={ctx};this.textContent="🔇 Cisza";this.classList.add("on");});
 /* sterowanie swobodne */
 const keys={};
 addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;
@@ -297,23 +643,23 @@ canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};moved=0
 canvas.addEventListener("pointermove",e=>{if(!drag)return;
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
  yaw-=dx*.004;pitch=Math.max(-1.1,Math.min(1.1,pitch-dy*.004));drag={x:e.clientX,y:e.clientY};});
-canvas.addEventListener("pointerup",e=>{drag=null;
- if(moved<6)pick(e.clientX,e.clientY);});
+canvas.addEventListener("pointerup",e=>{drag=null;if(moved<6)pick(e.clientX,e.clientY);});
 canvas.addEventListener("wheel",e=>{e.preventDefault();
  const dir=new THREE.Vector3();camera.getWorldDirection(dir);
- camPos.addScaledVector(dir,-Math.sign(e.deltaY)*6);},{passive:false});
+ camPos.addScaledVector(dir,-Math.sign(e.deltaY)*7);},{passive:false});
 const ray=new THREE.Raycaster();
 function pick(x,y){
  ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,-(y/innerHeight)*2+1),camera);
- const hit=ray.intersectObjects(sprites,false)[0];
- if(hit){stopPlay();go(hit.object.userData.index);}}
-/* dzień/noc wg zegara */
+ const hit=ray.intersectObjects(pickables,false)[0];
+ if(hit&&hit.object.userData.index!==undefined){stopPlay();go(hit.object.userData.index);}}
+/* dzień/noc wg zegara: jasne kreskówkowe niebo w dzień, granat nocą */
 function dayNight(){
  const now=new Date(),h=now.getHours()+now.getMinutes()/60;
  const dayF=Math.max(0,Math.min(1,Math.sin((h-6)/12*Math.PI)));
- const sky=new THREE.Color(0x07111f).lerp(new THREE.Color(0x87b7e8),dayF*.85);
- scene.background=sky;scene.fog.color.copy(sky);
- sun.intensity=.25+dayF*1.5;moon.intensity=(1-dayF)*900;
+ const sky=new THREE.Color(0x14264d).lerp(new THREE.Color(0x79c7f2),dayF);
+ scene.background=sky;scene.fog.color.copy(sky);moonCut.material.color.copy(sky);
+ sunLight.intensity=.55+dayF*1.75;starMat.opacity=(1-dayF)*.95;
+ sunDisc.visible=dayF>.12;moonDisc.visible=dayF<.75;
  document.getElementById("clock").textContent=(dayF>.5?"☀️ ":"🌙 ")+
   now.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+" · "+(dayF>.5?"dzień w naszym świecie":"noc w naszym świecie");}
 dayNight();setInterval(dayNight,30000);
@@ -326,17 +672,30 @@ const clockT=new THREE.Clock();
 function frame(){
  requestAnimationFrame(frame);
  const dt=Math.min(clockT.getDelta(),.05),t=clockT.elapsedTime;
- LANDS.forEach(L=>{L.group.position.y=L.pos[1]+Math.sin(t*.5+L.group.userData.phase)*1.1;});
- sprites.forEach((sp,i)=>{const s=7.5+Math.sin(t*2+i)*0.7;sp.scale.set(s,s,1);});
- topper.rotation.y=Math.sin(t*.6)*.5;topper.position.y=islandCenters[1].y-2+Math.sin(t*.8)*.5;
- batty.position.set(Math.sin(t*.22)*70,34+Math.sin(t*1.3)*4,Math.cos(t*.22)*55-10);
- batty.rotation.y=-t*.22;batWings.forEach((w,i)=>w.rotation.x=Math.sin(t*9)*.55*(i?1:-1));
- if(flyTo){camPos.lerp(flyTo.pos,.045);camTarget.lerp(flyTo.target,.06);
-  if(camPos.distanceTo(flyTo.pos)<.6)flyTo=null;
+ anim.planets.forEach(a=>{a.g.position.y=a.y+Math.sin(t*.45+a.ph)*.8;
+  a.g.rotation.y=Math.sin(t*.22+a.ph)*.055;});
+ anim.clouds.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.35+a.ph)*1.6;});
+ skyClouds.forEach(a=>{a.g.position.x+=a.v*dt;if(a.g.position.x>290)a.g.position.x=-290;});
+ anim.neons.forEach(a=>{a.m.opacity=.82+Math.sin(t*3.2+a.ph)*.18;a.m.transparent=true;});
+ anim.bubbles.forEach(a=>{a.m.position.y=a.y+Math.sin(t*1.4+a.ph)*.35;});
+ anim.fireworks.forEach(a=>{a.g.rotation.z=t*.5+a.ph;
+  const s=.9+Math.sin(t*2.4+a.ph)*.18;a.g.scale.set(s,s,1);});
+ anim.smoke.forEach(a=>{a.m.position.y=a.y+Math.sin(t*.9+a.ph)*.4;
+  a.m.position.x=1.15+Math.sin(t*.6+a.ph)*.35;});
+ ogorArms.forEach(a=>{a.arm.rotation.z=a.k*(.75+Math.sin(t*2.1+a.ph)*.16);});
+ P.forEach((p,i)=>{const s=6.4+Math.sin(t*2+i)*.55;p.sprite.scale.set(s,s,1);});
+ if(ring.visible){const p=P[cur];ring.position.y=p.group.position.y;
+  ring.material.color.setHSL(.94,.85,.62+Math.sin(t*3)*.1);}
+ /* jeden dymek Ogórczaka — tylko gdy jesteś przy jego planecie */
+ if(bubbleFor>=0&&camPos.distanceTo(P[bubbleFor].world)>P[bubbleFor].R*5.2)hideBubble();
+ if(flyTo){const k=1-Math.exp(-dt*2.4);
+  camPos.lerp(flyTo.pos,k);camTarget.lerp(flyTo.target,k);
+  if(camPos.distanceTo(flyTo.pos)<.5)flyTo=null;
   camera.position.copy(camPos);camera.lookAt(camTarget);
-  const d=camTarget.clone().sub(camPos);yaw=Math.atan2(-d.x,-d.z);pitch=Math.asin(d.y/d.length());}
+  const d=camTarget.clone().sub(camPos);yaw=Math.atan2(-d.x,-d.z);
+  pitch=Math.asin(THREE.MathUtils.clamp(d.y/d.length(),-1,1));}
  else{
-  const speed=(keys["shift"]?42:20)*dt;
+  const speed=(keys["shift"]?52:24)*dt;
   const fwd=new THREE.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
   const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
   if(keys["w"]||keys["arrowup"])camPos.addScaledVector(fwd,speed);
@@ -344,17 +703,10 @@ function frame(){
   if(keys["a"]||keys["arrowleft"])camPos.addScaledVector(right,-speed);
   if(keys["d"]||keys["arrowright"])camPos.addScaledVector(right,speed);
   if(keys["q"])camPos.y-=speed;if(keys["e"])camPos.y+=speed;
-  camPos.y=Math.max(-14,Math.min(90,camPos.y));
-  camera.position.copy(camPos);
-  camera.lookAt(camPos.clone().add(fwd));}
- /* Ogórczak towarzyszący */
- const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const gp=camPos.clone().addScaledVector(side,-9).add(new THREE.Vector3(0,-4+Math.sin(t*2.2)*.7,0))
-   .add(new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(13));
- guide.position.lerp(gp,.06);guide.lookAt(camPos.x,guide.position.y,camPos.z);
+  camPos.y=Math.max(-45,Math.min(130,camPos.y));
+  camera.position.copy(camPos);camera.lookAt(camPos.clone().add(fwd));}
  renderer.render(scene,camera);}
 frame();
-setTimeout(()=>say("Cześć, Marvvinekk! To nasz cały świat: miejsca, marzenia, myśli i wydarzenia. Chodź swobodnie albo kliknij ▶ Podróż 🥒🩷"),700);
 </script>
 </body>
 </html>
