@@ -83,7 +83,7 @@ const P=[
 {id:"dom-serce",land:-1,dx:0,dz:0,icon:"🏠",kind:"home",planet:0x7ed957,R:13,sit:"koc i kakao w Domu",
  title:"Dom — Marywilska 60D, Miasto Moje",when:"Żerań, Białołęka · serce świata · wspólne mieszkanko to marzenie i plan",
  img:"mylove-czarny-kot",ogor:true,
- txt:"To serce całego świata, Duduś: moja okolica, Marywilska 60D na osiedlu Miasto Moje, warszawski Żerań. Białe i szare bloki z żółtymi akcentami, balkony, zielone dziedzińce, alejki i place zabaw, obok Kanał Żerański i Park Żerański. A moje marzenie? Żeby w tym ciepłym świetle okna był kiedyś nasz wspólny dom: koc, kakao, jedzonko, kot i drapak — i my bez pożegnań na dobranoc. Usiądź tu ze mną, Kotek.",
+ txt:"To serce całego świata, Duduś: moja okolica, Marywilska 60D na osiedlu Miasto Moje, warszawski Żerań. Białe i szare bloki z żółtymi akcentami, balkony, zielone dziedzińce, alejki i place zabaw, obok Kanał Żerański i Park Żerański. A moje marzenie? Żeby w tym ciepłym świetle okna był kiedyś nasz wspólny dom: koc, kakao, jedzonko, kot i drapak — i my bez pożegnań na dobranoc. Usiądź tu ze mną, Kotek. A pod blokiem jest przekrój mieszkania: salon, kuchnia, sypialnia i łazienka, jak u mnie w środku.",
  say:"Marywilska 60D, Duduś — tu mieszkam. Koc, kakao i ty obok, tak ma wyglądać nasz dom 🥺🩷"},
 {id:"poznanie",land:0,dx:-14,dz:-6,icon:"💬",kind:"place",planet:0x8ed081,
  title:"Warszawa — nasze poznanie",when:"27.06.2026 · oficjalny start 11.07.2026",img:null,
@@ -320,6 +320,144 @@ function blok(p,x,y,z,w,h,d,wall,accent,ry=0,warm=false){
    B(g,.1,.75,1.0,0x495057,wx+.82,wy-.35,d/2+.55,{outline:false});}}
  B(g,1.25,2.3,.16,0x495057,w*.28,1.15,d/2+.08);       /* wejście do klatki */
  return g;}
+
+/* --- przekrój mieszkania (model inspirowany wnętrzem, bez zdjęć) --- */
+function roomShell(g,x,y,label,wall){
+ const r=new THREE.Group();r.position.set(x,y,0);g.add(r);
+ B(r,8.7,5.3,.35,wall,0,0,-1.8);                       /* ściana tylna */
+ B(r,8.7,.35,3.9,0xc98a5a,0,-2.65,.05);                /* drewniana podłoga */
+ for(let i=0;i<6;i++)B(r,8.7,.38,.07,0xa9713f,0,-2.62,-1.45+i*.62,{outline:false});
+ B(r,.35,5.3,3.9,0xfff6e5,-4.35,0,.05);B(r,.35,5.3,3.9,0xfff6e5,4.35,0,.05);
+ B(r,8.7,.35,3.9,0xffffff,0,2.65,.05);
+ sign(r,label,2.9,.72,"#ffd90f",-2.6,2.15,-1.55);
+ return r;}
+function plant(p,x,y,z,s=1){CY(p,.32*s,.55*s,0xb23a48,x,y+.28*s,z);
+ S(p,.62*s,0x2fae4e,x,y+1.05*s,z);S(p,.45*s,0x57cc5e,x+.42*s,y+.82*s,z+.1);
+ S(p,.4*s,0x1d7a3a,x-.42*s,y+.85*s,z);}
+function buildInterior(g){
+ const home=new THREE.Group();home.position.set(0,-17.8,9.5);g.add(home);
+ sign(home,"Dom w środku — przekrój",7.6,1.25,"#ffb3c7",0,6.15,-.5);
+ B(home,18.4,.55,4.6,0xb23a48,0,5.55,0);               /* dach przekroju */
+ /* SALON */
+ const salon=roomShell(home,-4.5,2.75,"salon",0xfff6e5);
+ B(salon,3.1,2.9,.14,0xbde0fe,2.2,.55,-1.58,{outline:false,basic:true}); /* okno */
+ B(salon,2.5,2.7,.08,0xffffff,2.2,.5,-1.48,{outline:false,basic:true});  /* firana */
+ B(salon,.75,3.3,.2,0x2b2d42,.35,.55,-1.45);B(salon,.75,3.3,.2,0x2b2d42,4.05,.55,-1.45);
+ B(salon,3.9,.14,2.3,0xe8dcc3,-.7,-2.42,.55,{outline:false});            /* dywan */
+ B(salon,3.7,1.05,1.75,0x2b6cb0,-1.5,-1.85,.15);                          /* niebieska kanapa */
+ B(salon,3.7,1.7,.5,0x1d4e89,-1.5,-1.05,-.62);
+ B(salon,.55,1.5,1.75,0x1d4e89,-3.45,-1.45,.15);B(salon,.55,1.5,1.75,0x1d4e89,.45,-1.45,.15);
+ B(salon,1.9,.28,1.85,0xff5f8f,-2.25,-1.28,.2);                          /* koc */
+ B(salon,2.0,.16,1.05,0x8a5a2b,-.7,-1.75,1.55);                          /* stolik */
+ mug(salon,-1.15,-1.66,1.5,0xff5f8f,.85);mug(salon,-.25,-1.66,1.65,0x3a86ff,.85);
+ /* łukowa lampa z kulistymi żarówkami */
+ CY(salon,.09,3.6,0x111111,-3.9,-.65,-.9);
+ const arc=add(salon,new THREE.TorusGeometry(1.85,.075,8,24,Math.PI/1.7),0x111111,-2.05,1.15,-.9,1,1,1,{outline:false,basic:true});
+ [[-.55,2.15],[.35,1.95],[1.05,1.5]].forEach(([x,y])=>S(salon,.3,0xfff3b0,x,y,-.9,{basic:true,thick:.14}));
+ /* telewizor na drewnianej szafce */
+ B(salon,2.5,.95,.8,0xa9713f,2.9,-1.95,.9);
+ B(salon,2.45,1.5,.16,0x111111,2.9,-.62,.95);
+ B(salon,2.15,1.22,.06,0x6fe3d4,2.9,-.62,1.05,{outline:false,basic:true});
+ heart(salon,2.9,-.55,1.12,.55);
+ /* regał z roślinami i ramkami, szafa z rośliną, stół z obrusem */
+ B(salon,1.35,3.1,.55,0x8a5a2b,-3.75,-.85,-1.25);
+ [-1.9,-.85,.2].forEach(y=>B(salon,1.35,.14,.65,0xd9b48f,-3.75,y,-1.2,{outline:false}));
+ plant(salon,-3.95,-.78,-1.15,.62);B(salon,.62,.8,.1,0xffd90f,-3.45,.65,-1.2);
+ B(salon,1.55,3.5,.75,0xa9713f,3.85,-.7,-1.15);plant(salon,3.85,1.05,-1.15,.95);
+ CY(salon,1.0,.16,0xffffff,1.15,-1.55,1.55);CY(salon,.12,1.0,0x8a5a2b,1.15,-2.05,1.55);
+ drapak(salon,-3.55,-2.5,1.35);cat(salon,-3.55,-.05,1.35,0x2b2b2b,.78);
+ /* KUCHNIA */
+ const kuch=roomShell(home,4.5,2.75,"kuchnia",0xfff6e5);
+ B(kuch,5.6,1.55,.85,0x14532d,-1.1,1.55,-1.25);        /* ciemnozielone szafki górne */
+ B(kuch,5.6,1.75,1.05,0x14532d,-1.1,-1.55,-1.1);       /* dolne */
+ for(let i=0;i<4;i++){B(kuch,.1,1.3,.06,0x0b3520,-3.1+i*1.35,1.55,-.8,{outline:false});
+  B(kuch,.1,1.45,.06,0x0b3520,-3.1+i*1.35,-1.55,-.54,{outline:false});
+  S(kuch,.09,0xffd90f,-2.55+i*1.35,-1.05,-.5,{basic:true,outline:false});}
+ B(kuch,5.8,.24,1.25,0xc98a5a,-1.1,-.58,-1.05);         /* drewniany blat */
+ B(kuch,1.7,.2,.95,0x111111,-2.5,-.48,-1.05);           /* czarny zlew */
+ CY(kuch,.09,1.25,0x111111,-2.5,.2,-1.42);
+ B(kuch,.1,.12,.85,0x111111,-2.5,.82,-1.05,{outline:false,basic:true});
+ B(kuch,1.45,1.0,.9,0x343a40,.55,.05,-1.15);            /* mikrofalówka */
+ B(kuch,.95,.68,.07,0x111111,.35,.05,-.67,{outline:false,basic:true});
+ B(kuch,.3,.68,.07,0xadb5bd,1.05,.05,-.67,{outline:false,basic:true});
+ B(kuch,.95,.1,.65,0xd9b48f,-.75,-.42,-.85,{ry:.3});    /* deska */
+ B(kuch,.72,.95,.07,0xffffff,1.55,-1.25,-.5);           /* ściereczka w kratkę */
+ [-.18,.12].forEach(dx=>B(kuch,.09,.95,.05,0xd90429,1.55+dx,-1.25,-.45,{outline:false,basic:true}));
+ [-.25,.15].forEach(dy=>B(kuch,.72,.09,.05,0xd90429,1.55,-1.25+dy,-.45,{outline:false,basic:true}));
+ B(kuch,1.75,4.3,1.15,0x1c1c1c,3.15,-.3,-1.05);         /* czarna lodówka */
+ B(kuch,1.75,.12,.06,0x495057,3.15,.85,-.45,{outline:false});
+ [[2.65,.2,0xff5f8f],[3.15,-.35,0xffd90f],[3.6,.35,0x6fe3d4],[2.9,-1.1,0xb8a9ff],[3.55,-1.35,0x57cc5e]]
+  .forEach(([x,y,c])=>S(kuch,.14,c,x,y,-.42,{basic:true,outline:false}).scale.z=.45);
+ B(kuch,1.15,3.0,.55,0x8a5a2b,-4.0,-.95,-1.25);         /* regał obok */
+ [-1.9,-.9,.1].forEach(y=>B(kuch,1.15,.13,.62,0xd9b48f,-4.0,y,-1.2,{outline:false}));
+ plant(kuch,-4.0,-.83,-1.15,.6);mug(kuch,-4.0,.18,-1.15,0xff8fab,.8);
+ /* SYPIALNIA */
+ const syp=roomShell(home,-4.5,-2.75,"sypialnia",0x1d3557);
+ for(let i=0;i<16;i++){const tx=-3.9+(i%8)*1.12,ty=-1.7+Math.floor(i/8)*2.5;
+  const tri=CO(syp,.42,.8,0xd4af37,tx,ty,-1.56,{outline:false,basic:true});
+  tri.scale.z=.14;tri.rotation.z=(i%2?Math.PI:0);}     /* złote trójkąty na granacie */
+ B(syp,2.7,3.0,.14,0xbde0fe,2.75,.55,-1.58,{outline:false,basic:true}); /* okno */
+ B(syp,2.7,1.15,.1,0xe9ecef,2.75,1.55,-1.48,{outline:false});          /* roleta */
+ for(let i=0;i<4;i++)B(syp,2.7,.07,.06,0xadb5bd,2.75,1.15+i*.28,-1.42,{outline:false});
+ /* drewniane łóżko, biała pościel w kratkę */
+ B(syp,4.3,.65,2.5,0xa9713f,-1.35,-2.05,.25);
+ B(syp,.4,2.2,2.5,0x8a5a2b,-3.65,-1.35,.25);
+ B(syp,4.05,.5,2.3,0xffffff,-1.3,-1.5,.25);
+ for(let i=0;i<5;i++)B(syp,.09,.54,2.3,0xadb5bd,-3.0+i*.85,-1.5,.25,{outline:false});
+ for(let i=0;i<3;i++)B(syp,4.05,.54,.09,0xadb5bd,-1.3,-1.5,-.55+i*.8,{outline:false});
+ B(syp,1.25,.42,1.7,0xffffff,-3.05,-1.18,.25);
+ B(syp,1.05,1.35,.85,0x8a5a2b,-3.75,-1.8,1.55);         /* szafka nocna */
+ S(syp,.3,0xfff3b0,-3.75,-.85,1.55,{basic:true,thick:.13});
+ /* szafa z lustrzanymi drzwiami i walizkami na górze */
+ B(syp,2.5,3.9,.9,0xd9b48f,3.55,-.55,-1.05);
+ B(syp,1.05,3.5,.1,0xcfe8f5,2.95,-.55,-.56,{outline:false,basic:true});
+ B(syp,1.05,3.5,.1,0xcfe8f5,4.15,-.55,-.56,{outline:false,basic:true});
+ B(syp,1.35,.62,.75,0xb23a48,3.05,1.72,-1.05);          /* walizki */
+ B(syp,1.1,.55,.7,0x274b73,4.15,1.68,-1.05);
+ /* biurko z czarnym fotelem */
+ B(syp,2.3,.18,1.05,0xc98a5a,.65,-1.25,1.25);
+ [-.35,1.65].forEach(x=>B(syp,.18,1.25,.9,0x8a5a2b,x,-1.95,1.25));
+ B(syp,1.15,1.5,.55,0x1c1c1c,.75,-1.15,2.15);           /* czarny fotel */
+ B(syp,1.15,.28,1.0,0x343a40,.75,-1.95,1.85);
+ CY(syp,.09,.75,0x111111,.75,-2.35,1.85);
+ /* lampa sufitowa: trzy klosze w druciane klatki */
+ CY(syp,.06,.75,0x111111,-1.2,2.25,.3,{outline:false});
+ [-2.15,-1.2,-.25].forEach(x=>{CY(syp,.05,.6,0x111111,x,1.95,.3,{outline:false});
+  S(syp,.27,0xfff3b0,x,1.5,.3,{basic:true,outline:false});
+  const cage=add(syp,GEO.cone,0x111111,x,1.5,.3,1.05,1.15,1.05,{outline:false});
+  cage.material=new THREE.MeshBasicMaterial({color:0x111111,wireframe:true});});
+ /* ŁAZIENKA */
+ const laz=roomShell(home,4.5,-2.75,"łazienka",0xe8dcc3);
+ for(let i=0;i<5;i++)B(laz,8.7,.07,.05,0xcbb894,0,-2.1+i*1.05,-1.6,{outline:false}); /* fugi płytek */
+ for(let i=0;i<8;i++)B(laz,.07,5.3,.05,0xcbb894,-3.85+i*1.1,0,-1.6,{outline:false});
+ /* prysznic walk-in: szklana ścianka w czarnej ramie, deszczownica */
+ B(laz,2.9,.22,2.6,0xffffff,-2.7,-2.45,.35);
+ const glass=B(laz,.1,3.9,2.5,0xbde0fe,-1.15,-.45,.35,{outline:false});
+ glass.material=new THREE.MeshBasicMaterial({color:0xbde0fe,transparent:true,opacity:.38});
+ B(laz,.18,4.0,.18,0x111111,-1.15,-.45,1.62,{outline:false,basic:true});
+ B(laz,.18,4.0,.18,0x111111,-1.15,-.45,-.92,{outline:false,basic:true});
+ B(laz,.18,.18,2.7,0x111111,-1.15,1.55,.35,{outline:false,basic:true});
+ CY(laz,.07,2.2,0x111111,-3.7,.55,-1.35);
+ B(laz,.1,.12,1.5,0x111111,-3.7,1.68,-.7,{outline:false,basic:true});
+ CY(laz,.62,.16,0x343a40,-3.7,1.55,.05);                 /* deszczownica */
+ for(let i=0;i<5;i++)CY(laz,.035,1.7,0x6fc3ff,-4.05+i*.18,.65,.05,{outline:false,basic:true});
+ /* umywalka nablatowa na drewnianym blacie */
+ B(laz,2.6,.28,1.15,0xc98a5a,.75,-.85,-1.05);
+ B(laz,2.3,1.35,.95,0xa9713f,.75,-1.7,-1.1);
+ CY(laz,.68,.5,0xffffff,.75,-.42,-1.0);
+ CY(laz,.07,.85,0x111111,.75,.05,-1.48);
+ B(laz,1.5,1.9,.1,0xcfe8f5,.75,1.25,-1.58,{outline:false,basic:true}); /* lustro */
+ /* wisząca toaleta przy drewnianej zabudowie */
+ B(laz,1.7,3.4,.5,0xc98a5a,2.75,-.75,-1.35);
+ const wc=S(laz,.62,0xffffff,2.75,-1.55,-.55);wc.scale.set(1.05,.72,1.5);
+ CY(laz,.55,.16,0xffffff,2.75,-1.12,-.5);
+ /* pralka */
+ B(laz,1.65,2.15,1.35,0xffffff,3.95,-1.42,.85);
+ const door=CY(laz,.58,.14,0x274b73,3.95,-1.5,1.56,{rx:Math.PI/2});
+ CY(laz,.16,.1,0xadb5bd,3.45,-.62,1.56,{rx:Math.PI/2,outline:false});
+ sign(laz,"ciepła woda i spokój",3.6,.75,"#bde0fe",.6,2.15,-1.5);
+ return home;}
+
 function buildDom(p){const g=p.group,gy=p.gy;
  /* osiedle Miasto Moje, Żerań: niska nowoczesna zabudowa,
     białe/szare bloki z żółtymi akcentami i balkonami */
@@ -363,14 +501,9 @@ function buildDom(p){const g=p.group,gy=p.gy;
  canal.scale.z=2.0;
  sign(g,"Kanał i Park Żerański",5.4,1.0,"#bde0fe",-8.3,gy+3.4,4.9);
  sign(g,"Warszawa Żerań",4.2,.95,"#ffffff",8.5,gy+4.6,3.9);
- /* ciepły kącik marzenia: kanapa z kocem, kakao, jedzonko, kot i drapak */
- B(g,4.4,1.1,2.0,0x3a86ff,2.7,gy-.05,2.9);B(g,4.4,1.85,.55,0x2b6cb0,2.7,gy+.85,2.0);
- B(g,2.4,.32,2.15,0xff5f8f,1.85,gy+.68,2.95,{rz:.05});
- B(g,2.4,.34,.5,0xffd90f,1.85,gy+.7,3.95);
- tableSet(g,-.9,gy-.65,4.3,0);mug(g,-1.2,gy+.6,4.1,0xff5f8f,1.1);mug(g,-.5,gy+.6,4.55,0x3a86ff,1.1);
- CY(g,.9,.2,0xffffff,-.85,gy+.58,3.95);heart(g,-.85,gy+1.0,3.95,.5,0xd90429);
- drapak(g,6.1,gy-.7,5.6);cat(g,6.1,gy+2.35,5.6,0x2b2b2b,.9);
- p.ogorGroup=ogorczak(g,3.45,gy+.55,3.05,.9,true);}
+ /* przekrój mieszkania pod planetą; Ogórczak siedzi w salonie */
+ buildInterior(g);
+ p.ogorGroup=ogorczak(g,-6.2,-16.35,9.8,.82,true);}
 function buildWarszawa(p){const g=p.group,gy=p.gy;
  /* Pałac Kultury: schodkowa wieża z iglicą */
  B(g,4.6,3.4,4.2,0xf2e3c6,-2.6,gy+1.1,-1.6);B(g,3.4,3.6,3.4,0xe8d3a8,-2.6,gy+4.4,-1.6);
@@ -622,7 +755,8 @@ let flyTo=null;
 function fly(pos,target){flyTo={pos:pos.clone(),target:target.clone()};}
 function go(i){
  cur=(i+P.length)%P.length;const p=P[cur];sitting=null;
- fly(p.world.clone().add(new THREE.Vector3(0,p.R*.45,p.R*3.4)),p.world.clone().add(new THREE.Vector3(0,p.R*.35,0)));
+ if(p.id==="dom-serce")fly(p.world.clone().add(new THREE.Vector3(0,-1,58)),p.world.clone().add(new THREE.Vector3(0,-5,0)));
+ else fly(p.world.clone().add(new THREE.Vector3(0,p.R*.45,p.R*3.4)),p.world.clone().add(new THREE.Vector3(0,p.R*.35,0)));
  ring.visible=true;ring.position.copy(p.world);
  const rs=(p.R+1.6)*2;ring.scale.set(rs,rs,rs);
  document.getElementById("cTag").textContent={place:"📍 Miejsce",dream:"⭐ Marzenie",thought:"💭 Myśl",event:"🕰️ Wydarzenie",home:"🏠 Dom — serce świata"}[p.kind];
@@ -661,7 +795,8 @@ let sitIdx=0;
 document.getElementById("bSit").addEventListener("click",()=>{
  stopPlay();const spot=SIT_SPOTS[sitIdx++%SIT_SPOTS.length];
  const p=P.find(x=>x.id===spot.id);go(P.indexOf(p));sitting=spot.name;
- fly(p.world.clone().add(new THREE.Vector3(0,p.R*.28,p.R*1.85)),p.world.clone().add(new THREE.Vector3(0,p.R*.45,0)));});
+ if(p.id==="dom-serce")fly(p.world.clone().add(new THREE.Vector3(0,-11,34)),p.world.clone().add(new THREE.Vector3(0,-14.5,6)));
+ else fly(p.world.clone().add(new THREE.Vector3(0,p.R*.28,p.R*1.85)),p.world.clone().add(new THREE.Vector3(0,p.R*.45,0)));});
 document.getElementById("bFavs").addEventListener("click",()=>{
  if(!favs.length){bubble.textContent="Nie masz jeszcze ulubionych, Kotek. Otwórz planetę i kliknij 🤍 Zapisz jako ulubione 🩷";
   bubble.classList.add("show");bubbleFor=-2;return;}
