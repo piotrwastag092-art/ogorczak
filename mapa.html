@@ -81,10 +81,10 @@ const LANDS=[
    we wspomnieniu/marzeniu i mówi jeden dymek, gdy jesteś przy tej planecie. */
 const P=[
 {id:"dom-serce",land:-1,dx:0,dz:0,icon:"🏠",kind:"home",planet:0x7ed957,R:13,sit:"koc i kakao w Domu",
- title:"Dom — serce naszego świata",when:"Marzenie i plan naszego mieszkanka — jeszcze przed nami",
+ title:"Dom — Marywilska 60D, Miasto Moje",when:"Żerań, Białołęka · serce świata · wspólne mieszkanko to marzenie i plan",
  img:"mylove-czarny-kot",ogor:true,
- txt:"To serce całego świata, Duduś, i nasze marzenie: dom, w którym jest ciepło, pachnie jedzonkiem, na kanapie czeka koc, a w kubkach kakao. Obok kot i jego drapak, a my wreszcie bez pożegnań na dobranoc. Jeszcze przed nami, Kotek — ale tu możesz już usiąść i pobyć.",
- say:"Tu jest moje miejsce, Duduś. Koc, kakao i ty obok — tak ma wyglądać nasz dom 🥺🩷"},
+ txt:"To serce całego świata, Duduś: moja okolica, Marywilska 60D na osiedlu Miasto Moje, warszawski Żerań. Białe i szare bloki z żółtymi akcentami, balkony, zielone dziedzińce, alejki i place zabaw, obok Kanał Żerański i Park Żerański. A moje marzenie? Żeby w tym ciepłym świetle okna był kiedyś nasz wspólny dom: koc, kakao, jedzonko, kot i drapak — i my bez pożegnań na dobranoc. Usiądź tu ze mną, Kotek.",
+ say:"Marywilska 60D, Duduś — tu mieszkam. Koc, kakao i ty obok, tak ma wyglądać nasz dom 🥺🩷"},
 {id:"poznanie",land:0,dx:-14,dz:-6,icon:"💬",kind:"place",planet:0x8ed081,
  title:"Warszawa — nasze poznanie",when:"27.06.2026 · oficjalny start 11.07.2026",img:null,
  txt:"Tu wszystko się zaczęło, Duduś. Jedno „heloo” i nagle moje dni zaczęły kręcić się wokół ciebie — Pałac Kultury, Wisła i kamienice Warszawy widziały to pierwsze. A 11 lipca nasza historia ruszyła już oficjalnie i od tamtej pory żaden dzień nie jest zwyczajny."},
@@ -303,22 +303,74 @@ function planetBase(p){
  scene.add(g);p.group=g;p.R=R;p.gy=R*.8;
  anim.planets.push({g,y:p.world.y,ph:Math.random()*6});
  return g;}
+function blok(p,x,y,z,w,h,d,wall,accent,ry=0,warm=false){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);
+ B(g,w,h,d,wall,0,h/2,0);
+ B(g,w+.5,.45,d+.5,0x6c757d,0,h+.2,0);               /* płaski dach */
+ B(g,w*.24,h,.14,accent,-w*.34,h/2,d/2+.06,{outline:false}); /* żółty akcent */
+ const floors=Math.max(2,Math.round(h/1.9)),cols=Math.max(2,Math.round(w/1.9));
+ for(let f=0;f<floors;f++)for(let c=0;c<cols;c++){
+  const wx=(c/(cols-1)-.5)*(w-1.6),wy=1.25+f*(h-2.1)/Math.max(1,floors-1);
+  const lit=warm&&((f*3+c)%3===0);
+  B(g,.95,1.15,.1,lit?0xffd166:0x274b73,wx,wy,d/2+.07,{outline:false,basic:true});
+  if(c%2===0&&f<floors){ /* balkon */
+   B(g,1.7,.18,1.0,0xdee2e6,wx,wy-.78,d/2+.55);
+   B(g,1.7,.75,.1,0x495057,wx,wy-.35,d/2+1.02,{outline:false});
+   B(g,.1,.75,1.0,0x495057,wx-.82,wy-.35,d/2+.55,{outline:false});
+   B(g,.1,.75,1.0,0x495057,wx+.82,wy-.35,d/2+.55,{outline:false});}}
+ B(g,1.25,2.3,.16,0x495057,w*.28,1.15,d/2+.08);       /* wejście do klatki */
+ return g;}
 function buildDom(p){const g=p.group,gy=p.gy;
- house(g,-1.6,gy-1.2,-2.2,7.2,5.4,0xfff1c9,0xd90429);
- sign(g,"DOM",3.6,1.25,"#ffd90f",-1.6,gy+4.6,.35);
- heart(g,-1.6,gy+7.6,-1,1.5);
- for(let i=0;i<3;i++){const s=S(g,.55+i*.22,0xffffff,1.15,gy+7.3+i*1.25,-2.8,{basic:true,thick:.18});
-  anim.smoke.push({m:s,y:gy+7.3+i*1.25,ph:i*2.1});}
- /* kanapa z kocem, kakao, jedzonko */
- B(g,4.6,1.15,2.1,0x3a86ff,2.6,gy+.45,3.4);B(g,4.6,1.9,.55,0x2b6cb0,2.6,gy+1.35,2.45);
- const blanket=B(g,2.5,.32,2.25,0xff5f8f,1.75,gy+1.18,3.45,{rz:.05});
- B(g,2.5,.34,.5,0xffd90f,1.75,gy+1.2,4.45);
- tableSet(g,-4.6,gy-.4,3.6,0);mug(g,-4.9,gy+.85,3.4,0xff5f8f,1.15);mug(g,-4.15,gy+.85,3.85,0x3a86ff,1.15);
- CY(g,.95,.22,0xffffff,-4.55,gy+.82,3.15);heart(g,-4.55,gy+1.25,3.15,.55,0xd90429);
- drapak(g,6.3,gy-1.1,.6);cat(g,6.3,gy+1.95,.6,0x2b2b2b,.95);cat(g,-6.6,gy-.7,1.4,0xf4a259,.9);
- tree(g,-7.4,gy-1.3,-2.6,1.25);tree(g,7.6,gy-1.5,-3.2,1.1);
- p.ogorGroup=ogorczak(g,3.35,gy+1.05,3.55,.92,true);
- sign(g,"koc · kakao · my",4.6,1.0,"#ffffff",0,gy-2.4,8.6);}
+ /* osiedle Miasto Moje, Żerań: niska nowoczesna zabudowa,
+    białe/szare bloki z żółtymi akcentami i balkonami */
+ blok(g,-7.9,gy-1.5,-2.6,5.2,5.6,3.4,0xe9ecef,0xffd90f,.38);
+ blok(g,7.7,gy-1.5,-3.0,5.4,6.4,3.4,0xf8f9fa,0xffc300,-.34);
+ blok(g,-1.2,gy-1.3,-4.1,7.6,7.6,3.8,0xffffff,0xffd90f,0,true); /* Marywilska 60D */
+ sign(g,"Marywilska 60D",5.6,1.3,"#ffd90f",-1.2,gy+7.35,-1.95);
+ sign(g,"Miasto Moje · Żerań",5.2,1.05,"#ffffff",-1.2,gy-2.6,8.9);
+ heart(g,-1.2,gy+9.3,-2.4,1.35);
+ for(let i=0;i<3;i++){const s=S(g,.5+i*.2,0xffffff,2.3,gy+7.6+i*1.2,-4.6,{basic:true,thick:.18});
+  anim.smoke.push({m:s,x:2.3,y:gy+7.6+i*1.2,ph:i*2.1});}
+ /* zielony dziedziniec, alejki, plac zabaw, boisko */
+ CY(g,7.6,.35,0x57cc5e,0,gy-.85,1.6,{outline:false});
+ B(g,1.5,.16,7.5,0xd9c7a7,-2.6,gy-.62,2.2,{outline:false});
+ B(g,8.5,.16,1.4,0xd9c7a7,.6,gy-.62,4.9,{outline:false});
+ const slide=new THREE.Group();slide.position.set(-5.6,gy-.65,3.4);
+ B(slide,.28,2.2,.28,0xd90429,-.8,1.1,0);B(slide,.28,2.2,.28,0xd90429,.8,1.1,0);
+ B(slide,1.9,.22,1.1,0xffd90f,0,2.25,0);
+ B(slide,1.15,.18,3.4,0x3a86ff,0,1.15,2.0,{rx:.62});g.add(slide);
+ const swing=new THREE.Group();swing.position.set(-6.9,gy-.65,.4);swing.rotation.y=.5;
+ [-1.5,1.5].forEach(x=>{B(swing,.2,2.7,.2,0x4361ee,x,1.35,0,{rz:x>0?.22:-.22});});
+ B(swing,3.4,.2,.2,0x4361ee,0,2.75,0);
+ [-.8,.8].forEach(x=>{CY(swing,.045,1.5,0x555555,x,1.95,0,{outline:false});
+  B(swing,.95,.14,.55,0xff5f8f,x,1.15,0);});g.add(swing);
+ B(g,2.3,.5,2.3,0xf2d492,-4.3,gy-.45,5.9);            /* piaskownica */
+ B(g,3.6,.14,2.4,0x2fae4e,6.9,gy-.6,3.4,{outline:false}); /* boisko */
+ B(g,3.6,.18,.22,0xffffff,6.9,gy-.55,3.4,{outline:false,basic:true});
+ tree(g,-8.6,gy-1.2,2.2,1.2);tree(g,8.8,gy-1.3,.8,1.1);tree(g,4.9,gy-1.1,6.1,.95);
+ /* ulica Marywilska z przystankiem */
+ B(g,17,.3,2.6,0x343a40,0,gy-1.55,8.3);
+ for(let i=0;i<7;i++)B(g,1.3,.36,.28,0xffffff,-7.2+i*2.4,gy-1.5,8.3,{outline:false,basic:true});
+ sign(g,"ul. Marywilska",4.4,1.0,"#274b73",-5.4,gy+.6,8.6,{fg:"#ffffff"});
+ CY(g,.09,2.6,0x495057,-5.4,gy-.9,8.55);
+ const stop=new THREE.Group();stop.position.set(5.6,gy-1.35,8.1);
+ B(stop,3.2,.18,1.4,0xffd90f,0,2.5,0);B(stop,3.2,1.9,.12,0x9fd8ef,0,1.35,-.6,{outline:false,basic:true});
+ [-1.45,1.45].forEach(x=>CY(stop,.09,2.5,0x495057,x,1.25,.55));
+ B(stop,2.7,.16,.6,0x8a5a2b,0,.75,0);g.add(stop);
+ sign(g,"przystanek",2.6,.8,"#ffffff",5.6,gy+1.85,8.75);
+ /* Kanał Żerański, Park Żerański i stacja w tle */
+ const canal=add(g,GEO.torus,0x3a86ff,0,-2.6,0,25.4,25.4,7,{rx:Math.PI/2,thick:.5});
+ canal.scale.z=2.0;
+ sign(g,"Kanał i Park Żerański",5.4,1.0,"#bde0fe",-8.3,gy+3.4,4.9);
+ sign(g,"Warszawa Żerań",4.2,.95,"#ffffff",8.5,gy+4.6,3.9);
+ /* ciepły kącik marzenia: kanapa z kocem, kakao, jedzonko, kot i drapak */
+ B(g,4.4,1.1,2.0,0x3a86ff,2.7,gy-.05,2.9);B(g,4.4,1.85,.55,0x2b6cb0,2.7,gy+.85,2.0);
+ B(g,2.4,.32,2.15,0xff5f8f,1.85,gy+.68,2.95,{rz:.05});
+ B(g,2.4,.34,.5,0xffd90f,1.85,gy+.7,3.95);
+ tableSet(g,-.9,gy-.65,4.3,0);mug(g,-1.2,gy+.6,4.1,0xff5f8f,1.1);mug(g,-.5,gy+.6,4.55,0x3a86ff,1.1);
+ CY(g,.9,.2,0xffffff,-.85,gy+.58,3.95);heart(g,-.85,gy+1.0,3.95,.5,0xd90429);
+ drapak(g,6.1,gy-.7,5.6);cat(g,6.1,gy+2.35,5.6,0x2b2b2b,.9);
+ p.ogorGroup=ogorczak(g,3.45,gy+.55,3.05,.9,true);}
 function buildWarszawa(p){const g=p.group,gy=p.gy;
  /* Pałac Kultury: schodkowa wieża z iglicą */
  B(g,4.6,3.4,4.2,0xf2e3c6,-2.6,gy+1.1,-1.6);B(g,3.4,3.6,3.4,0xe8d3a8,-2.6,gy+4.4,-1.6);
@@ -681,7 +733,7 @@ function frame(){
  anim.fireworks.forEach(a=>{a.g.rotation.z=t*.5+a.ph;
   const s=.9+Math.sin(t*2.4+a.ph)*.18;a.g.scale.set(s,s,1);});
  anim.smoke.forEach(a=>{a.m.position.y=a.y+Math.sin(t*.9+a.ph)*.4;
-  a.m.position.x=1.15+Math.sin(t*.6+a.ph)*.35;});
+  a.m.position.x=a.x+Math.sin(t*.6+a.ph)*.35;});
  ogorArms.forEach(a=>{a.arm.rotation.z=a.k*(.75+Math.sin(t*2.1+a.ph)*.16);});
  P.forEach((p,i)=>{const s=6.4+Math.sin(t*2+i)*.55;p.sprite.scale.set(s,s,1);});
  if(ring.visible){const p=P[cur];ring.position.y=p.group.position.y;
